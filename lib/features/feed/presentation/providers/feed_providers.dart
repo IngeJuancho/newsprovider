@@ -43,6 +43,18 @@ final selectedCategoryFilterProvider = NotifierProvider<SelectedCategoryNotifier
   return SelectedCategoryNotifier();
 });
 
+class FeedScrollToTopNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void trigger() => state++;
+}
+
+final feedScrollToTopTriggerProvider =
+    NotifierProvider<FeedScrollToTopNotifier, int>(() {
+  return FeedScrollToTopNotifier();
+});
+
 final feedArticlesProvider = FutureProvider<List<Article>>((ref) async {
   final repository = ref.watch(newsRepositoryProvider);
   final preferences = ref.watch(preferencesProvider);

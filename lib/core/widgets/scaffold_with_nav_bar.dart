@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/feed/presentation/providers/feed_providers.dart';
 import '../theme/app_colors.dart';
 
-class ScaffoldWithNavBar extends StatelessWidget {
+class ScaffoldWithNavBar extends ConsumerWidget {
   final StatefulNavigationShell navigationShell;
 
   const ScaffoldWithNavBar({
@@ -11,7 +13,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -29,13 +31,17 @@ class ScaffoldWithNavBar extends StatelessWidget {
         child: NavigationBar(
           height: 64,
           elevation: 0,
-          backgroundColor: isDark ? AppColors.darkBackground : AppColors.lightBackground,
+          backgroundColor:
+              isDark ? AppColors.darkBackground : AppColors.lightBackground,
           indicatorColor: isDark
               ? AppColors.primaryBlue.withValues(alpha: 0.2)
               : AppColors.primaryBlue.withValues(alpha: 0.12),
           selectedIndex: navigationShell.currentIndex,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           onDestinationSelected: (index) {
+            if (index == 0 && navigationShell.currentIndex == 0) {
+              ref.read(feedScrollToTopTriggerProvider.notifier).trigger();
+            }
             navigationShell.goBranch(
               index,
               initialLocation: index == navigationShell.currentIndex,
@@ -44,7 +50,8 @@ class ScaffoldWithNavBar extends StatelessWidget {
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.dynamic_feed_outlined),
-              selectedIcon: Icon(Icons.dynamic_feed, color: AppColors.primaryBlue),
+              selectedIcon:
+                  Icon(Icons.dynamic_feed, color: AppColors.primaryBlue),
               label: 'Feed',
             ),
             NavigationDestination(
@@ -54,7 +61,8 @@ class ScaffoldWithNavBar extends StatelessWidget {
             ),
             NavigationDestination(
               icon: Icon(Icons.bookmark_outline_rounded),
-              selectedIcon: Icon(Icons.bookmark_rounded, color: AppColors.primaryBlue),
+              selectedIcon:
+                  Icon(Icons.bookmark_rounded, color: AppColors.primaryBlue),
               label: 'Guardados',
             ),
           ],

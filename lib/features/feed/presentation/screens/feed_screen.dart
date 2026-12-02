@@ -12,11 +12,55 @@ import '../widgets/hero_article_card.dart';
 import '../widgets/standard_article_card.dart';
 import '../../../../core/theme/app_colors.dart';
 
-class FeedScreen extends ConsumerWidget {
+class FeedScreen extends ConsumerStatefulWidget {
   const FeedScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FeedScreen> createState() => _FeedScreenState();
+}
+
+class _FeedScreenState extends ConsumerState<FeedScreen> {
+  final ScrollController _scrollController = ScrollController();
+  bool _showScrollToTop = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final shouldShow = _scrollController.offset > 450;
+    if (shouldShow != _showScrollToTop) {
+      setState(() => _showScrollToTop = shouldShow);
+    }
+  }
+
+  void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 420),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen<int>(feedScrollToTopTriggerProvider, (prev, next) {
+      if (prev != next) {
+        _scrollToTop();
+      }
+    });
+
     final feedAsync = ref.watch(feedArticlesProvider);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -198,125 +242,201 @@ class FeedScreen extends ConsumerWidget {
 
                   final bookmarkedIds = ref.watch(bookmarksProvider).map((b) => b.id).toSet();
 
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(
-                      parent: BouncingScrollPhysics(),
-                    ),
-                    padding: const EdgeInsets.only(top: 8, bottom: 40),
-                    itemCount: 1 + otherArticles.length,
-                    itemBuilder: (context, index) {
-                      if (index == 0) {
-                        final heroFb = feedbackMap[heroArticle.id];
-                        return HeroArticleCard(
-                          article: heroArticle.copyWith(
-                            isBookmarked: bookmarkedIds.contains(heroArticle.id),
-                          ),
-                          isLiked: heroFb == 'like',
-                          isDisliked: heroFb == 'dislike',
-                          onLikeToggle: () async {
-                            final next = await ref
-                                .read(articleFeedbackProvider.notifier)
-                                .toggleFeedback(heroArticle, 'like');
-                            if (context.mounted && next == 'like') {
-                              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('❤️ Me gusta guardado — el motor priorizará temas similares'),
-                                  duration: Duration(seconds: 2),
-                                  behavior: SnackBarBehavior.floating,
-                                ),
-                              );
-                            }
-                          },
-                          onDislikeToggle: () async {
-                            await ref
-                                .read(articleFeedbackProvider.notifier)
-                                .toggleFeedback(heroArticle, 'dislike');
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                  return Stack(
+                    children: [
+                      ListView.builder(
+                        controller: _scrollController,
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
+                        ),
+                        padding: const EdgeInsets.only(top: 8, bottom: 40),
+                        itemCount: 1 + otherArticles.length,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            final heroFb = feedbackMap[heroArticle.id];
+                            return HeroArticleCard(
+                              article: heroArticle.copyWith(
+                                isBookmarked:
+                                    bookmarkedIds.contains(heroArticle.id),
+                              ),
+                              isLiked: heroFb == 'like',
+                              isDisliked: heroFb == 'dislike',
+                              onLikeToggle: () async {
+                                final next = await ref
+                                    .read(articleFeedbackProvider.notifier)
+                                    .toggleFeedback(heroArticle, 'like');
+                                if (context.mounted && next == 'like') {
+                                  ScaffoldMessenger.of(context)
+                                      .hideCurrentSnackBar();
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                          '❤️ Me gusta guardado — el motor priorizará temas similares'),
+                                      duration: Duration(seconds: 2),
+                                      behavior: SnackBarBehavior.floating,
+                                    ),
+                                  );
+                                }
+                              },
+                              onDislikeToggle: () async {
+                                await ref
+                                    .read(articleFeedbackProvider.notifier)
+                                    .toggleFeedback(heroArticle, 'dislike');
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context)
+                                      .hideCurrentSnackBar();
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: const Text(
+                                          '👎 Mostraremos menos noticias como esta'),
+                                      action: SnackBarAction(
+                                        label: 'Deshacer',
+                                        onPressed: () {
+                                          ref
+                                              .read(articleFeedbackProvider
+                                                  .notifier)
+                                              .toggleFeedback(
+                                                  heroArticle, 'dislike');
+                                        },
+                                      ),
+                                      duration: const Duration(seconds: 3),
+                                      behavior: SnackBarBehavior.floating,
+                                    ),
+                                  );
+                                }
+                              },
+                              onTap: () =>
+                                  context.push('/article/${heroArticle.id}'),
+                            );
+                          }
+
+                          final rawArticle = otherArticles[index - 1];
+                          final article = rawArticle.copyWith(
+                            isBookmarked: bookmarkedIds.contains(rawArticle.id),
+                          );
+                          final fb = feedbackMap[article.id];
+
+                          return StandardArticleCard(
+                            article: article,
+                            isLiked: fb == 'like',
+                            isDisliked: fb == 'dislike',
+                            onLikeToggle: () async {
+                              final next = await ref
+                                  .read(articleFeedbackProvider.notifier)
+                                  .toggleFeedback(article, 'like');
+                              if (context.mounted && next == 'like') {
+                                ScaffoldMessenger.of(context)
+                                    .hideCurrentSnackBar();
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                        '❤️ Me gusta guardado — el motor priorizará temas similares'),
+                                    duration: Duration(seconds: 2),
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                              }
+                            },
+                            onDislikeToggle: () async {
+                              await ref
+                                  .read(articleFeedbackProvider.notifier)
+                                  .toggleFeedback(article, 'dislike');
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context)
+                                    .hideCurrentSnackBar();
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: const Text(
+                                        '👎 Mostraremos menos noticias como esta'),
+                                    action: SnackBarAction(
+                                      label: 'Deshacer',
+                                      onPressed: () {
+                                        ref
+                                            .read(articleFeedbackProvider
+                                                .notifier)
+                                            .toggleFeedback(article, 'dislike');
+                                      },
+                                    ),
+                                    duration: const Duration(seconds: 3),
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                              }
+                            },
+                            onTap: () => context.push('/article/${article.id}'),
+                            onBookmarkToggle: () async {
+                              await ref
+                                  .read(bookmarksProvider.notifier)
+                                  .toggleBookmark(article);
+                            },
+                            onShare: () {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: const Text('👎 Mostraremos menos noticias como esta'),
-                                  action: SnackBarAction(
-                                    label: 'Deshacer',
-                                    onPressed: () {
-                                      ref
-                                          .read(articleFeedbackProvider.notifier)
-                                          .toggleFeedback(heroArticle, 'dislike');
-                                    },
-                                  ),
-                                  duration: const Duration(seconds: 3),
-                                  behavior: SnackBarBehavior.floating,
+                                  content:
+                                      Text('Enlace copiado: ${article.url}'),
+                                  duration: const Duration(seconds: 2),
                                 ),
                               );
-                            }
-                          },
-                          onTap: () => context.push('/article/${heroArticle.id}'),
-                        );
-                      }
-
-                      final rawArticle = otherArticles[index - 1];
-                      final article = rawArticle.copyWith(
-                        isBookmarked: bookmarkedIds.contains(rawArticle.id),
-                      );
-                      final fb = feedbackMap[article.id];
-
-                      return StandardArticleCard(
-                        article: article,
-                        isLiked: fb == 'like',
-                        isDisliked: fb == 'dislike',
-                        onLikeToggle: () async {
-                          final next = await ref
-                              .read(articleFeedbackProvider.notifier)
-                              .toggleFeedback(article, 'like');
-                          if (context.mounted && next == 'like') {
-                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('❤️ Me gusta guardado — el motor priorizará temas similares'),
-                                duration: Duration(seconds: 2),
-                                behavior: SnackBarBehavior.floating,
-                              ),
-                            );
-                          }
-                        },
-                        onDislikeToggle: () async {
-                          await ref
-                              .read(articleFeedbackProvider.notifier)
-                              .toggleFeedback(article, 'dislike');
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: const Text('👎 Mostraremos menos noticias como esta'),
-                                action: SnackBarAction(
-                                  label: 'Deshacer',
-                                  onPressed: () {
-                                    ref
-                                        .read(articleFeedbackProvider.notifier)
-                                        .toggleFeedback(article, 'dislike');
-                                  },
-                                ),
-                                duration: const Duration(seconds: 3),
-                                behavior: SnackBarBehavior.floating,
-                              ),
-                            );
-                          }
-                        },
-                        onTap: () => context.push('/article/${article.id}'),
-                        onBookmarkToggle: () async {
-                          await ref.read(bookmarksProvider.notifier).toggleBookmark(article);
-                        },
-                        onShare: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Enlace copiado: ${article.url}'),
-                              duration: const Duration(seconds: 2),
-                            ),
+                            },
                           );
                         },
-                      );
-                    },
+                      ),
+
+                      // Floating Top-Right "Subir" pill when scrolled down
+                      Positioned(
+                        top: 10,
+                        right: 14,
+                        child: AnimatedSlide(
+                          offset: _showScrollToTop
+                              ? Offset.zero
+                              : const Offset(0, -1.5),
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOut,
+                          child: AnimatedOpacity(
+                            opacity: _showScrollToTop ? 1.0 : 0.0,
+                            duration: const Duration(milliseconds: 200),
+                            child: IgnorePointer(
+                              ignoring: !_showScrollToTop,
+                              child: Material(
+                                elevation: 4,
+                                shadowColor: Colors.black.withValues(alpha: 0.25),
+                                borderRadius: BorderRadius.circular(24),
+                                color: AppColors.primaryBlue,
+                                child: InkWell(
+                                  onTap: _scrollToTop,
+                                  borderRadius: BorderRadius.circular(24),
+                                  child: const Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 8,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.arrow_upward_rounded,
+                                          size: 15,
+                                          color: Colors.white,
+                                        ),
+                                        SizedBox(width: 4),
+                                        Text(
+                                          'Subir',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   );
                 },
               ),
