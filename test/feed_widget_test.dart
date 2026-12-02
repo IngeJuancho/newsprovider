@@ -1,0 +1,74 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:newsprovider/main.dart';
+import 'package:newsprovider/features/feed/presentation/widgets/ticker_bar.dart';
+import 'package:newsprovider/features/feed/presentation/widgets/feed_category_chips.dart';
+import 'package:newsprovider/features/feed/presentation/providers/feed_providers.dart';
+import 'package:newsprovider/features/feed/data/repositories/mock_news_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  setUpAll(() async {
+    HttpOverrides.global = null;
+    await initializeDateFormatting('es', null);
+  });
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('GlobalPulseApp launches and displays main feed elements', (WidgetTester tester) async {
+    // Set a large screen size to avoid viewport clipping in test
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          newsRepositoryProvider.overrideWithValue(MockNewsRepository()),
+        ],
+        child: const GlobalPulseApp(),
+      ),
+    );
+
+    // Initial pump
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Verify App title
+    expect(find.text('Global'), findsOneWidget);
+    expect(find.text('Pulse'), findsOneWidget);
+
+    // Verify Ticker bar and category chips are rendered
+    expect(find.byType(TickerBar), findsOneWidget);
+    expect(find.byType(FeedCategoryChips), findsOneWidget);
+
+    // Verify Preferences icon button is present
+    expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
+
+    // Verify Navigation bar tabs
+    expect(find.text('Feed'), findsOneWidget);
+    expect(find.text('Buscar'), findsOneWidget);
+    expect(find.text('Guardados'), findsOneWidget);
+
+    // Switch to Buscar tab
+    await tester.tap(find.text('Buscar'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Explorador Global'), findsOneWidget);
+
+    // Switch to Guardados tab
+    await tester.tap(find.text('Guardados'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Tu lista de lectura está vacía'), findsOneWidget);
+  });
+}

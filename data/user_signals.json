@@ -1,0 +1,20 @@
+{
+  "searchCounts": {
+    "Nvidia": 4,
+    "México": 3,
+    "Reserva Federal": 2,
+    "Inteligencia Artificial": 3
+  },
+  "preferredCountries": [
+    "México",
+    "Estados Unidos",
+    "Alemania"
+  ],
+  "preferredCompanies": [
+    "Nvidia",
+    "Apple",
+    "Tesla"
+  ],
+  "interactions": [],
+  "updatedAt": "2026-12-01T00:00:00+00:00"
+}

@@ -1,0 +1,228 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
+import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
+import '../providers/feed_providers.dart';
+import '../widgets/ticker_bar.dart';
+import '../widgets/feed_category_chips.dart';
+import '../widgets/hero_article_card.dart';
+import '../widgets/standard_article_card.dart';
+import '../../../../core/theme/app_colors.dart';
+
+class FeedScreen extends ConsumerWidget {
+  const FeedScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final feedAsync = ref.watch(feedArticlesProvider);
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final nowFormatted = DateFormat('EEEE, d MMMM', 'es').format(DateTime.now());
+    final capitalizedDate = nowFormatted.isNotEmpty
+        ? '${nowFormatted[0].toUpperCase()}${nowFormatted.substring(1)}'
+        : '';
+
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: 16,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              capitalizedDate,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.5,
+                color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Row(
+              children: [
+                const Text(
+                  'Global',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
+                ),
+                Text(
+                  'Pulse',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 20,
+                    color: isDark ? AppColors.vibrantCyan : AppColors.primaryBlue,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Personalizar preferencias y países',
+            icon: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const Icon(Icons.tune_rounded, size: 22),
+                Positioned(
+                  top: -2,
+                  right: -2,
+                  child: Container(
+                    width: 7,
+                    height: 7,
+                    decoration: const BoxDecoration(
+                      color: AppColors.primaryBlue,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            onPressed: () => context.push('/preferences'),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: Column(
+        children: [
+          // Financial & Corporate Ticker Bar
+          const TickerBar(),
+
+          // Category Chips Bar
+          const FeedCategoryChips(),
+
+          // Feed Content List
+          Expanded(
+            child: RefreshIndicator(
+              color: AppColors.primaryBlue,
+              onRefresh: () async {
+                final repo = ref.read(newsRepositoryProvider);
+                final prefs = ref.read(preferencesProvider);
+                final cat = ref.read(selectedCategoryFilterProvider);
+                await repo.getFeedArticles(
+                  preferences: prefs,
+                  categoryFilter: cat,
+                  forceRefresh: true,
+                );
+                ref.invalidate(feedArticlesProvider);
+              },
+              child: feedAsync.when(
+                loading: () => const Center(
+                  child: CircularProgressIndicator(color: AppColors.primaryBlue),
+                ),
+                error: (error, stack) => Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.marketLoss),
+                        const SizedBox(height: 12),
+                        Text(
+                          'No se pudieron cargar las noticias',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Verifica tu conexión a internet o intenta nuevamente.',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 16),
+                        ElevatedButton.icon(
+                          onPressed: () => ref.invalidate(feedArticlesProvider),
+                          icon: const Icon(Icons.refresh),
+                          label: const Text('Reintentar'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                data: (articles) {
+                  if (articles.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.filter_list_off_rounded,
+                              size: 48,
+                              color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              'Sin noticias para estos filtros',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Prueba ajustando tus países, empresas o categorías preferidas.',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: 16),
+                            OutlinedButton(
+                              onPressed: () => context.push('/preferences'),
+                              child: const Text('Ajustar Preferencias'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+
+                  final heroArticle = articles.where((a) => a.isHero).firstOrNull ?? articles.first;
+                  final otherArticles = articles.where((a) => a.id != heroArticle.id).toList();
+
+                  final bookmarkedIds = ref.watch(bookmarksProvider).map((b) => b.id).toSet();
+
+                  return ListView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(
+                      parent: BouncingScrollPhysics(),
+                    ),
+                    padding: const EdgeInsets.only(top: 8, bottom: 40),
+                    itemCount: 1 + otherArticles.length,
+                    itemBuilder: (context, index) {
+                      if (index == 0) {
+                        return HeroArticleCard(
+                          article: heroArticle.copyWith(
+                            isBookmarked: bookmarkedIds.contains(heroArticle.id),
+                          ),
+                          onTap: () => context.push('/article/${heroArticle.id}'),
+                        );
+                      }
+
+                      final rawArticle = otherArticles[index - 1];
+                      final article = rawArticle.copyWith(
+                        isBookmarked: bookmarkedIds.contains(rawArticle.id),
+                      );
+
+                      return StandardArticleCard(
+                        article: article,
+                        onTap: () => context.push('/article/${article.id}'),
+                        onBookmarkToggle: () async {
+                          await ref.read(bookmarksProvider.notifier).toggleBookmark(article);
+                        },
+                        onShare: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Enlace copiado: ${article.url}'),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
