@@ -21,6 +21,7 @@ class _ArticleWebViewScreenState extends State<ArticleWebViewScreen> {
   late final WebViewController _controller;
   double _progress = 0.0;
   bool _isLoading = true;
+  bool _isTranslatedMode = false;
 
   @override
   void initState() {
@@ -106,6 +107,23 @@ class _ArticleWebViewScreenState extends State<ArticleWebViewScreen> {
             ],
           ),
           actions: [
+            IconButton(
+              icon: Icon(
+                Icons.translate_rounded,
+                size: 20,
+                color: _isTranslatedMode ? AppColors.primaryBlue : null,
+              ),
+              tooltip: _isTranslatedMode
+                  ? 'Ver página original'
+                  : 'Traducir web al español',
+              onPressed: () {
+                setState(() => _isTranslatedMode = !_isTranslatedMode);
+                final targetUrl = _isTranslatedMode
+                    ? 'https://translate.google.com/translate?sl=auto&tl=es&u=${Uri.encodeComponent(widget.url)}'
+                    : widget.url;
+                _controller.loadRequest(Uri.parse(targetUrl));
+              },
+            ),
             IconButton(
               icon: const Icon(Icons.refresh, size: 20),
               tooltip: 'Recargar página',

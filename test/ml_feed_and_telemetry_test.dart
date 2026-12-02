@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
+import 'package:newsprovider/core/services/translation_service.dart';
 import 'package:newsprovider/features/feed/domain/models/article.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/article_image_banner.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
@@ -138,6 +139,23 @@ void main() {
       expect(interactions.length, equals(1));
       expect(interactions.first['eventType'], equals('read'));
       expect(interactions.first['dwellTimeSec'], equals(22.5));
+    });
+  });
+
+  group('TranslationService Tests', () {
+    test('Correctly distinguishes Spanish vs English text heuristics', () {
+      expect(
+        TranslationService.looksSpanish(
+          'La economía de México crece tras el anuncio del banco central',
+        ),
+        isTrue,
+      );
+      expect(
+        TranslationService.looksSpanish(
+          'Nvidia shares surge after strong data center earnings report',
+        ),
+        isFalse,
+      );
     });
   });
 }

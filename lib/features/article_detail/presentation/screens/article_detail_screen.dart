@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
+import 'package:newsprovider/core/services/translation_service.dart';
 import '../../../feed/domain/models/article.dart';
 import '../../../feed/presentation/providers/feed_providers.dart';
 import '../../../feed/presentation/providers/article_feedback_provider.dart';
@@ -26,6 +27,9 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
   double _fontScaleDelta = 0.0;
   late final DateTime _openedAt;
   Article? _loadedArticle;
+  Article? _translatedArticle;
+  bool _showTranslated = false;
+  bool _isTranslating = false;
   late final TelemetryService _telemetry;
 
   @override
@@ -51,6 +55,30 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
       );
     }
     super.dispose();
+  }
+
+  Future<void> _toggleTranslate(Article article) async {
+    if (_showTranslated) {
+      setState(() => _showTranslated = false);
+      return;
+    }
+    if (_translatedArticle != null) {
+      setState(() => _showTranslated = true);
+      return;
+    }
+
+    setState(() => _isTranslating = true);
+    final translator = ref.read(translationServiceProvider);
+    final translated = await translator.translateArticleIfNeeded(
+      article,
+      forceTranslate: true,
+    );
+    if (!mounted) return;
+    setState(() {
+      _translatedArticle = translated;
+      _showTranslated = true;
+      _isTranslating = false;
+    });
   }
 
   int _estimateReadingMinutes(String content) {
@@ -87,6 +115,23 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
               if (article == null) return const SizedBox.shrink();
               return Row(
                 children: [
+                  IconButton(
+                    icon: _isTranslating
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Icon(
+                            Icons.translate_rounded,
+                            color: _showTranslated ? AppColors.primaryBlue : null,
+                          ),
+                    tooltip: _showTranslated
+                        ? 'Ver texto original'
+                        : 'Traducir al español',
+                    onPressed:
+                        _isTranslating ? null : () => _toggleTranslate(article),
+                  ),
                   Consumer(
                     builder: (context, ref, _) {
                       final fb = ref.watch(articleFeedbackProvider)[article.id];
@@ -172,11 +217,15 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
         error: (error, _) => Center(
           child: Text('Error al cargar la noticia: $error'),
         ),
-        data: (article) {
-          if (article == null) {
+        data: (rawArticle) {
+          if (rawArticle == null) {
             return const Center(child: Text('Noticia no encontrada'));
           }
-          _loadedArticle = article;
+          _loadedArticle = rawArticle;
+          final article =
+              _showTranslated && _translatedArticle != null
+                  ? _translatedArticle!
+                  : rawArticle;
 
           final textContent = article.content ?? article.summary;
           final readingTime = _estimateReadingMinutes(textContent);

@@ -25,6 +25,7 @@ from storage import (
     save_feed_json,
     save_user_profile,
 )
+from translator import translate_feed_articles_to_spanish
 
 logging.basicConfig(
     level=logging.INFO,
@@ -60,6 +61,9 @@ def run_pipeline(dry_run: bool = False) -> int:
 
     logger.info("4. Ranking feed with semantic similarity + 80/20 rule...")
     ranked_feed = rank_feed_articles(candidates, profile, signals, clf, embedder)
+
+    logger.info("5. Auto-translating non-Spanish ranked articles to Spanish...")
+    ranked_feed = translate_feed_articles_to_spanish(ranked_feed)
 
     if dry_run:
         logger.info("Dry-run enabled; skipping disk writes. Top 3 articles:")
