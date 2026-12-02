@@ -111,6 +111,13 @@ def _inspect_image_dimensions(
         return None
 
 
+def _is_usable_cover(dims: Optional[Tuple[int, int]], min_width: int = 300) -> bool:
+    if dims is None:
+        return False
+    width, height = dims
+    return width >= min_width and height >= 150 and (width / max(height, 1)) >= 0.75
+
+
 def _is_horizontal_hd(dims: Optional[Tuple[int, int]]) -> bool:
     if dims is None:
         return False
@@ -254,7 +261,7 @@ def extract_cover_image_cascade(
         norm_rss = _normalize_url(rss_image_url, article_url)
         if norm_rss:
             dims = _inspect_image_dimensions(norm_rss, sess)
-            if dims is None or _is_horizontal_hd(dims) or dims[0] >= 240:
+            if _is_usable_cover(dims, min_width=240):
                 quality = 1.0 if (dims and dims[0] > MIN_IMAGE_WIDTH) else 0.90
                 return ImageExtractionResult(
                     image_url=norm_rss,
@@ -296,7 +303,7 @@ def extract_cover_image_cascade(
         l1_url = _extract_level_1_meta(soup, final_url)
         if l1_url:
             dims = _inspect_image_dimensions(l1_url, sess)
-            if dims is None or dims[0] >= 300:
+            if _is_usable_cover(dims, min_width=300):
                 return ImageExtractionResult(
                     image_url=l1_url,
                     visual_quality=1.0,
@@ -308,7 +315,7 @@ def extract_cover_image_cascade(
         l2_url = _extract_level_2_json_ld(soup, final_url)
         if l2_url:
             dims = _inspect_image_dimensions(l2_url, sess)
-            if dims is None or dims[0] >= 300:
+            if _is_usable_cover(dims, min_width=300):
                 return ImageExtractionResult(
                     image_url=l2_url,
                     visual_quality=0.95,

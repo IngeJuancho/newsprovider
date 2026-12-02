@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/features/feed/domain/models/entity_tag.dart';
 import '../../domain/models/user_preferences.dart';
 
@@ -52,6 +53,14 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
     }
   }
 
+  Future<void> _syncPreferencesToGist() async {
+    try {
+      await ref
+          .read(telemetryServiceProvider)
+          .syncToGistIfConfigured(preferences: state);
+    } catch (_) {}
+  }
+
   Future<void> toggleCountry(String countryId) async {
     final updated = Set<String>.from(state.selectedCountryIds);
     if (updated.contains(countryId)) {
@@ -62,6 +71,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
     state = state.copyWith(selectedCountryIds: updated);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_keyCountries, updated.toList());
+    _syncPreferencesToGist();
   }
 
   Future<void> addCountry(EntityTag country) async {
@@ -84,6 +94,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
       customList.map((c) => jsonEncode(c.toJson())).toList(),
     );
     await prefs.setStringList(_keyCountries, selected.toList());
+    _syncPreferencesToGist();
   }
 
   Future<void> removeCustomCountry(String countryId) async {
@@ -101,6 +112,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
       customList.map((c) => jsonEncode(c.toJson())).toList(),
     );
     await prefs.setStringList(_keyCountries, selected.toList());
+    _syncPreferencesToGist();
   }
 
   Future<void> toggleCompany(String companyId) async {
@@ -113,6 +125,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
     state = state.copyWith(followedCompanyIds: updated);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_keyCompanies, updated.toList());
+    _syncPreferencesToGist();
   }
 
   Future<void> addCompany(EntityTag company) async {
@@ -135,6 +148,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
       customList.map((c) => jsonEncode(c.toJson())).toList(),
     );
     await prefs.setStringList(_keyCompanies, followed.toList());
+    _syncPreferencesToGist();
   }
 
   Future<void> removeCustomCompany(String companyId) async {
@@ -152,6 +166,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
       customList.map((c) => jsonEncode(c.toJson())).toList(),
     );
     await prefs.setStringList(_keyCompanies, followed.toList());
+    _syncPreferencesToGist();
   }
 
   Future<void> toggleOrganization(String orgId) async {

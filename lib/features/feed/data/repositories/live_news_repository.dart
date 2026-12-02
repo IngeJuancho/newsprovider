@@ -15,6 +15,7 @@ class LiveNewsRepository implements NewsRepository {
 
   final Map<String, bool> _bookmarks = {};
   List<Article> _cachedArticles = [];
+  bool _loadedFromServerlessMl = false;
   DateTime? _lastFetchTime;
   String _lastPreferencesSignature = '';
 
@@ -47,15 +48,21 @@ class LiveNewsRepository implements NewsRepository {
     if (shouldFetchNetwork) {
       try {
         final aggregated = <Article>[];
+        var usedServerless = false;
 
-        // 1. Primary: Consume pre-ranked serverless feed.json from GitHub Actions
+        // 1. Primary: Consume pre-ranked serverless feed.json (preserves 80/20 order)
         if (serverlessDataSource != null) {
-          final mlFeed = await serverlessDataSource!.fetchRankedFeed();
-          aggregated.addAll(mlFeed);
+          final mlFeed = await serverlessDataSource!.fetchRankedFeed(
+            bypassCache: forceRefresh,
+          );
+          if (mlFeed.isNotEmpty) {
+            aggregated.addAll(mlFeed);
+            usedServerless = true;
+          }
         }
 
-        // 2. If serverless feed was unavailable/empty, fall back to direct RSS channels
-        if (aggregated.isEmpty) {
+        // 2. Fallback to direct RSS channels ONLY when serverless feed is unavailable
+        if (!usedServerless) {
           final generalFutures = NewsSourcesConfig.defaultChannels.map((channel) {
             return rssDataSource.fetchChannelArticles(channel, preferences: preferences);
           });
@@ -63,37 +70,37 @@ class LiveNewsRepository implements NewsRepository {
           for (final list in generalResults) {
             aggregated.addAll(list);
           }
-        }
 
-        // 3. Enrich with targeted live queries for user's active countries/companies
-        final targetedQueries = <String>[];
-        for (final country in preferences.allCountries) {
-          if (preferences.selectedCountryIds.contains(country.id)) {
-            targetedQueries.add(country.name);
+          // Targeted live queries for user's active countries/companies in fallback mode
+          final targetedQueries = <String>[];
+          for (final country in preferences.allCountries) {
+            if (preferences.selectedCountryIds.contains(country.id)) {
+              targetedQueries.add(country.name);
+            }
+          }
+          for (final company in preferences.allCompanies) {
+            if (preferences.followedCompanyIds.contains(company.id)) {
+              targetedQueries.add(company.symbol ?? company.name);
+            }
+          }
+
+          final activeQueries = targetedQueries.take(4).toList();
+          if (activeQueries.isNotEmpty) {
+            final targetedFutures = activeQueries.map((q) {
+              return rssDataSource.searchLiveArticles(
+                q,
+                preferences: preferences,
+                limit: 4,
+              );
+            });
+            final targetedResults = await Future.wait(targetedFutures);
+            for (final list in targetedResults) {
+              aggregated.addAll(list);
+            }
           }
         }
-        for (final company in preferences.allCompanies) {
-          if (preferences.followedCompanyIds.contains(company.id)) {
-            targetedQueries.add(company.symbol ?? company.name);
-          }
-        }
 
-        final activeQueries = targetedQueries.take(4).toList();
-        if (activeQueries.isNotEmpty) {
-          final targetedFutures = activeQueries.map((q) {
-            return rssDataSource.searchLiveArticles(
-              q,
-              preferences: preferences,
-              limit: 4,
-            );
-          });
-          final targetedResults = await Future.wait(targetedFutures);
-          for (final list in targetedResults) {
-            aggregated.addAll(list);
-          }
-        }
-
-        // 4. Deduplicate by URL or title (keeping serverless ML metadata if first)
+        // 3. Deduplicate preserving exact order
         final uniqueArticles = <String, Article>{};
         for (final a in aggregated) {
           final key = a.url.isNotEmpty ? a.url : a.title;
@@ -104,14 +111,19 @@ class LiveNewsRepository implements NewsRepository {
 
         if (uniqueArticles.isNotEmpty) {
           _cachedArticles = uniqueArticles.values.toList();
+          _loadedFromServerlessMl = usedServerless;
           _lastFetchTime = DateTime.now();
           _lastPreferencesSignature = currentSignature;
         } else if (_cachedArticles.isEmpty) {
-          _cachedArticles = await mockRepository.getFeedArticles(preferences: preferences);
+          _cachedArticles =
+              await mockRepository.getFeedArticles(preferences: preferences);
+          _loadedFromServerlessMl = false;
         }
       } catch (_) {
         if (_cachedArticles.isEmpty) {
-          _cachedArticles = await mockRepository.getFeedArticles(preferences: preferences);
+          _cachedArticles =
+              await mockRepository.getFeedArticles(preferences: preferences);
+          _loadedFromServerlessMl = false;
         }
       }
     }
@@ -124,7 +136,6 @@ class LiveNewsRepository implements NewsRepository {
         preferences: preferences,
       );
 
-      // Merge tags without losing serverless discovered tags
       final mergedTags = List.of(updatedTags);
       for (final orig in a.tags) {
         if (!mergedTags.any((t) => t.id == orig.id)) {
@@ -139,26 +150,34 @@ class LiveNewsRepository implements NewsRepository {
     }).toList();
 
     // Filter by category if selected
-    if (categoryFilter != null && categoryFilter.isNotEmpty && categoryFilter != 'all') {
-      articles = articles.where((a) => a.tags.any((t) => t.id == categoryFilter)).toList();
+    if (categoryFilter != null &&
+        categoryFilter.isNotEmpty &&
+        categoryFilter != 'all') {
+      articles = articles
+          .where((a) => a.tags.any((t) => t.id == categoryFilter))
+          .toList();
     }
 
-    // Sort combining serverless ML recommendationScore + local preference boosts + visualQuality
-    articles.sort((a, b) {
-      final scoreA = _calculateRelevanceScore(a, preferences);
-      final scoreB = _calculateRelevanceScore(b, preferences);
+    // Preserve 80/20 ML interleaved ranking when coming from serverless feed.json;
+    // only sort locally when running in RSS/Mock fallback mode.
+    if (!_loadedFromServerlessMl) {
+      articles.sort((a, b) {
+        final scoreA = _calculateRelevanceScore(a, preferences);
+        final scoreB = _calculateRelevanceScore(b, preferences);
 
-      if ((scoreA - scoreB).abs() > 0.001) {
-        return scoreB.compareTo(scoreA);
-      }
-      return b.publishedAt.compareTo(a.publishedAt);
-    });
+        if ((scoreA - scoreB).abs() > 0.001) {
+          return scoreB.compareTo(scoreA);
+        }
+        return b.publishedAt.compareTo(a.publishedAt);
+      });
+    }
 
-    // Ensure Hero is assigned to the top visually verified article
-    if (articles.isNotEmpty) {
+    // Ensure Hero is assigned to the top visually verified article if none marked
+    if (articles.isNotEmpty && !articles.any((a) => a.isHero)) {
       final heroIdx = articles.indexWhere((a) => a.hasValidImage);
       final targetIdx = heroIdx >= 0 ? heroIdx : 0;
-      articles[targetIdx] = articles[targetIdx].copyWith(isHero: true, isBreaking: true);
+      articles[targetIdx] =
+          articles[targetIdx].copyWith(isHero: true, isBreaking: true);
     }
 
     return articles;
@@ -173,7 +192,7 @@ class LiveNewsRepository implements NewsRepository {
       if (preferences.selectedCategoryIds.contains(tag.id)) score += 5.0;
     }
     if (!article.hasValidImage) {
-      score -= 3.0; // Penalize imageless items for top/hero slots
+      score -= 3.0;
     }
     return score;
   }

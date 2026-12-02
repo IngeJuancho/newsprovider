@@ -13,12 +13,17 @@ class ServerlessFeedDataSource {
     this.feedUrl = BackendConfig.feedJsonUrl,
   });
 
-  Future<List<Article>> fetchRankedFeed() async {
+  Future<List<Article>> fetchRankedFeed({bool bypassCache = false}) async {
     try {
+      final effectiveUrl = bypassCache
+          ? '$feedUrl?_ts=${DateTime.now().millisecondsSinceEpoch}'
+          : feedUrl;
+
       final response = await apiClient.dio.get<dynamic>(
-        feedUrl,
+        effectiveUrl,
         options: Options(
           responseType: ResponseType.json,
+          headers: bypassCache ? {'Cache-Control': 'no-cache'} : null,
           receiveTimeout: const Duration(seconds: 6),
           sendTimeout: const Duration(seconds: 6),
         ),

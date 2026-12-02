@@ -11,7 +11,7 @@ SIGNALS_PATH = DATA_DIR / "user_signals.json"
 PROFILE_PATH = DATA_DIR / "user_profile.json"
 MODEL_STATE_PATH = DATA_DIR / "model_state.joblib"
 
-EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 EMBEDDING_DIM = 384
 
 REQUEST_TIMEOUT_SEC = 8

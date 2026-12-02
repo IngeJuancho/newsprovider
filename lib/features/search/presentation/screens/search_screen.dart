@@ -261,13 +261,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
                 final bookmarkedIds = ref.watch(bookmarksProvider).map((b) => b.id).toSet();
                 final feedbackMap = ref.watch(articleFeedbackProvider);
+                final visibleArticles = articles
+                    .where((a) => feedbackMap[a.id] != 'dislike')
+                    .toList();
 
                 return ListView.builder(
                   padding: const EdgeInsets.only(top: 4, bottom: 40),
                   physics: const BouncingScrollPhysics(),
-                  itemCount: articles.length,
+                  itemCount: visibleArticles.length,
                   itemBuilder: (context, index) {
-                    final rawArticle = articles[index];
+                    final rawArticle = visibleArticles[index];
                     final article = rawArticle.copyWith(
                       isBookmarked: bookmarkedIds.contains(rawArticle.id),
                     );
@@ -277,14 +280,44 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       isLiked: fb == 'like',
                       isDisliked: fb == 'dislike',
                       onLikeToggle: () async {
-                        await ref
+                        final next = await ref
                             .read(articleFeedbackProvider.notifier)
                             .toggleFeedback(article, 'like');
+                        if (context.mounted && next == 'like') {
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                  '❤️ Me gusta guardado — el motor priorizará temas similares'),
+                              duration: Duration(seconds: 2),
+                              behavior: SnackBarBehavior.floating,
+                            ),
+                          );
+                        }
                       },
                       onDislikeToggle: () async {
                         await ref
                             .read(articleFeedbackProvider.notifier)
                             .toggleFeedback(article, 'dislike');
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                  '👎 Mostraremos menos noticias como esta'),
+                              action: SnackBarAction(
+                                label: 'Deshacer',
+                                onPressed: () {
+                                  ref
+                                      .read(articleFeedbackProvider.notifier)
+                                      .toggleFeedback(article, 'dislike');
+                                },
+                              ),
+                              duration: const Duration(seconds: 3),
+                              behavior: SnackBarBehavior.floating,
+                            ),
+                          );
+                        }
                       },
                       onTap: () => context.push('/article/${article.id}'),
                       onBookmarkToggle: () async {

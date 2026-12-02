@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:newsprovider/core/network/api_client.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/services/translation_service.dart';
+import 'package:newsprovider/features/feed/data/datasources/rss_news_datasource.dart';
+import 'package:newsprovider/features/feed/data/datasources/serverless_feed_datasource.dart';
+import 'package:newsprovider/features/feed/data/repositories/live_news_repository.dart';
 import 'package:newsprovider/features/feed/domain/models/article.dart';
+import 'package:newsprovider/features/preferences/domain/models/user_preferences.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/article_image_banner.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
 
@@ -167,4 +172,64 @@ void main() {
       );
     });
   });
+
+  group('Serverless 80/20 Order Preservation Tests', () {
+    test('LiveNewsRepository preserves 80/20 interleaved order from feed.json',
+        () async {
+      final client = ApiClient();
+      final fakeServerless = _FakeServerlessDataSource(
+        apiClient: client,
+        items: [
+          Article(
+            id: 'ml-1',
+            title: 'Exploitation top',
+            summary: 'Summary 1',
+            url: 'https://example.com/1',
+            publishedAt: DateTime.now(),
+            sourceName: 'Wire',
+            recommendationScore: 0.90,
+            feedBucket: 'exploitation',
+          ),
+          Article(
+            id: 'ml-2',
+            title: 'Exploration slot',
+            summary: 'Summary 2',
+            url: 'https://example.com/2',
+            publishedAt: DateTime.now(),
+            sourceName: 'Wire',
+            recommendationScore: 0.20,
+            feedBucket: 'exploration',
+          ),
+        ],
+      );
+
+      final repo = LiveNewsRepository(
+        rssDataSource: RssNewsDataSource(apiClient: client),
+        serverlessDataSource: fakeServerless,
+      );
+
+      final result = await repo.getFeedArticles(
+        preferences: const UserPreferences(),
+      );
+
+      expect(result.length, equals(2));
+      expect(result[0].id, equals('ml-1'));
+      expect(result[1].id, equals('ml-2'));
+      expect(result[1].feedBucket, equals('exploration'));
+    });
+  });
+}
+
+class _FakeServerlessDataSource extends ServerlessFeedDataSource {
+  final List<Article> items;
+
+  _FakeServerlessDataSource({
+    required super.apiClient,
+    required this.items,
+  });
+
+  @override
+  Future<List<Article>> fetchRankedFeed({bool bypassCache = false}) async {
+    return items;
+  }
 }

@@ -97,27 +97,37 @@ def update_user_profile_and_model(
         else np.zeros(EMBEDDING_DIM, dtype=np.float32)
     )
 
-    # 1. Seed / reinforce profile vector with top search terms & preferred entities
+    # 1. Seed / refresh profile anchor when search terms or preferred entities change
     seed_texts: List[str] = []
     seed_weights: List[float] = []
-    for term, count in signals.searchCounts.items():
+    for term, count in sorted(signals.searchCounts.items()):
         if term.strip():
             seed_texts.append(term.strip())
             seed_weights.append(min(float(count), 10.0))
-    for item in signals.preferredCountries + signals.preferredCompanies:
+    for item in sorted(signals.preferredCountries) + sorted(signals.preferredCompanies):
         if item.strip():
             seed_texts.append(item.strip())
-            seed_weights.append(2.0)
+            seed_weights.append(2.5)
 
-    if seed_texts and float(np.linalg.norm(current_vec)) <= 1e-8:
+    seed_signature = "|".join(f"{t}:{w}" for t, w in zip(seed_texts, seed_weights))
+    if seed_texts and (
+        float(np.linalg.norm(current_vec)) <= 1e-8
+        or seed_signature != profile.seedSignature
+    ):
         seed_vecs = embedder.encode(seed_texts)
         weights_arr = np.asarray(seed_weights, dtype=np.float32).reshape(-1, 1)
-        weighted_avg = np.sum(seed_vecs * weights_arr, axis=0)
-        current_vec = _normalize_vec(weighted_avg)
+        weighted_avg = _normalize_vec(np.sum(seed_vecs * weights_arr, axis=0))
+        if float(np.linalg.norm(current_vec)) <= 1e-8:
+            current_vec = weighted_avg
+        else:
+            current_vec = _normalize_vec(0.80 * current_vec + 0.20 * weighted_avg)
+        profile.seedSignature = seed_signature
 
-    # 2. Process new interaction events chronologically
+    # 2. Process new interaction events chronologically (keyed by articleId:eventType)
     new_events = [
-        ev for ev in signals.interactions if ev.articleId and ev.articleId not in processed_set
+        ev
+        for ev in signals.interactions
+        if ev.articleId and f"{ev.articleId}:{ev.eventType}" not in processed_set
     ]
     new_events.sort(key=lambda e: e.timestamp)
 
@@ -161,7 +171,7 @@ def update_user_profile_and_model(
                 y_train.append(0)
                 profile.totalNegativeEvents += 1
 
-            processed_set.add(ev.articleId)
+            processed_set.add(f"{ev.articleId}:{ev.eventType}")
 
     # 3. Incremental partial_fit on SGDClassifier
     if X_train:
@@ -193,15 +203,24 @@ def _compute_age_penalty(published_iso: str, now_utc: datetime) -> float:
 
 
 def _compute_search_freq_boost(article: ArticleItem, signals: UserSignals) -> float:
-    if not signals.searchCounts:
-        return 0.0
-    max_count = max(signals.searchCounts.values()) or 1
-    haystack = f"{article.title} {article.summary} {article.discoveredByQuery or ''}".lower()
-    best_boost = 0.0
+    term_weights: Dict[str, float] = {}
     for term, count in signals.searchCounts.items():
         clean = term.strip().lower()
-        if clean and clean in haystack:
-            best_boost = max(best_boost, count / max_count)
+        if clean:
+            term_weights[clean] = max(term_weights.get(clean, 0.0), float(count))
+    for item in signals.preferredCountries + signals.preferredCompanies:
+        clean = item.strip().lower()
+        if clean:
+            term_weights[clean] = max(term_weights.get(clean, 0.0), 2.5)
+
+    if not term_weights:
+        return 0.0
+    max_weight = max(term_weights.values()) or 1.0
+    haystack = f"{article.title} {article.summary} {article.discoveredByQuery or ''}".lower()
+    best_boost = 0.0
+    for term, weight in term_weights.items():
+        if term in haystack:
+            best_boost = max(best_boost, weight / max_weight)
     return best_boost
 
 

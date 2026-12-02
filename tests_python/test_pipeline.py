@@ -133,6 +133,38 @@ class TestRecommender(unittest.TestCase):
         hero = next(a for a in ranked if a.isHero)
         self.assertTrue(hero.hasValidImage)
 
+    def test_same_article_open_then_like_is_not_blocked(self):
+        embedder = FakeEmbedder()
+        profile = UserProfileState()
+        clf = SGDClassifier(loss="log_loss", penalty="l2", random_state=42)
+
+        signals = UserSignals(
+            interactions=[
+                UserInteractionEvent(
+                    articleId="same-1",
+                    title="Banco Central mantiene tasas de interés",
+                    summary="Decisión monetaria anual",
+                    eventType="open",
+                    dwellTimeSec=2.0,
+                    timestamp="2026-12-01T10:00:00+00:00",
+                ),
+                UserInteractionEvent(
+                    articleId="same-1",
+                    title="Banco Central mantiene tasas de interés",
+                    summary="Decisión monetaria anual",
+                    eventType="like",
+                    dwellTimeSec=20.0,
+                    timestamp="2026-12-01T10:05:00+00:00",
+                ),
+            ],
+        )
+
+        profile, clf = update_user_profile_and_model(profile, signals, clf, embedder)
+        self.assertEqual(profile.totalNegativeEvents, 1)
+        self.assertEqual(profile.totalPositiveEvents, 1)
+        self.assertIn("same-1:open", profile.processedEventIds)
+        self.assertIn("same-1:like", profile.processedEventIds)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -110,6 +110,7 @@ class UserProfileState:
     totalNegativeEvents: int = 0
     processedEventIds: List[str] = field(default_factory=list)
     topTopics: List[str] = field(default_factory=list)
+    seedSignature: str = ""
     updatedAt: str = ""
 
     @classmethod
@@ -120,6 +121,7 @@ class UserProfileState:
             totalNegativeEvents=int(raw.get("totalNegativeEvents", 0)),
             processedEventIds=[str(x) for x in (raw.get("processedEventIds") or [])],
             topTopics=[str(x) for x in (raw.get("topTopics") or [])],
+            seedSignature=str(raw.get("seedSignature", "")),
             updatedAt=str(raw.get("updatedAt", "")),
         )
 

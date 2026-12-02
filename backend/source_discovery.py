@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -153,8 +154,20 @@ def _fetch_feed_entries(
         return []
 
 
-def _enrich_raw_article(raw: dict, session: requests.Session) -> ArticleItem:
+_thread_local = threading.local()
+
+
+def _get_thread_session() -> requests.Session:
+    sess = getattr(_thread_local, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        _thread_local.session = sess
+    return sess
+
+
+def _enrich_raw_article(raw: dict) -> ArticleItem:
     url = raw["url"]
+    session = _get_thread_session()
     img_res = extract_cover_image_cascade(
         article_url=url,
         rss_image_url=raw.get("rss_image_hint"),
@@ -286,11 +299,11 @@ def discover_and_collect_articles(
                         "discovered_by_query": query,
                     }
 
-        # 3. Enrich all deduplicated candidates concurrently through 4-level image cascade
+        # 3. Enrich all deduplicated candidates concurrently with thread-local sessions
         articles: List[ArticleItem] = []
         with ThreadPoolExecutor(max_workers=max_workers) as pool:
             futures = [
-                pool.submit(_enrich_raw_article, raw, session)
+                pool.submit(_enrich_raw_article, raw)
                 for raw in raw_candidates.values()
             ]
             for fut in as_completed(futures):
