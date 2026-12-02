@@ -15,6 +15,15 @@ class Article {
   final bool isBreaking;
   final bool isBookmarked;
 
+  // ML Recommendation & Visual Quality metadata
+  final double visualQuality;
+  final bool hasValidImage;
+  final int imageExtractionLevel;
+  final double recommendationScore;
+  final double semanticSimilarity;
+  final String feedBucket; // 'exploitation' | 'exploration'
+  final String? discoveredByQuery;
+
   const Article({
     required this.id,
     required this.title,
@@ -29,6 +38,13 @@ class Article {
     this.isHero = false,
     this.isBreaking = false,
     this.isBookmarked = false,
+    this.visualQuality = 1.0,
+    this.hasValidImage = true,
+    this.imageExtractionLevel = 1,
+    this.recommendationScore = 0.0,
+    this.semanticSimilarity = 0.0,
+    this.feedBucket = 'exploitation',
+    this.discoveredByQuery,
   });
 
   Article copyWith({
@@ -45,6 +61,13 @@ class Article {
     bool? isHero,
     bool? isBreaking,
     bool? isBookmarked,
+    double? visualQuality,
+    bool? hasValidImage,
+    int? imageExtractionLevel,
+    double? recommendationScore,
+    double? semanticSimilarity,
+    String? feedBucket,
+    String? discoveredByQuery,
   }) {
     return Article(
       id: id ?? this.id,
@@ -60,6 +83,13 @@ class Article {
       isHero: isHero ?? this.isHero,
       isBreaking: isBreaking ?? this.isBreaking,
       isBookmarked: isBookmarked ?? this.isBookmarked,
+      visualQuality: visualQuality ?? this.visualQuality,
+      hasValidImage: hasValidImage ?? this.hasValidImage,
+      imageExtractionLevel: imageExtractionLevel ?? this.imageExtractionLevel,
+      recommendationScore: recommendationScore ?? this.recommendationScore,
+      semanticSimilarity: semanticSimilarity ?? this.semanticSimilarity,
+      feedBucket: feedBucket ?? this.feedBucket,
+      discoveredByQuery: discoveredByQuery ?? this.discoveredByQuery,
     );
   }
 
@@ -77,17 +107,29 @@ class Article {
         'isHero': isHero,
         'isBreaking': isBreaking,
         'isBookmarked': isBookmarked,
+        'visualQuality': visualQuality,
+        'hasValidImage': hasValidImage,
+        'imageExtractionLevel': imageExtractionLevel,
+        'recommendationScore': recommendationScore,
+        'semanticSimilarity': semanticSimilarity,
+        'feedBucket': feedBucket,
+        'discoveredByQuery': discoveredByQuery,
       };
 
   factory Article.fromJson(Map<String, dynamic> json) {
+    final imgUrl = json['imageUrl'] as String?;
+    final hasValid = json['hasValidImage'] as bool? ??
+        (imgUrl != null && imgUrl.trim().isNotEmpty);
+
     return Article(
       id: json['id'] as String,
       title: json['title'] as String,
       summary: json['summary'] as String,
       content: json['content'] as String?,
       url: json['url'] as String,
-      imageUrl: json['imageUrl'] as String?,
-      publishedAt: DateTime.tryParse(json['publishedAt'] as String? ?? '') ?? DateTime.now(),
+      imageUrl: imgUrl,
+      publishedAt:
+          DateTime.tryParse(json['publishedAt'] as String? ?? '') ?? DateTime.now(),
       sourceName: json['sourceName'] as String,
       sourceIconUrl: json['sourceIconUrl'] as String?,
       tags: (json['tags'] as List<dynamic>?)
@@ -97,23 +139,31 @@ class Article {
       isHero: json['isHero'] as bool? ?? false,
       isBreaking: json['isBreaking'] as bool? ?? false,
       isBookmarked: json['isBookmarked'] as bool? ?? false,
+      visualQuality: (json['visualQuality'] as num?)?.toDouble() ??
+          (hasValid ? 1.0 : 0.0),
+      hasValidImage: hasValid,
+      imageExtractionLevel:
+          (json['imageExtractionLevel'] as num?)?.toInt() ?? (hasValid ? 1 : 4),
+      recommendationScore:
+          (json['recommendationScore'] as num?)?.toDouble() ?? 0.0,
+      semanticSimilarity:
+          (json['semanticSimilarity'] as num?)?.toDouble() ?? 0.0,
+      feedBucket: json['feedBucket'] as String? ?? 'exploitation',
+      discoveredByQuery: json['discoveredByQuery'] as String?,
     );
   }
 
-  EntityTag? get primaryCountry =>
-      tags.cast<EntityTag?>().firstWhere(
+  EntityTag? get primaryCountry => tags.cast<EntityTag?>().firstWhere(
         (t) => t?.type == EntityType.country,
         orElse: () => null,
       );
 
-  EntityTag? get primaryCompany =>
-      tags.cast<EntityTag?>().firstWhere(
+  EntityTag? get primaryCompany => tags.cast<EntityTag?>().firstWhere(
         (t) => t?.type == EntityType.company,
         orElse: () => null,
       );
 
-  EntityTag? get primaryCategory =>
-      tags.cast<EntityTag?>().firstWhere(
+  EntityTag? get primaryCategory => tags.cast<EntityTag?>().firstWhere(
         (t) => t?.type == EntityType.category,
         orElse: () => null,
       );

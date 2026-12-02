@@ -3,6 +3,7 @@ import '../../../../core/network/api_client.dart';
 import '../../domain/models/article.dart';
 import '../../domain/repositories/news_repository.dart';
 import '../../data/datasources/rss_news_datasource.dart';
+import '../../data/datasources/serverless_feed_datasource.dart';
 import '../../data/repositories/live_news_repository.dart';
 import '../../../preferences/presentation/providers/preferences_provider.dart';
 
@@ -15,9 +16,18 @@ final rssNewsDataSourceProvider = Provider<RssNewsDataSource>((ref) {
   return RssNewsDataSource(apiClient: client);
 });
 
+final serverlessFeedDataSourceProvider = Provider<ServerlessFeedDataSource>((ref) {
+  final client = ref.watch(apiClientProvider);
+  return ServerlessFeedDataSource(apiClient: client);
+});
+
 final newsRepositoryProvider = Provider<NewsRepository>((ref) {
   final rssDataSource = ref.watch(rssNewsDataSourceProvider);
-  return LiveNewsRepository(rssDataSource: rssDataSource);
+  final serverlessDataSource = ref.watch(serverlessFeedDataSourceProvider);
+  return LiveNewsRepository(
+    rssDataSource: rssDataSource,
+    serverlessDataSource: serverlessDataSource,
+  );
 });
 
 class SelectedCategoryNotifier extends Notifier<String> {

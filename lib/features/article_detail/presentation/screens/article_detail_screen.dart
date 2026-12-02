@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
+import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
+import 'package:newsprovider/core/services/telemetry_service.dart';
+import '../../../feed/domain/models/article.dart';
 import '../../../feed/presentation/providers/feed_providers.dart';
 import '../../../feed/presentation/widgets/entity_badge.dart';
 import '../../../feed/presentation/widgets/article_image_banner.dart';
@@ -20,6 +23,34 @@ class ArticleDetailScreen extends ConsumerStatefulWidget {
 
 class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
   double _fontScaleDelta = 0.0;
+  late final DateTime _openedAt;
+  Article? _loadedArticle;
+  late final TelemetryService _telemetry;
+
+  @override
+  void initState() {
+    super.initState();
+    _openedAt = DateTime.now();
+    _telemetry = ref.read(telemetryServiceProvider);
+  }
+
+  @override
+  void dispose() {
+    final article = _loadedArticle;
+    if (article != null) {
+      final dwellSec =
+          DateTime.now().difference(_openedAt).inMilliseconds / 1000.0;
+      final eventType = dwellSec >= 15.0
+          ? 'read'
+          : (dwellSec <= 3.0 ? 'skip' : 'open');
+      _telemetry.recordInteraction(
+        article: article,
+        eventType: eventType,
+        dwellTimeSec: dwellSec,
+      );
+    }
+    super.dispose();
+  }
 
   int _estimateReadingMinutes(String content) {
     final words = content.split(RegExp(r'\s+')).length;
@@ -75,6 +106,15 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                         tooltip: isSaved ? 'Eliminar de guardados' : 'Guardar noticia',
                         onPressed: () async {
                           await ref.read(bookmarksProvider.notifier).toggleBookmark(article);
+                          await _telemetry.recordInteraction(
+                            article: article,
+                            eventType: 'bookmark',
+                            dwellTimeSec: DateTime.now()
+                                    .difference(_openedAt)
+                                    .inMilliseconds /
+                                1000.0,
+                            preferences: ref.read(preferencesProvider),
+                          );
                         },
                       );
                     },
@@ -99,6 +139,7 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
           if (article == null) {
             return const Center(child: Text('Noticia no encontrada'));
           }
+          _loadedArticle = article;
 
           final textContent = article.content ?? article.summary;
           final readingTime = _estimateReadingMinutes(textContent);

@@ -1,6 +1,7 @@
 import '../../domain/models/article.dart';
 import '../../domain/repositories/news_repository.dart';
 import '../datasources/rss_news_datasource.dart';
+import '../datasources/serverless_feed_datasource.dart';
 import '../datasources/entity_detection_service.dart';
 import 'mock_news_repository.dart';
 import '../../../../core/config/news_sources_config.dart';
@@ -8,6 +9,7 @@ import '../../../preferences/domain/models/user_preferences.dart';
 
 class LiveNewsRepository implements NewsRepository {
   final RssNewsDataSource rssDataSource;
+  final ServerlessFeedDataSource? serverlessDataSource;
   final MockNewsRepository mockRepository;
   final EntityDetectionService entityDetectionService;
 
@@ -18,6 +20,7 @@ class LiveNewsRepository implements NewsRepository {
 
   LiveNewsRepository({
     required this.rssDataSource,
+    this.serverlessDataSource,
     MockNewsRepository? mockRepository,
     this.entityDetectionService = const EntityDetectionService(),
   }) : mockRepository = mockRepository ?? MockNewsRepository();
@@ -28,7 +31,6 @@ class LiveNewsRepository implements NewsRepository {
     String? categoryFilter,
     bool forceRefresh = false,
   }) async {
-    // Current preferences signature to detect if user changed preferences
     final currentSignature = '${preferences.selectedCountryIds.join(",")}|'
         '${preferences.followedCompanyIds.join(",")}|'
         '${preferences.followedOrganizationIds.join(",")}|'
@@ -46,50 +48,52 @@ class LiveNewsRepository implements NewsRepository {
       try {
         final aggregated = <Article>[];
 
-        // 1. Fetch general baseline channels
-        final generalFutures = NewsSourcesConfig.defaultChannels.map((channel) {
-          return rssDataSource.fetchChannelArticles(channel, preferences: preferences);
-        });
-
-        final generalResults = await Future.wait(generalFutures);
-        for (final list in generalResults) {
-          aggregated.addAll(list);
+        // 1. Primary: Consume pre-ranked serverless feed.json from GitHub Actions
+        if (serverlessDataSource != null) {
+          final mlFeed = await serverlessDataSource!.fetchRankedFeed();
+          aggregated.addAll(mlFeed);
         }
 
-        // 2. Fetch targeted wire news for user-selected countries and companies
-        // Focus on active followed items to enrich the feed with their specific news
-        final targetedQueries = <String>[];
+        // 2. If serverless feed was unavailable/empty, fall back to direct RSS channels
+        if (aggregated.isEmpty) {
+          final generalFutures = NewsSourcesConfig.defaultChannels.map((channel) {
+            return rssDataSource.fetchChannelArticles(channel, preferences: preferences);
+          });
+          final generalResults = await Future.wait(generalFutures);
+          for (final list in generalResults) {
+            aggregated.addAll(list);
+          }
+        }
 
+        // 3. Enrich with targeted live queries for user's active countries/companies
+        final targetedQueries = <String>[];
         for (final country in preferences.allCountries) {
           if (preferences.selectedCountryIds.contains(country.id)) {
             targetedQueries.add(country.name);
           }
         }
-
         for (final company in preferences.allCompanies) {
           if (preferences.followedCompanyIds.contains(company.id)) {
             targetedQueries.add(company.symbol ?? company.name);
           }
         }
 
-        // Take top 4 followed entities to keep initial fetch fast and responsive
         final activeQueries = targetedQueries.take(4).toList();
         if (activeQueries.isNotEmpty) {
           final targetedFutures = activeQueries.map((q) {
             return rssDataSource.searchLiveArticles(
               q,
               preferences: preferences,
-              limit: 5,
+              limit: 4,
             );
           });
-
           final targetedResults = await Future.wait(targetedFutures);
           for (final list in targetedResults) {
             aggregated.addAll(list);
           }
         }
 
-        // 3. Deduplicate by URL or title
+        // 4. Deduplicate by URL or title (keeping serverless ML metadata if first)
         final uniqueArticles = <String, Article>{};
         for (final a in aggregated) {
           final key = a.url.isNotEmpty ? a.url : a.title;
@@ -114,16 +118,23 @@ class LiveNewsRepository implements NewsRepository {
 
     // Dynamic re-tagging & bookmarks application with current preferences
     var articles = _cachedArticles.map((a) {
-      // Re-evaluate tags against latest user preferences so custom additions trigger immediately
       final updatedTags = entityDetectionService.detectTags(
         title: a.title,
         description: a.summary,
         preferences: preferences,
       );
 
+      // Merge tags without losing serverless discovered tags
+      final mergedTags = List.of(updatedTags);
+      for (final orig in a.tags) {
+        if (!mergedTags.any((t) => t.id == orig.id)) {
+          mergedTags.add(orig);
+        }
+      }
+
       return a.copyWith(
         isBookmarked: _bookmarks[a.id] ?? false,
-        tags: updatedTags.isNotEmpty ? updatedTags : a.tags,
+        tags: mergedTags.isNotEmpty ? mergedTags : a.tags,
       );
     }).toList();
 
@@ -132,33 +143,37 @@ class LiveNewsRepository implements NewsRepository {
       articles = articles.where((a) => a.tags.any((t) => t.id == categoryFilter)).toList();
     }
 
-    // Sort by prioritizing user preferences (matching countries, companies, orgs, categories)
+    // Sort combining serverless ML recommendationScore + local preference boosts + visualQuality
     articles.sort((a, b) {
       final scoreA = _calculateRelevanceScore(a, preferences);
       final scoreB = _calculateRelevanceScore(b, preferences);
 
-      if (scoreA != scoreB) {
-        return scoreB.compareTo(scoreA); // Higher priority first
+      if ((scoreA - scoreB).abs() > 0.001) {
+        return scoreB.compareTo(scoreA);
       }
-      return b.publishedAt.compareTo(a.publishedAt); // Newest first
+      return b.publishedAt.compareTo(a.publishedAt);
     });
 
-    // Mark the top article as hero if appropriate
+    // Ensure Hero is assigned to the top visually verified article
     if (articles.isNotEmpty) {
-      final first = articles.first;
-      articles[0] = first.copyWith(isHero: true, isBreaking: true);
+      final heroIdx = articles.indexWhere((a) => a.hasValidImage);
+      final targetIdx = heroIdx >= 0 ? heroIdx : 0;
+      articles[targetIdx] = articles[targetIdx].copyWith(isHero: true, isBreaking: true);
     }
 
     return articles;
   }
 
-  int _calculateRelevanceScore(Article article, UserPreferences preferences) {
-    var score = 0;
+  double _calculateRelevanceScore(Article article, UserPreferences preferences) {
+    var score = article.recommendationScore * 10.0;
     for (final tag in article.tags) {
-      if (preferences.selectedCountryIds.contains(tag.id)) score += 10;
-      if (preferences.followedCompanyIds.contains(tag.id)) score += 12;
-      if (preferences.followedOrganizationIds.contains(tag.id)) score += 8;
-      if (preferences.selectedCategoryIds.contains(tag.id)) score += 5;
+      if (preferences.selectedCountryIds.contains(tag.id)) score += 10.0;
+      if (preferences.followedCompanyIds.contains(tag.id)) score += 12.0;
+      if (preferences.followedOrganizationIds.contains(tag.id)) score += 8.0;
+      if (preferences.selectedCategoryIds.contains(tag.id)) score += 5.0;
+    }
+    if (!article.hasValidImage) {
+      score -= 3.0; // Penalize imageless items for top/hero slots
     }
     return score;
   }
@@ -192,7 +207,6 @@ class LiveNewsRepository implements NewsRepository {
     final cleanQuery = query.trim();
     if (cleanQuery.isEmpty) return _cachedArticles;
 
-    // 1. Check local matches in cached feed
     final localMatches = _cachedArticles.where((a) {
       final inTitle = a.title.toLowerCase().contains(cleanQuery.toLowerCase());
       final inSummary = a.summary.toLowerCase().contains(cleanQuery.toLowerCase());
@@ -204,7 +218,6 @@ class LiveNewsRepository implements NewsRepository {
       return inTitle || inSummary || inTags;
     }).toList();
 
-    // 2. Query open web live search
     try {
       final liveResults = await rssDataSource.searchLiveArticles(cleanQuery);
       if (liveResults.isNotEmpty) {

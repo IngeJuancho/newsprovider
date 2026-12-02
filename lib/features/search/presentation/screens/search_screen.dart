@@ -5,6 +5,7 @@ import 'package:newsprovider/features/search/presentation/providers/search_provi
 import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
+import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/theme/app_colors.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
@@ -94,6 +95,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               textInputAction: TextInputAction.search,
               onSubmitted: (val) {
                 ref.read(searchQueryProvider.notifier).updateQuery(val);
+                ref
+                    .read(telemetryServiceProvider)
+                    .recordSearch(val, preferences: preferences);
               },
               onChanged: (val) {
                 ref.read(searchQueryProvider.notifier).updateQuery(val);
@@ -182,6 +186,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   onPressed: () {
                     _controller.text = query;
                     ref.read(searchQueryProvider.notifier).updateQuery(query);
+                    ref
+                        .read(telemetryServiceProvider)
+                        .recordSearch(query, preferences: preferences);
                   },
                 );
               },
