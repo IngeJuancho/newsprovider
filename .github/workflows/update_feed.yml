@@ -2,8 +2,8 @@ name: Update NewsProvider Recommendation Feed
 
 on:
   schedule:
-    # Runs every 3 hours automatically
-    - cron: '0 */3 * * *'
+    # Runs every 30 minutes (staggered at :07 and :37 to avoid GitHub Actions :00/:30 queue spikes)
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
