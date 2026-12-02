@@ -30,6 +30,7 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
   Article? _translatedArticle;
   bool _showTranslated = false;
   bool _isTranslating = false;
+  bool _translationPromptDismissed = false;
   late final TelemetryService _telemetry;
 
   @override
@@ -57,7 +58,7 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
     super.dispose();
   }
 
-  Future<void> _toggleTranslate(Article article) async {
+  Future<void> _toggleTranslate(Article article, String targetLanguage) async {
     if (_showTranslated) {
       setState(() => _showTranslated = false);
       return;
@@ -69,8 +70,9 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
 
     setState(() => _isTranslating = true);
     final translator = ref.read(translationServiceProvider);
-    final translated = await translator.translateArticleIfNeeded(
+    final translated = await translator.translateArticle(
       article,
+      targetLanguage: targetLanguage,
       forceTranslate: true,
     );
     if (!mounted) return;
@@ -128,9 +130,13 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                           ),
                     tooltip: _showTranslated
                         ? 'Ver texto original'
-                        : 'Traducir al español',
-                    onPressed:
-                        _isTranslating ? null : () => _toggleTranslate(article),
+                        : 'Traducir a ${TranslationService.languageDisplayName(ref.watch(preferencesProvider).preferredLanguage)}',
+                    onPressed: _isTranslating
+                        ? null
+                        : () => _toggleTranslate(
+                              article,
+                              ref.read(preferencesProvider).preferredLanguage,
+                            ),
                   ),
                   Consumer(
                     builder: (context, ref, _) {
@@ -222,6 +228,17 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
             return const Center(child: Text('Noticia no encontrada'));
           }
           _loadedArticle = rawArticle;
+          final preferredLang = ref.watch(preferencesProvider).preferredLanguage;
+          final preferredLangName =
+              TranslationService.languageDisplayName(preferredLang);
+          final detectedSourceLang = TranslationService.detectLanguageHeuristic(
+            '${rawArticle.title} ${rawArticle.summary}',
+          );
+          final shouldAskTranslate = !_showTranslated &&
+              !_translationPromptDismissed &&
+              detectedSourceLang != 'unknown' &&
+              detectedSourceLang != preferredLang;
+
           final article =
               _showTranslated && _translatedArticle != null
                   ? _translatedArticle!
@@ -240,6 +257,69 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                   article: article,
                   aspectRatio: 16 / 9,
                 ),
+
+                if (shouldAskTranslate)
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryBlue.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.primaryBlue.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.translate_rounded,
+                          size: 18,
+                          color: AppColors.primaryBlue,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'Detectado en ${TranslationService.languageDisplayName(detectedSourceLang)}. ¿Traducir a $preferredLangName?',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: _isTranslating
+                              ? null
+                              : () => _toggleTranslate(rawArticle, preferredLang),
+                          child: _isTranslating
+                              ? const SizedBox(
+                                  width: 14,
+                                  height: 14,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Text(
+                                  'Traducir',
+                                  style: TextStyle(fontWeight: FontWeight.w700),
+                                ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close, size: 16),
+                          tooltip: 'Mantener original',
+                          constraints: const BoxConstraints(
+                            minWidth: 32,
+                            minHeight: 32,
+                          ),
+                          padding: EdgeInsets.zero,
+                          onPressed: () {
+                            setState(
+                              () => _translationPromptDismissed = true,
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
 
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),

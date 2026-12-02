@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../../core/services/translation_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../preferences/presentation/providers/preferences_provider.dart';
 
-class ArticleWebViewScreen extends StatefulWidget {
+class ArticleWebViewScreen extends ConsumerStatefulWidget {
   final String url;
   final String? title;
 
@@ -14,14 +17,16 @@ class ArticleWebViewScreen extends StatefulWidget {
   });
 
   @override
-  State<ArticleWebViewScreen> createState() => _ArticleWebViewScreenState();
+  ConsumerState<ArticleWebViewScreen> createState() =>
+      _ArticleWebViewScreenState();
 }
 
-class _ArticleWebViewScreenState extends State<ArticleWebViewScreen> {
+class _ArticleWebViewScreenState extends ConsumerState<ArticleWebViewScreen> {
   late final WebViewController _controller;
   double _progress = 0.0;
   bool _isLoading = true;
   bool _isTranslatedMode = false;
+  bool _promptDismissed = false;
 
   @override
   void initState() {
@@ -74,10 +79,29 @@ class _ArticleWebViewScreenState extends State<ArticleWebViewScreen> {
     }
   }
 
+  void _toggleWebTranslation(String targetLang) {
+    setState(() => _isTranslatedMode = !_isTranslatedMode);
+    final targetUrl = _isTranslatedMode
+        ? 'https://translate.google.com/translate?sl=auto&tl=$targetLang&u=${Uri.encodeComponent(widget.url)}'
+        : widget.url;
+    _controller.loadRequest(Uri.parse(targetUrl));
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final preferredLang = ref.watch(preferencesProvider).preferredLanguage;
+    final preferredLangName =
+        TranslationService.languageDisplayName(preferredLang);
+
+    final detectedLang = TranslationService.detectLanguageHeuristic(
+      widget.title ?? '',
+    );
+    final shouldShowPrompt = !_isTranslatedMode &&
+        !_promptDismissed &&
+        detectedLang != 'unknown' &&
+        detectedLang != preferredLang;
 
     return PopScope(
       canPop: false,
@@ -94,12 +118,14 @@ class _ArticleWebViewScreenState extends State<ArticleWebViewScreen> {
           titleSpacing: 0,
           title: Row(
             children: [
-              const Icon(Icons.lock_outline, size: 14, color: AppColors.marketGain),
+              const Icon(Icons.lock_outline,
+                  size: 14, color: AppColors.marketGain),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
                   _domain,
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w700),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -115,14 +141,8 @@ class _ArticleWebViewScreenState extends State<ArticleWebViewScreen> {
               ),
               tooltip: _isTranslatedMode
                   ? 'Ver página original'
-                  : 'Traducir web al español',
-              onPressed: () {
-                setState(() => _isTranslatedMode = !_isTranslatedMode);
-                final targetUrl = _isTranslatedMode
-                    ? 'https://translate.google.com/translate?sl=auto&tl=es&u=${Uri.encodeComponent(widget.url)}'
-                    : widget.url;
-                _controller.loadRequest(Uri.parse(targetUrl));
-              },
+                  : 'Traducir web a $preferredLangName',
+              onPressed: () => _toggleWebTranslation(preferredLang),
             ),
             IconButton(
               icon: const Icon(Icons.refresh, size: 20),
@@ -162,9 +182,56 @@ class _ArticleWebViewScreenState extends State<ArticleWebViewScreen> {
                 )
               : null,
         ),
-        body: Container(
-          color: isDark ? AppColors.darkBackground : Colors.white,
-          child: WebViewWidget(controller: _controller),
+        body: Column(
+          children: [
+            if (shouldShowPrompt)
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                color: AppColors.primaryBlue.withValues(alpha: 0.12),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.translate_rounded,
+                      size: 16,
+                      color: AppColors.primaryBlue,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Detectado en ${TranslationService.languageDisplayName(detectedLang)}. ¿Traducir a $preferredLangName?',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => _toggleWebTranslation(preferredLang),
+                      child: const Text(
+                        'Traducir',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 16),
+                      constraints: const BoxConstraints(
+                        minWidth: 28,
+                        minHeight: 28,
+                      ),
+                      padding: EdgeInsets.zero,
+                      onPressed: () => setState(() => _promptDismissed = true),
+                    ),
+                  ],
+                ),
+              ),
+            Expanded(
+              child: Container(
+                color: isDark ? AppColors.darkBackground : Colors.white,
+                child: WebViewWidget(controller: _controller),
+              ),
+            ),
+          ],
         ),
       ),
     );

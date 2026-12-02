@@ -11,6 +11,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
   static const _keyCategories = 'pref_categories';
   static const _keyCustomCountries = 'pref_custom_countries';
   static const _keyCustomCompanies = 'pref_custom_companies';
+  static const _keyPreferredLanguage = 'pref_preferred_language';
 
   @override
   UserPreferences build() {
@@ -35,6 +36,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
       final customCompanies = customCompaniesJson
           .map((item) => EntityTag.fromJson(jsonDecode(item) as Map<String, dynamic>))
           .toList();
+      final preferredLang = prefs.getString(_keyPreferredLanguage) ?? 'es';
 
       state = state.copyWith(
         selectedCountryIds: countries,
@@ -43,6 +45,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
         selectedCategoryIds: categories,
         customCountries: customCountries,
         customCompanies: customCompanies,
+        preferredLanguage: preferredLang,
       );
     } catch (_) {
       // Fallback to defaults
@@ -173,6 +176,12 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
     state = state.copyWith(selectedCategoryIds: updated);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_keyCategories, updated.toList());
+  }
+
+  Future<void> setPreferredLanguage(String languageCode) async {
+    state = state.copyWith(preferredLanguage: languageCode);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyPreferredLanguage, languageCode);
   }
 }
 

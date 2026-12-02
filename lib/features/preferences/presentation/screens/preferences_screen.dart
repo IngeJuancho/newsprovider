@@ -531,7 +531,52 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
           ),
           const SizedBox(height: 28),
 
-          // Section 5: Serverless ML Sync (Optional Gist)
+          // Section 5: Preferred Reading Language
+          _buildSectionHeader(
+            context,
+            icon: Icons.translate_rounded,
+            title: 'Idioma de Lectura Preferido',
+            subtitle:
+                'Si una noticia está en otro idioma, la app lo detectará y te preguntará si deseas traducirla',
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: UserPreferences.supportedLanguages.entries.map((entry) {
+              final isSelected = preferences.preferredLanguage == entry.key;
+              return ChoiceChip(
+                selected: isSelected,
+                label: Text(entry.value),
+                labelStyle: TextStyle(
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected
+                      ? Colors.white
+                      : (isDark
+                          ? AppColors.darkTextPrimary
+                          : AppColors.lightTextPrimary),
+                ),
+                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
+                selectedColor: AppColors.primaryBlue,
+                side: BorderSide(
+                  color: isSelected
+                      ? AppColors.primaryBlue
+                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                  width: 1,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                onSelected: (_) async {
+                  await notifier.setPreferredLanguage(entry.key);
+                },
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 28),
+
+          // Section 6: Serverless ML Sync (Optional Gist)
           _buildSectionHeader(
             context,
             icon: Icons.hub_outlined,

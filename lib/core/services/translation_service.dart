@@ -13,10 +13,30 @@ class TranslationService {
     caseSensitive: false,
   );
 
+  static final RegExp _englishWordsRegex = RegExp(
+    r'\b(the|and|for|with|that|from|this|after|stocks|market|shares|says|will|over|into|about|earnings|report)\b',
+    caseSensitive: false,
+  );
+
+  static final RegExp _portugueseWordsRegex = RegExp(
+    r'\b(não|são|para|com|dos|das|uma|sobre|após|governo|mercado|economia|ações)\b',
+    caseSensitive: false,
+  );
+
+  static final RegExp _frenchWordsRegex = RegExp(
+    r'\b(les|des|dans|pour|avec|sur|une|qui|selon|après|économie|marché|gouvernement)\b',
+    caseSensitive: false,
+  );
+
+  static final RegExp _germanWordsRegex = RegExp(
+    r'\b(der|die|das|und|für|mit|von|auf|nach|über|wirtschaft|markt|regierung)\b',
+    caseSensitive: false,
+  );
+
   TranslationService({ApiClient? apiClient})
       : _apiClient = apiClient ?? ApiClient();
 
-  /// Quick heuristic check to avoid translating text that is already in Spanish.
+  /// Quick local heuristic to detect Spanish text.
   static bool looksSpanish(String text) {
     final clean = text.trim();
     if (clean.isEmpty) return true;
@@ -26,17 +46,82 @@ class TranslationService {
     return _spanishWordsRegex.allMatches(clean).length >= 2;
   }
 
-  /// Translates text to Spanish via Google Translate public endpoint with caching.
-  Future<String> translateToSpanish(
+  /// Heuristic language detector returning ISO code ('es', 'en', 'pt', 'fr', 'de', or 'unknown').
+  static String detectLanguageHeuristic(String text) {
+    final clean = text.trim();
+    if (clean.isEmpty) return 'unknown';
+
+    final esScore = _spanishWordsRegex.allMatches(clean).length +
+        (RegExp(r'[ñ¿¡]', caseSensitive: false).hasMatch(clean) ? 3 : 0);
+    final enScore = _englishWordsRegex.allMatches(clean).length;
+    final ptScore = _portugueseWordsRegex.allMatches(clean).length +
+        (RegExp(r'[ãõç]', caseSensitive: false).hasMatch(clean) ? 2 : 0);
+    final frScore = _frenchWordsRegex.allMatches(clean).length;
+    final deScore = _germanWordsRegex.allMatches(clean).length +
+        (RegExp(r'[äöüß]', caseSensitive: false).hasMatch(clean) ? 2 : 0);
+
+    final scores = <String, int>{
+      'es': esScore,
+      'en': enScore,
+      'pt': ptScore,
+      'fr': frScore,
+      'de': deScore,
+    };
+
+    String bestLang = 'unknown';
+    int bestVal = 1; // Minimum threshold of 2 matches to be confident
+    scores.forEach((lang, val) {
+      if (val > bestVal) {
+        bestVal = val;
+        bestLang = lang;
+      }
+    });
+    return bestLang;
+  }
+
+  /// Returns true when the text clearly looks like a different language than [preferredLang].
+  static bool isDifferentFromPreferredLanguage(
+    String text,
+    String preferredLang,
+  ) {
+    final detected = detectLanguageHeuristic(text);
+    if (detected == 'unknown') return false;
+    return detected != preferredLang;
+  }
+
+  static String languageDisplayName(String code) {
+    switch (code) {
+      case 'es':
+        return 'Español';
+      case 'en':
+        return 'Inglés';
+      case 'pt':
+        return 'Portugués';
+      case 'fr':
+        return 'Francés';
+      case 'de':
+        return 'Alemán';
+      default:
+        return 'otro idioma';
+    }
+  }
+
+  /// Translates text to [targetLanguage] via Google Translate public endpoint with caching.
+  Future<String> translateText(
     String text, {
+    String targetLanguage = 'es',
     bool forceTranslate = false,
   }) async {
     final clean = text.trim();
     if (clean.isEmpty) return clean;
-    if (!forceTranslate && looksSpanish(clean)) return clean;
+    if (!forceTranslate &&
+        detectLanguageHeuristic(clean) == targetLanguage) {
+      return clean;
+    }
 
-    if (_cache.containsKey(clean)) {
-      return _cache[clean]!;
+    final cacheKey = '$targetLanguage::$clean';
+    if (_cache.containsKey(cacheKey)) {
+      return _cache[cacheKey]!;
     }
 
     try {
@@ -45,7 +130,7 @@ class TranslationService {
         queryParameters: {
           'client': 'gtx',
           'sl': 'auto',
-          'tl': 'es',
+          'tl': targetLanguage,
           'dt': 't',
           'q': clean.length > 2500 ? clean.substring(0, 2500) : clean,
         },
@@ -63,8 +148,8 @@ class TranslationService {
 
       if (data is List && data.isNotEmpty && data[0] is List) {
         final srcLang = data.length > 2 ? data[2]?.toString() ?? '' : '';
-        if (srcLang.startsWith('es')) {
-          _cache[clean] = clean;
+        if (srcLang.startsWith(targetLanguage)) {
+          _cache[cacheKey] = clean;
           return clean;
         }
 
@@ -76,7 +161,7 @@ class TranslationService {
         }
         final translated = buffer.toString().trim();
         if (translated.isNotEmpty) {
-          _cache[clean] = translated;
+          _cache[cacheKey] = translated;
           return translated;
         }
       }
@@ -87,20 +172,29 @@ class TranslationService {
     return clean;
   }
 
-  /// Translates an Article's title, summary, and content if not already in Spanish.
-  Future<Article> translateArticleIfNeeded(
+  /// Translates an Article's title, summary, and content into [targetLanguage].
+  Future<Article> translateArticle(
     Article article, {
-    bool forceTranslate = false,
+    String targetLanguage = 'es',
+    bool forceTranslate = true,
   }) async {
-    if (!forceTranslate && looksSpanish('${article.title} ${article.summary}')) {
-      return article;
-    }
-
     final results = await Future.wait([
-      translateToSpanish(article.title, forceTranslate: forceTranslate),
-      translateToSpanish(article.summary, forceTranslate: forceTranslate),
+      translateText(
+        article.title,
+        targetLanguage: targetLanguage,
+        forceTranslate: forceTranslate,
+      ),
+      translateText(
+        article.summary,
+        targetLanguage: targetLanguage,
+        forceTranslate: forceTranslate,
+      ),
       if (article.content != null && article.content != article.summary)
-        translateToSpanish(article.content!, forceTranslate: forceTranslate)
+        translateText(
+          article.content!,
+          targetLanguage: targetLanguage,
+          forceTranslate: forceTranslate,
+        )
       else
         Future.value(''),
     ]);
@@ -116,14 +210,6 @@ class TranslationService {
       title: translatedTitle,
       summary: translatedSummary,
       content: translatedContent,
-    );
-  }
-
-  /// Translates a batch of articles concurrently (for live search / fallback RSS).
-  Future<List<Article>> translateArticlesBatch(List<Article> articles) async {
-    if (articles.isEmpty) return articles;
-    return Future.wait(
-      articles.map((a) => translateArticleIfNeeded(a)),
     );
   }
 }

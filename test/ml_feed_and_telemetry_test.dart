@@ -143,17 +143,26 @@ void main() {
   });
 
   group('TranslationService Tests', () {
-    test('Correctly distinguishes Spanish vs English text heuristics', () {
+    test('Detects language heuristics and mismatch with preferred language', () {
+      const esText = 'La economía de México crece tras el anuncio del banco central';
+      const enText = 'Nvidia shares surge after strong data center earnings report';
+
+      expect(TranslationService.looksSpanish(esText), isTrue);
+      expect(TranslationService.looksSpanish(enText), isFalse);
+
+      expect(TranslationService.detectLanguageHeuristic(esText), equals('es'));
+      expect(TranslationService.detectLanguageHeuristic(enText), equals('en'));
+
       expect(
-        TranslationService.looksSpanish(
-          'La economía de México crece tras el anuncio del banco central',
-        ),
+        TranslationService.isDifferentFromPreferredLanguage(enText, 'es'),
         isTrue,
       );
       expect(
-        TranslationService.looksSpanish(
-          'Nvidia shares surge after strong data center earnings report',
-        ),
+        TranslationService.isDifferentFromPreferredLanguage(esText, 'es'),
+        isFalse,
+      );
+      expect(
+        TranslationService.isDifferentFromPreferredLanguage(enText, 'en'),
         isFalse,
       );
     });

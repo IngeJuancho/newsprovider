@@ -5,13 +5,11 @@ import '../datasources/serverless_feed_datasource.dart';
 import '../datasources/entity_detection_service.dart';
 import 'mock_news_repository.dart';
 import '../../../../core/config/news_sources_config.dart';
-import '../../../../core/services/translation_service.dart';
 import '../../../preferences/domain/models/user_preferences.dart';
 
 class LiveNewsRepository implements NewsRepository {
   final RssNewsDataSource rssDataSource;
   final ServerlessFeedDataSource? serverlessDataSource;
-  final TranslationService? translationService;
   final MockNewsRepository mockRepository;
   final EntityDetectionService entityDetectionService;
 
@@ -23,7 +21,6 @@ class LiveNewsRepository implements NewsRepository {
   LiveNewsRepository({
     required this.rssDataSource,
     this.serverlessDataSource,
-    this.translationService,
     MockNewsRepository? mockRepository,
     this.entityDetectionService = const EntityDetectionService(),
   }) : mockRepository = mockRepository ?? MockNewsRepository();
@@ -106,12 +103,7 @@ class LiveNewsRepository implements NewsRepository {
         }
 
         if (uniqueArticles.isNotEmpty) {
-          var finalArticles = uniqueArticles.values.toList();
-          if (translationService != null) {
-            finalArticles =
-                await translationService!.translateArticlesBatch(finalArticles);
-          }
-          _cachedArticles = finalArticles;
+          _cachedArticles = uniqueArticles.values.toList();
           _lastFetchTime = DateTime.now();
           _lastPreferencesSignature = currentSignature;
         } else if (_cachedArticles.isEmpty) {
@@ -227,12 +219,8 @@ class LiveNewsRepository implements NewsRepository {
     }).toList();
 
     try {
-      var liveResults = await rssDataSource.searchLiveArticles(cleanQuery);
+      final liveResults = await rssDataSource.searchLiveArticles(cleanQuery);
       if (liveResults.isNotEmpty) {
-        if (translationService != null) {
-          liveResults =
-              await translationService!.translateArticlesBatch(liveResults);
-        }
         for (final a in liveResults) {
           if (!_cachedArticles.any((c) => c.id == a.id)) {
             _cachedArticles.add(a);

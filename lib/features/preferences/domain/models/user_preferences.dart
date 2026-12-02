@@ -9,6 +9,7 @@ class UserPreferences {
   final Set<String> selectedCategoryIds;
   final List<EntityTag> customCountries;
   final List<EntityTag> customCompanies;
+  final String preferredLanguage; // 'es', 'en', 'pt', 'fr', 'de'
 
   const UserPreferences({
     this.selectedCountryIds = const {'us', 'mx', 'de'},
@@ -17,7 +18,16 @@ class UserPreferences {
     this.selectedCategoryIds = const {'markets', 'geopolitics', 'economy', 'tech'},
     this.customCountries = const [],
     this.customCompanies = const [],
+    this.preferredLanguage = 'es',
   });
+
+  static const Map<String, String> supportedLanguages = {
+    'es': '🇪🇸 Español',
+    'en': '🇺🇸 English',
+    'pt': '🇧🇷 Português',
+    'fr': '🇫🇷 Français',
+    'de': '🇩🇪 Deutsch',
+  };
 
   UserPreferences copyWith({
     Set<String>? selectedCountryIds,
@@ -26,6 +36,7 @@ class UserPreferences {
     Set<String>? selectedCategoryIds,
     List<EntityTag>? customCountries,
     List<EntityTag>? customCompanies,
+    String? preferredLanguage,
   }) {
     return UserPreferences(
       selectedCountryIds: selectedCountryIds ?? this.selectedCountryIds,
@@ -34,6 +45,7 @@ class UserPreferences {
       selectedCategoryIds: selectedCategoryIds ?? this.selectedCategoryIds,
       customCountries: customCountries ?? this.customCountries,
       customCompanies: customCompanies ?? this.customCompanies,
+      preferredLanguage: preferredLanguage ?? this.preferredLanguage,
     );
   }
 
