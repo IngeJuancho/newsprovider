@@ -1,0 +1,1980 @@
+{
+  "generatedAt": "2026-12-02T00:09:53.894791+00:00",
+  "totalArticles": 60,
+  "topTopics": [
+    "Nvidia",
+    "México",
+    "Inteligencia Artificial",
+    "Reserva Federal"
+  ],
+  "articles": [
+    {
+      "id": "np-dffaffe06f7a2a1f",
+      "title": "Morgan Stanley’s Mike Wilson: “The Next Leg of the Bull Market Is Beginning.” Broadcom, Not Nvidia, Leads It",
+      "summary": "Key TakeawaysMorgan Stanley’s Mike Wilson called the chip correction over and added Broadcom, TSMC, ASML and Alphabet to its buy list, and its chip analyst made Broadcom the bank’s top pick over Nvidia. The swap looks right: Broadcom stays clear of the China questions around Nvidia.",
+      "url": "https://www.tikr.com/blog/morgan-stanleys-mike-wilson-the-next-leg-of-the-bull-market-is-beginning-broadcom-not-nvidia-leads-it?ref=yahoofinance&tlnk=yf-261201-32358888&.tsrc=rss",
+      "publishedAt": "2026-12-01T23:45:46+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Key TakeawaysMorgan Stanley’s Mike Wilson called the chip correction over and added Broadcom, TSMC, ASML and Alphabet to its buy list, and its chip analyst made Broadcom the bank’s top pick over Nvidia. The swap looks right: Broadcom stays clear of the China questions around Nvidia.",
+      "imageUrl": "https://res.cloudinary.com/tikr/images/w_600,h_400,c_scale/f_webp,q_auto/v1791459629/images/FEATURED-IMAGE-MAKER-1716/FEATURED-IMAGE-MAKER-1716.png?_i=AA",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": true,
+      "isBreaking": true,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7806,
+      "semanticSimilarity": 0.6717,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-30b6cb56b66fb271",
+      "title": "How Jensen Huang’s ties to Trump may have saved his job at Nvidia",
+      "summary": "Jensen Huang has returned as Nvidia’s CEO. On “CNN Breaks It Down,” CNN AI Correspondent Hadas Gold tells Phil Mattingly and Matt Egan why Silicon Valley executives are investing so much in building ties with President Trump, and what Huang’s recent hot mic praise of the president reveals. Go to cnn.com/BreaksItDown to watch.",
+      "url": "https://www.cnn.com/2026/12/01/business/video/president-hot-mic-bid-vod-hrzn?cid=external-feeds_iluminar_yahoo&.tsrc=rss",
+      "publishedAt": "2026-12-01T22:52:25+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Jensen Huang has returned as Nvidia’s CEO. On “CNN Breaks It Down,” CNN AI Correspondent Hadas Gold tells Phil Mattingly and Matt Egan why Silicon Valley executives are investing so much in building ties with President Trump, and what Huang’s recent hot mic praise of the president reveals. Go to cnn.com/BreaksItDown to watch.",
+      "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/presidenthotmic-00-01-37-02-still001.jpg?c=16x9&q=w_800,c_fill",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7648,
+      "semanticSimilarity": 0.6679,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-2f68e438da55fcac",
+      "title": "S&P 500, Nasdaq Gain On Support From Revival In AI Trade — AMD, NVDA, TSLA, CBRS In Focus",
+      "summary": "Nvidia CEO Jensen Huang told lawmakers he doesn’t believe he gave sensitive information to an alleged Chinese spy.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-gain-on-support-from-revival-in-ai-trade-amd-nvda-tsla-cbrs-in-focus/cNP6pu2R9Y7?.tsrc=rss",
+      "publishedAt": "2026-12-01T22:54:47+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Nvidia CEO Jensen Huang told lawmakers he doesn’t believe he gave sensitive information to an alleged Chinese spy.",
+      "imageUrl": "https://news.stocktwits-cdn.com/large_Stock_exchange_fcaab528b2.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7515,
+      "semanticSimilarity": 0.6466,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-f8040ff3f65ce429",
+      "title": "Nvidia wants to shake up its board. Replacing Jensen Huang's inner circle won't be easy.",
+      "summary": "Board changes at Nvidia won't happen overnight.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-wants-to-shake-up-its-board-replacing-jensen-huangs-inner-circle-wont-be-easy-230000375.html?.tsrc=rss",
+      "publishedAt": "2026-12-01T23:00:00+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Board changes at Nvidia won't happen overnight.",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/c3147e8c79747738a812a67d7be2bdd556606715d5a2233cc971529433b42e71/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fs.yimg.com%2Fos%2Fcreatr-uploaded-images%2F2024-05%2F44364a60-1e8f-11ef-addf-1a7c9b80a338",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7461,
+      "semanticSimilarity": 0.6363,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-cb1ad7a7ac06b4ce",
+      "title": "Warren Buffett, Legendary Investor And American Icon, Dies At 96",
+      "summary": "Berkshire Hathaway CEO Greg Abel paid tribute to Warren Buffett, who transformed a dying textile mill into an S&P 500 giant.",
+      "url": "https://finance.yahoo.com/m/83693fae-f729-3dab-97db-b31f9efad65d/warren-buffett%2C-legendary.html?.tsrc=rss",
+      "publishedAt": "2026-12-01T23:42:40+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Berkshire Hathaway CEO Greg Abel paid tribute to Warren Buffett, who transformed a dying textile mill into an S&P 500 giant.",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/e80740e88a46103f3dbf2241917534e2d10a0e599467af9061250f2fe93ac34d/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fibd.com%2Fe61bf96af64f5f88f998753132b48858.jpg_up.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5026,
+      "semanticSimilarity": 0.5529,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-f90f1ffc31b5d8d5",
+      "title": "Nvidia VP Said to Have Affair With CEO Jensen Huang Is on Leave",
+      "summary": "An Nvidia Corp. executive who reportedly had an affair with Chief Executive Officer Jensen Huang is on leave, according to a person familiar with the matter. She hasn't been seen in the office since news of the relationship broke. Bloomberg's Ed Ludlow is in Washington, DC covering the Huang hearings and he joins \"Balance of Power.\"",
+      "url": "https://finance.yahoo.com/video/nvidia-vp-said-affair-ceo-225043738.html?.tsrc=rss",
+      "publishedAt": "2026-12-01T22:50:43+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "An Nvidia Corp. executive who reportedly had an affair with Chief Executive Officer Jensen Huang is on leave, according to a person familiar with the matter. She hasn't been seen in the office since news of the relationship broke. Bloomberg's Ed Ludlow is in Washington, DC covering the Huang hearings and he joins \"Balance of Power.\"",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/9769edac697f4cc55209b5e5cb55bdd3e6922c6e09eb4f78e629ee2a53200a3f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fbloomberg_markets_video_2%2Fd9b2f0e88a2e3c3ce9d7dc92b2dd8bed.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7387,
+      "semanticSimilarity": 0.6284,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-9970e08ebd69b079",
+      "title": "¿Por qué Jensen Huang debe comparecer ante el Congreso de EE. UU. por su relación extramarital?",
+      "summary": "El director ejecutivo de Nvidia, Jensen Huang, acude este 1 de diciembre al Capitolio para responder ante legisladores estadounidenses por el escándalo de relaciones sexuales y presunto espionaje vinculado con China, que ha sacudido los mercados mundiales y planteado interrogantes sobre la seguridad nacional en torno a una de las empresas más valiosas del mundo. ¿Por qué el magnate debe comparecer ante el Congreso estadounidense? Lo analizamos con Juan Belikow, experto en Relaciones Internacionales, Defensa y Seguridad Internacional.",
+      "url": "https://www.france24.com/es/video/20261201-por-qu%C3%A9-jensen-huang-debe-comparecer-ante-el-congreso-de-ee-uu-por-su-relaci%C3%B3n-extramarital",
+      "publishedAt": "2026-12-01T22:20:48+00:00",
+      "sourceName": "France 24",
+      "content": "El director ejecutivo de Nvidia, Jensen Huang, acude este 1 de diciembre al Capitolio para responder ante legisladores estadounidenses por el escándalo de relaciones sexuales y presunto espionaje vinculado con China, que ha sacudido los mercados mundiales y planteado interrogantes sobre la seguridad nacional en torno a una de las empresas más valiosas del mundo. ¿Por qué el magnate debe comparecer ante el Congreso estadounidense? Lo analizamos con Juan Belikow, experto en Relaciones Internacionales, Defensa y Seguridad Internacional.",
+      "imageUrl": "https://s.france24.com/media/display/9c14952a-edc7-11f1-9fc2-f3f429403790/w:1024/p:16x9/ES-20261201-071241-072340-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7375,
+      "semanticSimilarity": 0.6381,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-03e9a758886cbbe1",
+      "title": "What to know about Jensen Huang’s ‘very carefully worded’ statement",
+      "summary": "CNN Senior Reporter Matt Egan says Nvidia’s CEO is “saying all the right things,” in closed-door House testimony, but his prepared statement is “very couched, very carefully worded” and he still has “a lot of work to do to repair trust” on Capitol Hill. Go to cnn.com/BreaksItDown to watch.",
+      "url": "https://www.cnn.com/2026/12/01/business/video/huangs-statements-bid-vod-hrzn?cid=external-feeds_iluminar_yahoo&.tsrc=rss",
+      "publishedAt": "2026-12-01T23:00:20+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "CNN Senior Reporter Matt Egan says Nvidia’s CEO is “saying all the right things,” in closed-door House testimony, but his prepared statement is “very couched, very carefully worded” and he still has “a lot of work to do to repair trust” on Capitol Hill. Go to cnn.com/BreaksItDown to watch.",
+      "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/huangsstatements-00-01-26-19-still001.jpg?c=16x9&q=w_800,c_fill",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7264,
+      "semanticSimilarity": 0.6058,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-0afbb2ac2e1cf355",
+      "title": "Dow Jones Futures: Market Clears Key Level As Nvidia, Bloom Energy Lead AI Rebound; Warren Buffett Dies",
+      "summary": "The market rally cleared a hurdle, with more to come. Nvidia and Bloom Energy led AI stocks. Okta led earnings movers. Warren Buffett has died at age 96.",
+      "url": "https://finance.yahoo.com/m/df13f027-81bb-32fa-b436-f6b13b69925c/dow-jones-futures%3A-market.html?.tsrc=rss",
+      "publishedAt": "2026-12-01T23:50:28+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "The market rally cleared a hurdle, with more to come. Nvidia and Bloom Energy led AI stocks. Okta led earnings movers. Warren Buffett has died at age 96.",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/1fd04489e975c5ef2dc9820ca2268f6e171019579ec1e94bb70daefd695fb161/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fibd.com%2F42b76dcedebfad4b61c036a4bc9ce343.jpg_up.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7261,
+      "semanticSimilarity": 0.5862,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-b248667911c67332",
+      "title": "Microsoft Stock Is Now Down for 2026. Here's Where I Stand on It.",
+      "summary": "Azure keeps speeding up, but the stock now sits below where it began the year. Is the price finally right?",
+      "url": "https://www.fool.com/investing/2026/12/01/microsoft-stock-is-now-down-for-2026-here-s-where-i-stand-on-it/?.tsrc=rss",
+      "publishedAt": "2026-12-01T23:39:02+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Azure keeps speeding up, but the stock now sits below where it began the year. Is the price finally right?",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Ffdcc4ec1f771e91568e945914c9ec14087a8bf10-1290x860.jpg&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4917,
+      "semanticSimilarity": 0.5375,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-ad347817a1433584",
+      "title": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy",
+      "summary": "The Nvidia CEO is facing questions from members of two congressional committees on Capitol Hill.",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T21:10:26+00:00",
+      "sourceName": "BBC Business",
+      "content": "The Nvidia CEO is facing questions from members of two congressional committees on Capitol Hill.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7abe/live/8f4db840-eda8-11f1-99b6-a35a62fa4264.png",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7181,
+      "semanticSimilarity": 0.6353,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-6d6c03469e8c0b8e",
+      "title": "Jensen Huang dice en el Congreso de EE.UU. que no creía que su amante china fuera una espía y que no le proporcionó información \"sensible\"",
+      "summary": "El director ejecutivo de Nvidia está respondiendo preguntas de miembros de dos comités del Congreso en el Capitolio.",
+      "url": "https://www.bbc.com/mundo/articles/ckx28d4ex248o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T18:07:33+00:00",
+      "sourceName": "BBC Mundo",
+      "content": "El director ejecutivo de Nvidia está respondiendo preguntas de miembros de dos comités del Congreso en el Capitolio.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/92a6/live/e531f3d0-edac-11f1-8bcf-db2bf2d90500.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.7029,
+      "semanticSimilarity": 0.6822,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-6eafb21bdc68085e",
+      "title": "Directo Latam y el desplazamiento de zapatistas para reunirse con familiares de desaparecidos",
+      "summary": "Cientos de militantes del Ejército Zapatista de Liberación Nacional (EZLN) se dirigen a Ciudad de México para reunirse con algunos de los familiares de los más de 130.000 desaparecidos, una crisis que tiene azotado a todo el país. Los zapatistas fueron recibidos por activistas y simpatizantes y se reunirán entre diciembre y enero con las familias para escuchar sus testimonios y conocer sus demandas. Informa nuestro corresponsal Jorge Hurtado.",
+      "url": "https://www.france24.com/es/video/20261201-directo-latam-y-el-desplazamiento-de-zapatistas-para-reunirse-con-familiares-de-desaparecidos",
+      "publishedAt": "2026-12-01T22:32:49+00:00",
+      "sourceName": "France 24",
+      "content": "Cientos de militantes del Ejército Zapatista de Liberación Nacional (EZLN) se dirigen a Ciudad de México para reunirse con algunos de los familiares de los más de 130.000 desaparecidos, una crisis que tiene azotado a todo el país. Los zapatistas fueron recibidos por activistas y simpatizantes y se reunirán entre diciembre y enero con las familias para escuchar sus testimonios y conocer sus demandas. Informa nuestro corresponsal Jorge Hurtado.",
+      "imageUrl": "https://s.france24.com/media/display/332b3eb6-edd5-11f1-b2b0-1991d4929b54/w:1024/p:16x9/ES-20261201-074258-074854-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.682,
+      "semanticSimilarity": 0.6251,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-d2c08a559b339bd4",
+      "title": "Jensen Huang dice que no creía que Alice Huang fuera una espía china y que no le proporcionó \"información sensible\"",
+      "summary": "El jefe de Nvidia asegura ante el Congreso de Estados Unidos que no cometió ninguna falta, aunque pide perdón por sus infidelidades, según su testimonio adelantado a la prensa, ya que la declaración es a puerta cerrada.",
+      "url": "https://www.dw.com/es/jensen-huang-dice-que-no-creía-que-alice-huang-fuera-una-espía-china-y-que-no-le-proporcionó-información-sensible/a-80109121?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T15:41:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "El jefe de Nvidia asegura ante el Congreso de Estados Unidos que no cometió ninguna falta, aunque pide perdón por sus infidelidades, según su testimonio adelantado a la prensa, ya que la declaración es a puerta cerrada.",
+      "imageUrl": "https://static.dw.com/image/80109407_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.6576,
+      "semanticSimilarity": 0.669,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-7dbb4e8db7026fb1",
+      "title": "Warren Buffett Dies At 96 After Building Berkshire Into A $1.2 Trillion Giant: Wall Street, Retail Pays Tribute To Oracle Of Omaha",
+      "summary": "Warren Buffett transformed Berkshire Hathaway from a struggling New England textile manufacturer into one of the world’s largest conglomerates.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/warren-buffett-dies-at-96-after-building-berkshire-into-a-1-2-trillion-giant-wall-street-retail-pays-tribute-to-oracle-of-omaha/cNP6ACtR9YB?.tsrc=rss",
+      "publishedAt": "2026-12-01T23:37:37+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Warren Buffett transformed Berkshire Hathaway from a struggling New England textile manufacturer into one of the world’s largest conglomerates.",
+      "imageUrl": "https://news.stocktwits-cdn.com/large_Getty_Images_967712818_jpg_8b9506f00f.webp",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4955,
+      "semanticSimilarity": 0.544,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-a7afac0b3c2c7470",
+      "title": "Nvidia crea una IA geoespacial que analiza imágenes satelitales: detecta incendios y anticipa desastres",
+      "summary": "GeoNeMo utiliza modelos y agentes de inteligencia artificial para procesar información geográfica y acelerar la respuesta ante emergencias ...",
+      "url": "https://www.infobae.com/tecno/2026/12/01/nvidia-crea-una-ia-geoespacial-que-analiza-imagenes-satelitales-detecta-incendios-y-anticipa-desastres/",
+      "publishedAt": "2026-12-01T11:14:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "GeoNeMo utiliza modelos y agentes de inteligencia artificial para procesar información geográfica y acelerar la respuesta ante emergencias ...",
+      "imageUrl": "https://www.infobae.com/resizer/v2/O64VYAYDWFE3ZJY2MFWOBZCQB4.png?auth=ddb06399fa3a964d0ab7a37ee31e01a9c7fdd9bc409db1fb786ab645d2c124df&smart=true&width=1200&height=630&quality=85",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.6115,
+      "semanticSimilarity": 0.7008,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-0ce15d45d54e4678",
+      "title": "Rubio dice que Nvidia cooperará plenamente con cualquier investigación sobre posible desvío de chips",
+      "summary": "Rubio dice que Nvidia cooperará plenamente con cualquier investigación sobre posible desvío de chips Yahoo Finanzas",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjl0RkN4eVhhWkk0bVV1Vkl4WVd5LVRyTTlraUhKUDV6dzJpM084VzU1TjlESE52REpGZ3dXWm5VeEc4dTk2RTNqNjFhbW85TXNQZ090NXBZaVJLSEJHbE00XzZ6WjBhOGc2R0dxZHpRaS0yQ2FCLTRqclRIbmZpd1FXN1c3WWpFRW5kZjctNVFzR29ic3FZMTRJTElqZWpDVUdmN2FERUFLVjNVWVItZXBySWw?oc=5",
+      "publishedAt": "2026-12-01T19:37:17+00:00",
+      "sourceName": "Yahoo Finanzas",
+      "content": "Rubio dice que Nvidia cooperará plenamente con cualquier investigación sobre posible desvío de chips Yahoo Finanzas",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.6042,
+      "semanticSimilarity": 0.7268,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-c7cc618315889de5",
+      "title": "Científicos de la UBA hallaron una paradoja de la inteligencia artificial: en qué falla más que los humanos",
+      "summary": "Un grupo de investigadores de la Universidad de Buenos Aires (UBA) halló una paradoja de la inteligencia artificial: mientras los humanos mejoran sus decisiones luego de observar un debate, la máquina ...",
+      "url": "https://www.eldestapeweb.com/sociedad/cientificos-uba-hallaron-paradoja-inteligencia-artificial-falla-humanos-2026121203631",
+      "publishedAt": "2026-12-01T15:36:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "Un grupo de investigadores de la Universidad de Buenos Aires (UBA) halló una paradoja de la inteligencia artificial: mientras los humanos mejoran sus decisiones luego de observar un debate, la máquina ...",
+      "imageUrl": "https://cdn.eldestapeweb.com/eldestape/122026/1796165358943.jpg?&cw=1600&ch=900",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.6023,
+      "semanticSimilarity": 0.6628,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-9f7329ac6ada7c32",
+      "title": "México Femenil - Canadá en vivo: resultado y goles de la Selección Mexicana en semifinal Concacaf W, online",
+      "summary": "México Femenil - Canadá en vivo: resultado y goles de la Selección Mexicana en semifinal Concacaf W, online AS México",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNNUhLekJ2NXFtN2pXclVMa283WWt2aXYyMng4dGVRaE92QjBFOTI2VVVmZmlQWm1YMm9hMHFlMnpqQVVNZ1pCWVFtOXFwRTlEcGVuOUF6VVlVZmxuRWRGSjJQd0F4ZkhWcWNGbGlTUlZidE45UnFzLXFMd0pPYnpSdkJuX25xa24ydVplMHlnY01kZV9OOUNadWZhYmFqbWFiSEwxVjNGaGl0a0xJNkZycEZvcy1hN2xEdmcteTJqSEwzZm53VmRxZFBYdzVZQUFkOHloS3lqeV9VNldZSE45UtIB9AFBVV95cUxPZXk3MXU1cnB4aFNEbHY1OVM4ak5DQlVOV2ZXWDZtWmdRT3A0Zk1NdzR2RUxSMzZZTlpQYzFjYU1WSkg0X2VKSkw5RE9ETmExMGxTcUg0UHV0cWpOLWZhd0d4NU4xNnEtVUNoaFZnTl94ZUtNUmsyUHp6WG4yLUEtaHpnQ0xvYmtFUVlOZ1JUc0RyZzJrdG5BNTdLcWh5RGxSZVNzTTg3UWRxTHNaWHI4S2JmRXVfY3pYemJkdlBlY3NuSzRHSTl4QzZuYy1JRDNQNlBHRDdmWlJPUEJGS0w3empaaEIzZ1gwb2Fyd0h0eDM5b1dR?oc=5",
+      "publishedAt": "2026-12-01T23:52:53+00:00",
+      "sourceName": "AS México",
+      "content": "México Femenil - Canadá en vivo: resultado y goles de la Selección Mexicana en semifinal Concacaf W, online AS México",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5987,
+      "semanticSimilarity": 0.6969,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-0bc94df416ffc28b",
+      "title": "Colonos israelíes atacan y vandalizan dos iglesias, un monasterio y un vehículo en Cisjordania",
+      "summary": "Dos iglesias y un vehículo en llamas fueron reportados por residentes locales y autoridades eclesiásticas en Cisjordania, durante la madrugada del martes 1 de diciembre, en medio de un repunte de la violencia ejercida por colonos judíos en el territorio palestino. Los agresores actuaron durante la noche, utilizando pequeños explosivos o neumáticos de coche para iniciar el fuego, según las autoridades religiosas.",
+      "url": "https://www.france24.com/es/video/20261201-colonos-israel%C3%ADes-atacan-y-vandalizan-dos-iglesias-un-monasterio-y-un-veh%C3%ADculo-en-cisjordania",
+      "publishedAt": "2026-12-01T22:38:03+00:00",
+      "sourceName": "France 24",
+      "content": "Dos iglesias y un vehículo en llamas fueron reportados por residentes locales y autoridades eclesiásticas en Cisjordania, durante la madrugada del martes 1 de diciembre, en medio de un repunte de la violencia ejercida por colonos judíos en el territorio palestino. Los agresores actuaron durante la noche, utilizando pequeños explosivos o neumáticos de coche para iniciar el fuego, según las autoridades religiosas.",
+      "imageUrl": "https://s.france24.com/media/display/74ca1a8a-edd6-11f1-90e1-f9cf020caef6/w:1024/p:16x9/ES-20261201-110320-110500-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4905,
+      "semanticSimilarity": 0.5592,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-447f30e807223e07",
+      "title": "Propone Coparmex moderar las alzas salariales en México hasta 2032",
+      "summary": "Propone Coparmex moderar las alzas salariales en México hasta 2032 El Comentario",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9SeDhVU0J2TnEwN0dFM3E0Umx3ZXJjNV85czJ1MnhXQUIxeGpMV2RmZGhvUjhFUWxHazloR3M0R1ZISFFDRXVuRFdkOTQxLVU?oc=5",
+      "publishedAt": "2026-12-02T00:04:22+00:00",
+      "sourceName": "El Comentario",
+      "content": "Propone Coparmex moderar las alzas salariales en México hasta 2032 El Comentario",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5981,
+      "semanticSimilarity": 0.6915,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-68a182c66bf807b3",
+      "title": "Cuáles son las casetas que suben de precio en las carreteras de México",
+      "summary": "Cuáles son las casetas que suben de precio en las carreteras de México EL PAÍS",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNEF5VDFNNjRTdTJBRFlUcjlWZG8ybWpMQ3RtQng0UVdMSzd6enBjMjhzQ1ZGZVoydEQ0Vnhlazk1NzQ2VlVnb0lGamdRVkdzNFVBN2ZEc0hvWU9heU8zMEZvNFpyaTJMUWJkQnhFQTMtcmM3RUlsUHlid3pvOUxMVEhQV0xUWFVDM3BYTVMyRkhZYVk5TTR0TjJPdXc5ZjNWdk5zMkhVcHZzSmczQUkzb29B0gHGAUFVX3lxTFBrdFg1LWhwMm83UGFUMVFTenotU2tkRXd5T3d3czVqTlpzS0prQVJPUWRYOG9sOFNYMlNsendlR0dQRF9GZFhLSWZBTlNuMEZXXzN3VmVnaGd0Yjc0Wkc5OU5KOUFFMnNDalZlWUxHQnNtUFAteHBIeGJYTGVHTVNpWjlzTm1rZERxbEdMNmIwNkxtNjdkVFRMUjcyQmp3OUpCRWk1UXhhYlJPWWxGSm83bXlYdVl4cHhQSXluV2M0eWpkZ1dUQQ?oc=5",
+      "publishedAt": "2026-12-01T23:59:30+00:00",
+      "sourceName": "EL PAÍS",
+      "content": "Cuáles son las casetas que suben de precio en las carreteras de México EL PAÍS",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5961,
+      "semanticSimilarity": 0.6903,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-257b5c3da0ebd887",
+      "title": "Nuevo capítulo en la trama de Nvidia: Jensen Huang nunca creyó que Alice Huang fuera una espía",
+      "summary": "El ejecutivo asegura que no compartió “información sensible” con la mujer con quien mantuvo una relación extramatrimonial ...",
+      "url": "https://www.elnuevodia.com/noticias/estados-unidos/notas/nuevo-capitulo-en-la-trama-de-nvidia-jensen-huang-nunca-creyo-que-alice-huang-fuera-una-espia/",
+      "publishedAt": "2026-12-01T09:39:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "El ejecutivo asegura que no compartió “información sensible” con la mujer con quien mantuvo una relación extramatrimonial ...",
+      "imageUrl": "https://www.elnuevodia.com/resizer/v2/JJTKDWLUCNG4HJKUH2Y7VZJP4A.jpg?auth=007fbd19e6bd22ccdd094a5ce57770361ad2f7a936560446948105a47c3b2cce&quality=75&width=1200&height=717&focal=293%2C171",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.577,
+      "semanticSimilarity": 0.6842,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-bd2477e1dbe6ff85",
+      "title": "Nvidia presenta una supercomputadora para centros de datos espaciales",
+      "summary": "Nvidia presenta una supercomputadora para centros de datos espaciales Forbes México",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMzNFbDFJSGxZMTBicHJuQ1RWaVo4UGwxMHFZakVuYU5uc1A5X2ZaRDdxSGYxcng2eHhVSzNzcXpFd3VXSTFGN3Z4VGZnU1Q1NlRidGk3MHliQnBLSVpZNXRJcUVwaF9OdS1VakhONnVnMFpBVG5aUGhQZ0d2ZkVJUzUxOV9aR2dZTE0wMVFzSDZUOEVFbGU0?oc=5",
+      "publishedAt": "2026-12-01T15:45:00+00:00",
+      "sourceName": "Forbes México",
+      "content": "Nvidia presenta una supercomputadora para centros de datos espaciales Forbes México",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5769,
+      "semanticSimilarity": 0.7741,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-5e246c9f10a09020",
+      "title": "Discount retailer Poundstretcher up for sale, boss tells staff",
+      "summary": "The discount chain has been put on the market just days after the collapse of rival Poundland.",
+      "url": "https://www.bbc.co.uk/news/articles/c5kg7drm3gv0o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T22:23:25+00:00",
+      "sourceName": "BBC Business",
+      "content": "The discount chain has been put on the market just days after the collapse of rival Poundland.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/8e83/live/06286bc0-ed8d-11f1-97fd-45a1fb62e199.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.468,
+      "semanticSimilarity": 0.5302,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-6ee9e1517fb21bd5",
+      "title": "Canadá vs. México (1 de Dic., 2026) Resultados en Vivo",
+      "summary": "Canadá vs. México (1 de Dic., 2026) Resultados en Vivo ESPN México",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9GSFZuRkxoWFh0QXBETThFYjFycmVLRm5KWlVFNFV1QlB3TW5KWVgtZnkzVUhnU0lMNjBmS0VnRkMtYUQ1azlmVFJ5bkRsLUdiYnM2Um05cHZjY2lZUEZha1lBREJFNUt6Ync?oc=5",
+      "publishedAt": "2026-12-01T22:24:07+00:00",
+      "sourceName": "ESPN México",
+      "content": "Canadá vs. México (1 de Dic., 2026) Resultados en Vivo ESPN México",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5755,
+      "semanticSimilarity": 0.6953,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-0de449125d75a9c6",
+      "title": "¿Invertir en Nvidia? 5 acciones tecnológicas a considerar, 5 a evitar en diciembre - Investing.com México",
+      "summary": "¿Invertir en Nvidia? 5 acciones tecnológicas a considerar, 5 a evitar en diciembre Investing.com México - Finanzas, Bolsa y Forex",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNczQyeEVFcEQwQ3BtRkVlOFVkc0NnVFFsVnRtT0wwaVJxRmZBaGxwX1Y2U2J2NjMtWGhjYkJaaDNCcWJvLUJfZV9Md050UHJyTkFfbVRpVnVzTWdQVm1GdUpkWUQ2bmtiaDNTTHp2a0U3OW92b0VKeWtiXzdFTXhYOGNfc01zVWQ4S1MzN2Y5VXBjZTluTmlEYkxwZkVTV3hsYTZsdHFLQnRiRjF6bENhOTZsS0l5YldFQnBVTXR6Rlo1bW9HTEV1dk9kVXNLQTFU?oc=5",
+      "publishedAt": "2026-12-01T16:49:32+00:00",
+      "sourceName": "Finanzas, Bolsa y Forex",
+      "content": "¿Invertir en Nvidia? 5 acciones tecnológicas a considerar, 5 a evitar en diciembre Investing.com México - Finanzas, Bolsa y Forex",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5737,
+      "semanticSimilarity": 0.7443,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-8bf0e4ea92314e2c",
+      "title": "México vs. Canadá EN VIVO por la Semifinal Concacaf W: ¡Derechazo y gol de Canadá!",
+      "summary": "México vs. Canadá EN VIVO por la Semifinal Concacaf W: ¡Derechazo y gol de Canadá! TUDN",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSUsxcEcxaXdqTDItdmZZanpScnVMSktNd2xjZGpJUnJWc0FaQnpJM003YmM2emhYUHl1Y1FYWnFzQjl0T042RnB4b2JrT1F0OGJsUXZEaV9pWFNZMk1TSGhHdzhLQ24tYm11VVV1LXRzVkRMZFBmamRkelZlbkd3ckoxa2ZBVmNMWkphWlVjM1lfZVNUdzJZMC15X3lfbHlpcVVyMWdlcGU1Z096VWV6U3VqVFJhcEN5RkdsenltVQ?oc=5",
+      "publishedAt": "2026-12-01T23:29:10+00:00",
+      "sourceName": "TUDN",
+      "content": "México vs. Canadá EN VIVO por la Semifinal Concacaf W: ¡Derechazo y gol de Canadá! TUDN",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5685,
+      "semanticSimilarity": 0.6595,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-aeedb9ea22703fcd",
+      "title": "Canadá vs México HOY: dónde ver GRATIS y EN VIVO ¡Llega la ventaja canadiense!",
+      "summary": "Canadá vs México HOY: dónde ver GRATIS y EN VIVO ¡Llega la ventaja canadiense! Récord",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQSHYyZlJQSTl2Yl9zWmppbzRFRnFmTXEwUzVMQ3pUdzBpR1pGZExFOG1xVHZXWXVhSUFRejcyZGIzUG15cFFxdkVZUlJwLURGZTRDWUZUTjJsOGhlUFJmcFotQVhXTFVzMjBLMDJVb01UQ0FWVU9WQlRDeGp0ZURaVXlYblNpeF9DRG9R?oc=5",
+      "publishedAt": "2026-12-01T22:57:36+00:00",
+      "sourceName": "Récord",
+      "content": "Canadá vs México HOY: dónde ver GRATIS y EN VIVO ¡Llega la ventaja canadiense! Récord",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5655,
+      "semanticSimilarity": 0.6671,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-780ad71b8935205a",
+      "title": "Muere el legendario actor Michael Caine a los 93 años",
+      "summary": "Durante su amplia carrera, Caine se convirtió en un ícono del cine británico y participó en más de 100 películas.",
+      "url": "https://www.bbc.com/mundo/articles/c6kgvzxddj7zo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T20:13:33+00:00",
+      "sourceName": "BBC Mundo",
+      "content": "Durante su amplia carrera, Caine se convirtió en un ícono del cine británico y participó en más de 100 películas.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/1984/live/7a1f19e0-edb8-11f1-841d-a532edfc37e5.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4374,
+      "semanticSimilarity": 0.533,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-8d23b7b9db759134",
+      "title": "México-Estados Unidos: \"El tratado de extradición es letra muerta\"",
+      "summary": "México-Estados Unidos: \"El tratado de extradición es letra muerta\" Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNU3JCZGUtRXNXQ2NoNnllYjEzR0xpVUVaclEyUFY0YU80cFIxT3Q4UU5DVk1uNHluRXpQdk15ZFV0d2FaR2ZfU1REOTVnUTJWLWhyM2VfTEhkUzNfMmxSemRNUnN3eGIxZWhrQ080WFRoREJBOU95ejNHWnl0SUNmd2w2NFREeUZjTVAtMVNiYWNzbDA?oc=5",
+      "publishedAt": "2026-12-01T21:09:00+00:00",
+      "sourceName": "Yahoo",
+      "content": "México-Estados Unidos: \"El tratado de extradición es letra muerta\" Yahoo",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "estados_unidos",
+          "name": "Estados Unidos",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5626,
+      "semanticSimilarity": 0.7043,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Estados Unidos"
+    },
+    {
+      "id": "np-7597a6bf36f05f67",
+      "title": "How Nvidia became a money-making machine worth trillions",
+      "summary": "In just a few years, the chipmaker has grown to become one of the world's most important technology companies. The BBC breaks down its spectacular rise.",
+      "url": "https://www.bbc.co.uk/news/articles/cmlywr43871do?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T10:22:28+00:00",
+      "sourceName": "BBC Business",
+      "content": "In just a few years, the chipmaker has grown to become one of the world's most important technology companies. The BBC breaks down its spectacular rise.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5d2f/live/43a0cc00-ed64-11f1-99b6-a35a62fa4264.png",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.558,
+      "semanticSimilarity": 0.6382,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-91b71f330541458c",
+      "title": "Toman protesta 480 consejerías electorales distritales en el Estado de México para el Proceso Electoral Federal 2026-2027",
+      "summary": "Toman protesta 480 consejerías electorales distritales en el Estado de México para el Proceso Electoral Federal 2026-2027 Central Electoral INE",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOdmptTVAxaE5qQ3ZpUVpkajh4S1ZmeTdvZl9odVlFQzVDUUU2VFI0Tk44Y24yMGRha1VLUEJCcko1S0ZXWlI0RUdoeTZkOTQxZEVsSEd4b3pmbzRDT3VDVW5mTXBVeTZFWFJtdldlellVeGlXM1Atc0M2enFjTUh5ZW8tLUZfbWZsZ3FxZGhybUlCY3ZfQ05qNjdnRGt1cHFyRERmeV9MeWtyVDhrSGI1UjVuNV9VUEdYcl8xdkEyOUZNTmVteWJfenVvcjU0REJ4SzBuM3NCOG5mRlRZSGs0Zmd5YXJqeHlMMXpBdkJDRmhMZHY3bl8tag?oc=5",
+      "publishedAt": "2026-12-01T23:51:41+00:00",
+      "sourceName": "Central Electoral INE",
+      "content": "Toman protesta 480 consejerías electorales distritales en el Estado de México para el Proceso Electoral Federal 2026-2027 Central Electoral INE",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.556,
+      "semanticSimilarity": 0.6316,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-a567e82cbf4c7863",
+      "title": "Nvidia y SpaceX se unen para diseñar una plataforma y “sentar las bases de la computación espacial a gran escala”",
+      "summary": "NVIDIA anunció hoy el desarrollo de una una plataforma de computación acelerada integral que ayuda a ampliar la capacidad de computación a la órbita y a transformar los datos satelitales en ...",
+      "url": "https://www.lanacion.com.ar/tecnologia/nvidia-y-spacex-se-unen-para-disenar-una-plataforma-y-sentar-las-bases-de-la-computacion-espacial-a-nid01122026/",
+      "publishedAt": "2026-12-01T07:09:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "NVIDIA anunció hoy el desarrollo de una una plataforma de computación acelerada integral que ayuda a ampliar la capacidad de computación a la órbita y a transformar los datos satelitales en ...",
+      "imageUrl": "https://www.lanacion.com.ar/resizer/v2/elon-musk-y-jensen-huang-win-mcnameegetty-MJSND4US4FFUROTV7UDKOZ732Q.JPG?auth=b2493e424b86a98ca946cd00d544f3360dcad327c3bce78f7610e89ae14261f5&width=1200&height=800&quality=70&smart=true",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5504,
+      "semanticSimilarity": 0.701,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-ca7ff08c18ca7256",
+      "title": "Informe desde París: defensa de Sarkozy apelará condena de cinco años de cárcel",
+      "summary": "El Tribunal de Apelación de París confirmó este 30 de noviembre, en primera instancia, la condena a cinco años de prisión contra el expresidente francés Nicolas Sarkozy. El exmandatario fue hallado culpable de asociación ilícita para la financiación de su campaña presidencial de 2007. Su defensa, sin embargo, apelará la decisión. Desde la capital francesa, nuestra periodista Erika Olavarría amplía la información.",
+      "url": "https://www.france24.com/es/video/20261201-informe-desde-par%C3%ADs-defensa-de-sarkozy-apelar%C3%A1-condena-de-cinco-a%C3%B1os-de-c%C3%A1rcel",
+      "publishedAt": "2026-12-01T20:02:29+00:00",
+      "sourceName": "France 24",
+      "content": "El Tribunal de Apelación de París confirmó este 30 de noviembre, en primera instancia, la condena a cinco años de prisión contra el expresidente francés Nicolas Sarkozy. El exmandatario fue hallado culpable de asociación ilícita para la financiación de su campaña presidencial de 2007. Su defensa, sin embargo, apelará la decisión. Desde la capital francesa, nuestra periodista Erika Olavarría amplía la información.",
+      "imageUrl": "https://s.france24.com/media/display/3441f93e-ed3a-11f1-a535-f3f429403790/w:1024/p:16x9/ES-20261130-190304-190509-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4713,
+      "semanticSimilarity": 0.5894,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-e73c023814cca340",
+      "title": "México y Estados Unidos entran en una nueva etapa de cautela monetaria y crecimiento",
+      "summary": "México y Estados Unidos entran en una nueva etapa de cautela monetaria y crecimiento Diario de México",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQX25aNTRGcVhYSG1GbG05SUZzVDNxV2FrR0J2U0hBSmMyM2VxaUhRVUk2a3ZvdUpZcTR2TjZLRWcwYkZ3aWtyY0FFeklIMVRkelh2LW9HQjRYeDh2cGtXWVN4WG1RLVpVM3AyQl9YMmhaX2p1VG1PblhZS0lGS2JmLUNueWFkRDhHSnB2bklHVFQtWUhXakdQRnFjUW9fR1VXRnpYQ2g4enJJZzZkOUQyYlRzYU9QQdIBuwFBVV95cUxPTUJ3cnpMMVBfTVRwNmtOS0JqQkJYM3ZhNWJFcmRpTktQeDFQNXpDWFJWSDFob1Q0dDZRUHJsd092QjlITGVEZ1VpclJXc29TN3N2RWVHeXQ0WGx0Uy0zTW84anFqb0M3RkNNREVncG9SWDBzcXBXTlZPUWRYd18zU2NLVmtsbDh3VFFrcHBNNmRzN1RTTVltR3czUHo4SzdUay1nNDNrcV9YV0NiZ1dFaUozZDhZdEFHbks4?oc=5",
+      "publishedAt": "2026-12-01T21:44:00+00:00",
+      "sourceName": "Diario de México",
+      "content": "México y Estados Unidos entran en una nueva etapa de cautela monetaria y crecimiento Diario de México",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "reserva_federal",
+          "name": "Reserva Federal",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5463,
+      "semanticSimilarity": 0.6659,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Reserva Federal"
+    },
+    {
+      "id": "np-41e64e58a79c99fe",
+      "title": "Un imperio cripto y financiero que se resquebraja: ¿el fin de los buenos negocios para Trump?",
+      "summary": "Hasta ahora, el patrimonio financiero de la familia Trump marchaba viento en popa. Pero parece que el desplome bursátil ha comenzado para el presidente estadounidense y los activos gestionados por sus hijos. Y según economistas y politólogos entrevistados por France 24, el impacto podría ser muy costoso.",
+      "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261201-un-imperio-cripto-y-financiero-que-se-resquebraja-el-fin-de-los-buenos-negocios-para-trump",
+      "publishedAt": "2026-12-01T23:56:41+00:00",
+      "sourceName": "France 24",
+      "content": "Hasta ahora, el patrimonio financiero de la familia Trump marchaba viento en popa. Pero parece que el desplome bursátil ha comenzado para el presidente estadounidense y los activos gestionados por sus hijos. Y según economistas y politólogos entrevistados por France 24, el impacto podría ser muy costoso.",
+      "imageUrl": "https://s.france24.com/media/display/f68c74ba-eda3-11f1-aeb2-7f8fe5b7a3f8/w:1024/p:16x9/trump-market.png",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5454,
+      "semanticSimilarity": 0.6133,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-dfb3aa4e00ac86e8",
+      "title": "FIL Guadalajara: 40 años del mayor encuentro editorial en español",
+      "summary": "La FIL Guadalajara celebra 40 años y lo hace a lo grande. Italia regresa como país invitado de honor, tras su debut en 2008, con un impresionante pabellón de 1.200 m² convertido en una monumental biblioteca que une literatura, arte y música..Durante una semana, la ciudad recibe a más de 900 autores, 2.800 editoriales de 60 países y cerca de 3.000 actividades en el encuentro editorial más importante del mundo en español.",
+      "url": "https://www.france24.com/es/video/20261201-fil-guadalajara-40-a%C3%B1os-del-mayor-encuentro-editorial-en-espa%C3%B1ol",
+      "publishedAt": "2026-12-01T23:16:20+00:00",
+      "sourceName": "France 24",
+      "content": "La FIL Guadalajara celebra 40 años y lo hace a lo grande. Italia regresa como país invitado de honor, tras su debut en 2008, con un impresionante pabellón de 1.200 m² convertido en una monumental biblioteca que une literatura, arte y música..Durante una semana, la ciudad recibe a más de 900 autores, 2.800 editoriales de 60 países y cerca de 3.000 actividades en el encuentro editorial más importante del mundo en español.",
+      "imageUrl": "https://s.france24.com/media/display/322d6062-edd9-11f1-a867-7f8fe5b7a3f8/w:1024/p:16x9/FORMATO-1-67.png",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5423,
+      "semanticSimilarity": 0.6242,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-c333ba6aa582d0e0",
+      "title": "Muere el reconocido inversor y filántropo estadounidense Warren Buffett a los 96 años",
+      "summary": "Apodado el \"Oráculo de Omaha\", el creador de Berkshire Hathaway falleció \"en calma\" a los 96 años de edad.",
+      "url": "https://www.bbc.com/mundo/articles/crgqxz33pqy0o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T23:33:48+00:00",
+      "sourceName": "BBC Mundo",
+      "content": "Apodado el \"Oráculo de Omaha\", el creador de Berkshire Hathaway falleció \"en calma\" a los 96 años de edad.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/a1b3/live/bc265f30-edde-11f1-9e92-19e263d659ed.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5416,
+      "semanticSimilarity": 0.6163,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-daab7daad84aa71b",
+      "title": "Los empresarios advierten al próximo gobierno de que España necesita más mano de obra extranjera",
+      "summary": "Las asociaciones patronales esperan que Vox suavice su posición en migración si entra en el ejecutivo",
+      "url": "https://elpais.com/economia/2026-12-01/los-empresarios-advierten-al-proximo-gobierno-de-que-espana-necesita-mas-mano-de-obra-extranjera.html",
+      "publishedAt": "2026-12-01T18:04:12+00:00",
+      "sourceName": "El País Economía",
+      "content": "Las asociaciones patronales esperan que Vox suavice su posición en migración si entra en el ejecutivo",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/UF74AZ3KAZCUHO2VKDC422FDFI.jpg?auth=b350b7866073330c58106b980c17831e10a5546b89cd279d3dc9981735fd8207",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4616,
+      "semanticSimilarity": 0.6201,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-39fdc5efefa2ddfa",
+      "title": "¿Qué hay detrás del caso David Corrêa, el futbolista del Vasco da Gama investigado por una ejecución del narco?",
+      "summary": "El futbolista David Corrêa, conocido como DVD, fue detenido la semana pasada en Río de Janeiro. Su nombre aparece en audios divulgados por la Policía que lo vinculan con un asesinato ocurrido en plena disputa entre el PCC y el Comando Vermelho, las dos mayores facciones criminales de Brasil. La defensa niega cualquier relación con el crimen organizado.",
+      "url": "https://www.france24.com/es/deportes/20261201-qu%C3%A9-hay-detr%C3%A1s-del-caso-david-corr%C3%AAa-el-futbolista-del-vasco-da-gama-investigado-por-una-ejecuci%C3%B3n-del-narco",
+      "publishedAt": "2026-12-01T22:32:47+00:00",
+      "sourceName": "France 24",
+      "content": "El futbolista David Corrêa, conocido como DVD, fue detenido la semana pasada en Río de Janeiro. Su nombre aparece en audios divulgados por la Policía que lo vinculan con un asesinato ocurrido en plena disputa entre el PCC y el Comando Vermelho, las dos mayores facciones criminales de Brasil. La defensa niega cualquier relación con el crimen organizado.",
+      "imageUrl": "https://s.france24.com/media/display/d8915e1c-ea4c-11f1-a271-77d069279b82/w:1024/p:16x9/1773e2c3d40b0b6c5fd1c089bb50c319038cb59d.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5402,
+      "semanticSimilarity": 0.6377,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-bfe21e003874e72a",
+      "title": "Sheinbaum se reúne con el rector de la UNAM, Leonardo Lomelí, para fortalecer el Plan México",
+      "summary": "Sheinbaum se reúne con el rector de la UNAM, Leonardo Lomelí, para fortalecer el Plan México La Jornada",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPSWpnNTUwOGd2QzNTa0RtSDU0ZVBhY0lpTWlIZ0tfSVhxMl9qWWdxUEhpcG5mVEE2OW1GeUFYcWJ6X2Z5SExjTXFxVEhydU5TbC1GZ2VPanRvMDQwUEVLa0dHV1VXaVRJYWZXUjlQSE1ETmNYN3MyX0w5aDFyV1Nhc29Tc0x3SzdvZ21jVjhMMlNRY0pCQWR1TW5ZNDlOVjBuMDExT2lfUkJJY3Iya3NRTjA4eDEzOTJYeXZYODBOcHZPLTA1bl9LSWotVlpGN2FVYTJrYUJ4dHk5T0Rm?oc=5",
+      "publishedAt": "2026-12-01T21:40:00+00:00",
+      "sourceName": "La Jornada",
+      "content": "Sheinbaum se reúne con el rector de la UNAM, Leonardo Lomelí, para fortalecer el Plan México La Jornada",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5393,
+      "semanticSimilarity": 0.6566,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-842954054d41f254",
+      "title": "El posible gobierno PP-Vox en España y la relación con América Latina",
+      "summary": "La posible llegada de un gobierno de PP y Vox en España abre interrogantes sobre el futuro de la cooperación, la diplomacia y las relaciones con América Latina.",
+      "url": "https://www.dw.com/es/el-posible-gobierno-pp-vox-en-españa-y-la-relación-con-américa-latina/a-80111593?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T21:09:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "La posible llegada de un gobierno de PP y Vox en España abre interrogantes sobre el futuro de la cooperación, la diplomacia y las relaciones con América Latina.",
+      "imageUrl": "https://static.dw.com/image/80112062_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5374,
+      "semanticSimilarity": 0.6656,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-88b78c6691a1375c",
+      "title": "El cable submarino que busca conectar Europa e Israel",
+      "summary": "Una interconexión eléctrica entre Grecia, Chipre e Israel promete mayor seguridad energética. Sin embargo, la oposición de Turquía y las dudas sobre la viabilidad financiera del proyecto han retrasado su ejecución.",
+      "url": "https://www.dw.com/es/el-cable-submarino-que-busca-conectar-europa-e-israel/a-80110487?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T21:09:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Una interconexión eléctrica entre Grecia, Chipre e Israel promete mayor seguridad energética. Sin embargo, la oposición de Turquía y las dudas sobre la viabilidad financiera del proyecto han retrasado su ejecución.",
+      "imageUrl": "https://static.dw.com/image/80104809_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5358,
+      "semanticSimilarity": 0.6631,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-e88b6fba7f6881c3",
+      "title": "Muere el reconocido actor británico Michael Caine a los 93 años de edad en Londres",
+      "summary": "El intérprete, ganador de dos Oscar, conquistó Hollywood con su ironía inteligente y un marcado acento del este de la capital inglesa del que siempre se mostró orgulloso. Fue nombrado caballero del imperio británico.",
+      "url": "https://www.dw.com/es/muere-el-reconocido-actor-británico-michael-caine-a-los-93-años-de-edad-en-londres/a-80111244?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T18:01:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "El intérprete, ganador de dos Oscar, conquistó Hollywood con su ironía inteligente y un marcado acento del este de la capital inglesa del que siempre se mostró orgulloso. Fue nombrado caballero del imperio británico.",
+      "imageUrl": "https://static.dw.com/image/80111007_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3923,
+      "semanticSimilarity": 0.5147,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-0e6af5f4503339cc",
+      "title": "Nvidia prepara sus próximas tarjetas gráficas RTX 60: filtran los primeros modelos",
+      "summary": "Los modelos RTX 6090, RTX 6080 y RTX 6070 formarían parte de una nueva familia basada en la arquitectura GeForce Rubin ...",
+      "url": "https://www.infobae.com/tecno/2026/12/01/nvidia-prepara-sus-proximas-tarjetas-graficas-rtx-60-filtran-los-primeros-modelos/",
+      "publishedAt": "2026-12-01T06:12:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "Los modelos RTX 6090, RTX 6080 y RTX 6070 formarían parte de una nueva familia basada en la arquitectura GeForce Rubin ...",
+      "imageUrl": "https://www.infobae.com/resizer/v2/FM2RXUADH5CBBF6XJMFSORK6BM.png?auth=8a74a61b69093ab9c36ccf97e320d52142ef276b8c7b2cfac4f206d08dba9797&smart=true&width=1200&height=630&quality=85",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5358,
+      "semanticSimilarity": 0.7004,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-678b9d5f6ee57022",
+      "title": "Muere el legendario inversionista estadounidense Warren Buffet",
+      "summary": "El magnate estuvo seis décadas al frente de Berkshire Hathaway y dejó el cargo de director ejecutivo a finales de 2025.",
+      "url": "https://www.dw.com/es/muere-el-legendario-inversionista-estadounidense-warren-buffet/a-80112768?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T23:50:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "El magnate estuvo seis décadas al frente de Berkshire Hathaway y dejó el cargo de director ejecutivo a finales de 2025.",
+      "imageUrl": "https://static.dw.com/image/80112741_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.532,
+      "semanticSimilarity": 0.5953,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-ecbf15dfe5ff077d",
+      "title": "Las imágenes del macrojuicio que comenzó en El Salvador contra más de 500 presuntos miembros de la mara Barrio 18",
+      "summary": "El proceso reúne a más de 560 acusados, entre ellos varios de los líderes históricos de las dos facciones de Barrio 18, los Sureños y los Revolucionarios. Organizaciones de derechos humanos cuestionan estos procesos colectivos",
+      "url": "https://www.bbc.com/mundo/articles/cxvg21q0yjmyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T22:52:32+00:00",
+      "sourceName": "BBC Mundo",
+      "content": "El proceso reúne a más de 560 acusados, entre ellos varios de los líderes históricos de las dos facciones de Barrio 18, los Sureños y los Revolucionarios. Organizaciones de derechos humanos cuestionan estos procesos colectivos",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/fe3c/live/7fa9ebf0-edd7-11f1-a750-ab88967d5025.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5319,
+      "semanticSimilarity": 0.6173,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-70cc746685a14adf",
+      "title": "Is Apple the Safe Haven in This AI Sell-Off?",
+      "summary": "Apple's stock just hit a new all-time high.",
+      "url": "https://www.fool.com/investing/2026/12/01/is-apple-the-safe-haven-in-this-ai-sell-off/?.tsrc=rss",
+      "publishedAt": "2026-12-01T23:17:01+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Apple's stock just hit a new all-time high.",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Ffbf65e5f5e2e818d01e1e077ff4617b28c7756b8-1280x720.png&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5291,
+      "semanticSimilarity": 0.6035,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-a925f4eb9f8a0d06",
+      "title": "Gadi Eisenkot y Naftali Bennett anuncian un pacto de coalición para formar un nuevo Gobierno en Israel",
+      "summary": "El candidato ve más cerca la formación de gobierno, algo que quiere hacer \"rápidamente\" tras el acuerdo. Donald Trump dice estar \"en la misma sintonía\" que Eisenkot sobre Irán.",
+      "url": "https://www.dw.com/es/gadi-eisenkot-y-naftali-bennett-anuncian-un-pacto-de-coalición-para-formar-un-nuevo-gobierno-en-israel/a-80110693?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T17:38:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "El candidato ve más cerca la formación de gobierno, algo que quiere hacer \"rápidamente\" tras el acuerdo. Donald Trump dice estar \"en la misma sintonía\" que Eisenkot sobre Irán.",
+      "imageUrl": "https://static.dw.com/image/79892807_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4715,
+      "semanticSimilarity": 0.6453,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-da637dd05dfcfd60",
+      "title": "Vox pisa fuerte: qué puede cambiar para los inmigrantes latinoamericanos en España",
+      "summary": "Tras el avance de Vox en las elecciones del 29N, la política hacia los inmigrantes latinoamericanos podría endurecerse. Expertos analizan la situación.",
+      "url": "https://www.dw.com/es/vox-pisa-fuerte-qué-puede-cambiar-para-los-inmigrantes-latinoamericanos-en-españa/a-80101180?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T21:06:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Tras el avance de Vox en las elecciones del 29N, la política hacia los inmigrantes latinoamericanos podría endurecerse. Expertos analizan la situación.",
+      "imageUrl": "https://static.dw.com/image/80097898_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5276,
+      "semanticSimilarity": 0.6517,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-3114fb12425dc8e5",
+      "title": "Estonia cierra su frontera con Rusia por seis meses y profundiza el aislamiento de Moscú",
+      "summary": "Estonia cerró este martes durante seis meses sus pasos fronterizos terrestres con Rusia, una medida que reduce aún más las vías de comunicación entre Moscú y la Unión Europea. El último día de funcionamiento, el lunes, poco más de mil personas cruzaron los puestos fronterizos. El primer ministro estonio, Kristen Michal, advirtió que Tallin podría suspender también las conexiones ferroviarias si no mejora la situación de seguridad con su vecino.",
+      "url": "https://www.france24.com/es/video/20261201-estonia-cierra-su-frontera-con-rusia-por-seis-meses-y-profundiza-el-aislamiento-de-mosc%C3%BA",
+      "publishedAt": "2026-12-01T22:39:34+00:00",
+      "sourceName": "France 24",
+      "content": "Estonia cerró este martes durante seis meses sus pasos fronterizos terrestres con Rusia, una medida que reduce aún más las vías de comunicación entre Moscú y la Unión Europea. El último día de funcionamiento, el lunes, poco más de mil personas cruzaron los puestos fronterizos. El primer ministro estonio, Kristen Michal, advirtió que Tallin podría suspender también las conexiones ferroviarias si no mejora la situación de seguridad con su vecino.",
+      "imageUrl": "https://s.france24.com/media/display/ceb07e4a-edd6-11f1-9ae1-f9cf020caef6/w:1024/p:16x9/ES-20261201-110942-111115-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5253,
+      "semanticSimilarity": 0.6122,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-13c07944734a219d",
+      "title": "Cuarta presidencia de Lula da Silva: ¿qué hará con la seguridad de Brasil?",
+      "summary": "En nuestra sección En Contexto analizamos el nombramiento del vicepresidente de Brasil, Geraldo Alckmin, como titular del nuevo Ministerio de Seguridad Pública del próximo Gobierno de Luiz Inácio Lula da Silva. Cuál es la experiencia de Alckmin y los principales desafíos en el país que tiene a algunas de las principales bandas criminales de la región como Comando Vermelho y Primeiro Comando da Capital. Estas, además, fueron designadas por la Administración de Donald Trump como terroristas, lo que agrega complejidad al cuarto Gobierno del líder del Partido de los Trabajadores.",
+      "url": "https://www.france24.com/es/programas/en-contexto/20261201-cuarta-presidencia-de-lula-da-silva-qu%C3%A9-har%C3%A1-con-la-seguridad-de-brasil",
+      "publishedAt": "2026-12-01T20:27:00+00:00",
+      "sourceName": "France 24",
+      "content": "En nuestra sección En Contexto analizamos el nombramiento del vicepresidente de Brasil, Geraldo Alckmin, como titular del nuevo Ministerio de Seguridad Pública del próximo Gobierno de Luiz Inácio Lula da Silva. Cuál es la experiencia de Alckmin y los principales desafíos en el país que tiene a algunas de las principales bandas criminales de la región como Comando Vermelho y Primeiro Comando da Capital. Estas, además, fueron designadas por la Administración de Donald Trump como terroristas, lo que agrega complejidad al cuarto Gobierno del líder del Partido de los Trabajadores.",
+      "imageUrl": "https://s.france24.com/media/display/7c4d9f7a-edc2-11f1-a170-7f8fe5b7a3f8/w:1024/p:16x9/AP26261640349073-b.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5186,
+      "semanticSimilarity": 0.6529,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-c5454d9b0203bebe",
+      "title": "No basta con usar la inteligencia artificial: América Latina y el Caribe debe apropiarse de su valor para superar las trampas del desarrollo",
+      "summary": "No basta con usar la inteligencia artificial: América Latina y el Caribe debe apropiarse de su valor para superar las trampas del desarrollo Comisión Económica para América Latina y el Caribe",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOaGxia2pvWE9lVmcxX1YwV1N6V3J0Q08tbU0wOEJHWklhdG5VeWhnWWVGbkdrZWd0Rm5feGlRWXZrVmQ1dHpOTExuSDQwd3pQbFpwbnB5eDFtUFJIZmUteFdCUVZOaVdhMkRzekphOTlFbzVhcnFqU3cyYVVleEIzdGlFTkN1SHBNLWRlN1VLRm5mbldFNm9oODlIMXZJcEJZTFk2NDhNOXY5eVg5bzhOdUJHXzg5QWJuZWlHd0VR?oc=5",
+      "publishedAt": "2026-12-01T19:09:32+00:00",
+      "sourceName": "Comisión Económica para América Latina y el Caribe",
+      "content": "No basta con usar la inteligencia artificial: América Latina y el Caribe debe apropiarse de su valor para superar las trampas del desarrollo Comisión Económica para América Latina y el Caribe",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5158,
+      "semanticSimilarity": 0.6783,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-0548cc3edc32b069",
+      "title": "Mientras Corea del Norte pasa estrecheces, la hija de Kim disfruta del esquí de lujo",
+      "summary": "Los cuatro artículos de Stockli que parece vestir Kim Ju Ae valen unos 3.500 dólares, casi el triple del ingreso anual de un norcoreano.",
+      "url": "https://www.dw.com/es/mientras-corea-del-norte-pasa-estrecheces-la-hija-de-kim-disfruta-del-esquí-de-lujo/a-80110534?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-01T17:31:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Los cuatro artículos de Stockli que parece vestir Kim Ju Ae valen unos 3.500 dólares, casi el triple del ingreso anual de un norcoreano.",
+      "imageUrl": "https://static.dw.com/image/80107576_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4311,
+      "semanticSimilarity": 0.5859,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-26e78019b71a81d7",
+      "title": "El CEO de NVIDIA no creía que Alice Huang fuese una espía y asegura que la compañía “cumplió todas las leyes”",
+      "summary": "El CEO de NVIDIA no creía que Alice Huang fuese una espía y asegura que la compañía “cumplió todas las leyes” Yahoo Finanzas Jensen Huang, CEO de Nvidia, declara a puerta cerrada ante el Congreso de EU sobre amorío con presunta espía china La Jornada Dice CEO de Nvidia que no creía que Alice Huang fuera espía Reforma",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbXNoTnlVM1hOeE5CQkpNbjF6V1NGREk3XzRsaWx4YU52SW5wTzIwZWktRExUMnFfYlE4TnVlNWhTYkFaOVRXN0k2cFNqRW4tNVRUYjhmU2NzLXNOaU82Um90VWpvMkNDMVNvVmh2TVZCVkZsc2pyOWE5RDd4a1pCalBGNlk0eFQ5MWowWHBoYXF2YWds?oc=5",
+      "publishedAt": "2026-12-01T14:30:00+00:00",
+      "sourceName": "Yahoo Finanzas",
+      "content": "El CEO de NVIDIA no creía que Alice Huang fuese una espía y asegura que la compañía “cumplió todas las leyes” Yahoo Finanzas Jensen Huang, CEO de Nvidia, declara a puerta cerrada ante el Congreso de EU sobre amorío con presunta espía china La Jornada Dice CEO de Nvidia que no creía que Alice Huang fuera espía Reforma",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "nvidia",
+          "name": "Nvidia",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5117,
+      "semanticSimilarity": 0.7026,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Nvidia"
+    },
+    {
+      "id": "np-f9291d70f31a9ce9",
+      "title": "Directo París y el acercamiento del partido de los Ecologistas a Mélenchon",
+      "summary": "La lideresa de los Ecologistas, Marine Tondelier, anunció que retira su candidatura presidencial y se acerca a la Francia Insumisa de Jean-Luc Mélenchon, el candidato más fuerte de la izquierda francesa. Tondelier llegó a un acuerdo con el partido tras días de negociaciones para incluir sus ideas en el programa de los insumisos. Nuestra periodista Erika Olavarría nos amplió la información sobre la actualidad en el país galo.",
+      "url": "https://www.france24.com/es/video/20261201-directo-par%C3%ADs-y-el-acercamiento-del-partido-de-los-ecologistas-a-m%C3%A9lenchon",
+      "publishedAt": "2026-12-01T22:28:32+00:00",
+      "sourceName": "France 24",
+      "content": "La lideresa de los Ecologistas, Marine Tondelier, anunció que retira su candidatura presidencial y se acerca a la Francia Insumisa de Jean-Luc Mélenchon, el candidato más fuerte de la izquierda francesa. Tondelier llegó a un acuerdo con el partido tras días de negociaciones para incluir sus ideas en el programa de los insumisos. Nuestra periodista Erika Olavarría nos amplió la información sobre la actualidad en el país galo.",
+      "imageUrl": "https://s.france24.com/media/display/7ab1b926-edd1-11f1-8d53-f9cf020caef6/w:1024/p:16x9/ES-20261201-072351-072929-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5094,
+      "semanticSimilarity": 0.5919,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-9c42aee708867026",
+      "title": "Salesforce lanza Missionforce Foundry para el desarrollo de inteligencia artificial gubernamental y amplía su colaboración con Nvidia",
+      "summary": "Salesforce lanza Missionforce Foundry para el desarrollo de inteligencia artificial gubernamental y amplía su colaboración con Nvidia Yahoo Finanzas",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTEN1b2dmMmhzbFJibldrWFRhY1FDdmJoQjVNckFISWUwMXAyZkZVSDBhcW41cnBVWUJWLW5sdHRTNnNMWVdkZ2pPZHloMWtqUV93MU5odzU4UWc1aUlUaU5MVUgwbFAyNmJJQk1sYWthMS1Zakl2ekF5Sm1Vb29WYV91VW5UZi1LRUJGNENCLTVTZFg3Y2kzYThVYlJXcFE3NmFKU1VvbkU?oc=5",
+      "publishedAt": "2026-12-01T13:48:14+00:00",
+      "sourceName": "Yahoo Finanzas",
+      "content": "Salesforce lanza Missionforce Foundry para el desarrollo de inteligencia artificial gubernamental y amplía su colaboración con Nvidia Yahoo Finanzas",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.5092,
+      "semanticSimilarity": 0.7148,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-49c655b4dadc1c63",
+      "title": "Apple chair and former CEO Tim Cook says Buffett was 'one of a kind'",
+      "summary": "Apple chair Tim Cook offers honors Warren Buffett.",
+      "url": "https://finance.yahoo.com/technology/article/apple-chair-and-former-ceo-tim-cook-says-buffett-was-one-of-a-kind-000542396.html?.tsrc=rss",
+      "publishedAt": "2026-12-02T00:05:42+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Apple chair Tim Cook offers honors Warren Buffett.",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/b993e36190f7624e0ea1a944301b15cd03310c874f9b2cfd0c6fd4151d838f73/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fhyfavdvbsaaaupw_5117.jpeg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5049,
+      "semanticSimilarity": 0.5476,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-4a5461ba127f89fb",
+      "title": "Below-inflation public sector pay would be a 'disgrace', union says",
+      "summary": "The Treasury has warned government departments against offering more than they can afford next year.",
+      "url": "https://www.bbc.co.uk/news/articles/cw8083nzje0jo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-01T16:46:54+00:00",
+      "sourceName": "BBC Business",
+      "content": "The Treasury has warned government departments against offering more than they can afford next year.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7f2f/live/b603a640-ed38-11f1-bcdc-3d2bc943d843.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3553,
+      "semanticSimilarity": 0.4862,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    }
+  ]
+}
