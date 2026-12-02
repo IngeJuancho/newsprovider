@@ -54,6 +54,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r backend/requirements.txt
 
+      - name: Restore previous ML state from data branch (if exists)
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data --depth=1
+            git checkout origin/data -- data/user_profile.json data/model_state.joblib 2>/dev/null || true
+          fi
+
       - name: Run Python recommendation & image cascade worker
         env:
           GIST_ID: ${{ secrets.GIST_ID }}
@@ -65,15 +72,13 @@ jobs:
             python backend/main.py
           fi
 
-      - name: Commit and push updated feed & ML model state
+      - name: Push updated feed & ML state to single-commit data branch
         if: inputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.com"
-          git add data/feed.json data/user_profile.json data/model_state.joblib
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore(feed): update ranked feed.json and ML profile [skip ci]"
-            git push
-          fi
+          git checkout --orphan data-temp
+          git reset
+          git add -f data/feed.json data/user_profile.json data/model_state.joblib
+          git commit -m "chore(data): update ranked feed and ML state"
+          git push -f origin data-temp:data

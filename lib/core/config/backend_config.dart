@@ -3,5 +3,5 @@ class BackendConfig {
   BackendConfig._();
 
   static const String feedJsonUrl =
-      'https://raw.githubusercontent.com/IngeJuancho/newsprovider/main/data/feed.json';
+      'https://raw.githubusercontent.com/IngeJuancho/newsprovider/data/data/feed.json';
 }
