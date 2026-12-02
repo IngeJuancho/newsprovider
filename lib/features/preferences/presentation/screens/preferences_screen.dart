@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:newsprovider/core/network/company_lookup_service.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
@@ -576,9 +577,37 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                   child: ElevatedButton.icon(
                     onPressed: () async {
                       final telemetry = ref.read(telemetryServiceProvider);
+                      final token = _gistTokenController.text.trim();
+                      var gistId = _gistIdController.text.trim();
+
+                      // Auto-create private Gist if user only provided their GitHub Token
+                      if (gistId.isEmpty && token.isNotEmpty) {
+                        final createdId = await telemetry.createPrivateGist(
+                          token: token,
+                          preferences: preferences,
+                        );
+                        if (createdId != null) {
+                          gistId = createdId;
+                          _gistIdController.text = createdId;
+                          await Clipboard.setData(ClipboardData(text: createdId));
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'Gist privado creado y copiado: $createdId. Agrégalo como Secret GIST_ID en tu repo.',
+                                ),
+                                duration: const Duration(seconds: 5),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          }
+                          return;
+                        }
+                      }
+
                       await telemetry.saveGistCredentials(
-                        gistId: _gistIdController.text,
-                        token: _gistTokenController.text,
+                        gistId: gistId,
+                        token: token,
                       );
                       final ok = await telemetry.syncToGistIfConfigured(
                         preferences: preferences,
@@ -597,7 +626,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                       }
                     },
                     icon: const Icon(Icons.sync, size: 18),
-                    label: const Text('Guardar y Sincronizar Señales'),
+                    label: const Text('Crear / Sincronizar Gist Privado'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryBlue,
                       foregroundColor: Colors.white,

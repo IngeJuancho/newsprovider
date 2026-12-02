@@ -66,6 +66,44 @@ void main() {
       expect(find.text('Noticia sin portada válida usa tarjeta tipográfica compacta'), findsOneWidget);
       expect(find.text('✨ Descubrir'), findsOneWidget);
     });
+
+    testWidgets('StandardArticleCard renders Like (heart) and Dislike buttons and handles taps',
+        (tester) async {
+      bool liked = false;
+      bool disliked = false;
+
+      final article = Article(
+        id: 'fb-1',
+        title: 'Noticia de prueba para Like y Dislike',
+        summary: 'Resumen de prueba',
+        url: 'https://example.com/fb',
+        publishedAt: DateTime.now(),
+        sourceName: 'TestSource',
+        hasValidImage: false,
+        imageExtractionLevel: 4,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StandardArticleCard(
+              article: article,
+              isLiked: liked,
+              isDisliked: disliked,
+              onLikeToggle: () => liked = !liked,
+              onDislikeToggle: () => disliked = !disliked,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.byIcon(Icons.favorite_border));
+      expect(liked, isTrue);
+
+      await tester.tap(find.byIcon(Icons.thumb_down_alt_outlined));
+      expect(disliked, isTrue);
+    });
   });
 
   group('TelemetryService Tests', () {

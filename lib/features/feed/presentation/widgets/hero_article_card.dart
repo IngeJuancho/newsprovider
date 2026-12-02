@@ -8,11 +8,19 @@ import 'article_image_banner.dart';
 class HeroArticleCard extends StatelessWidget {
   final Article article;
   final VoidCallback onTap;
+  final bool isLiked;
+  final bool isDisliked;
+  final VoidCallback? onLikeToggle;
+  final VoidCallback? onDislikeToggle;
 
   const HeroArticleCard({
     super.key,
     required this.article,
     required this.onTap,
+    this.isLiked = false,
+    this.isDisliked = false,
+    this.onLikeToggle,
+    this.onDislikeToggle,
   });
 
   @override
@@ -162,13 +170,55 @@ class HeroArticleCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
 
-                    // Contextual Tags Row
-                    if (article.tags.isNotEmpty)
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        children: article.tags.map((tag) => EntityBadge(tag: tag)).toList(),
-                      ),
+                    // Contextual Tags & Feedback Row
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: article.tags.isNotEmpty
+                              ? Wrap(
+                                  spacing: 8,
+                                  runSpacing: 6,
+                                  children: article.tags
+                                      .map((tag) => EntityBadge(tag: tag))
+                                      .toList(),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            isLiked ? Icons.favorite : Icons.favorite_border,
+                            size: 20,
+                            color: isLiked
+                                ? Colors.redAccent
+                                : (isDark
+                                    ? AppColors.darkTextMuted
+                                    : AppColors.lightTextMuted),
+                          ),
+                          tooltip: isLiked ? 'Quitar me gusta' : 'Me gusta',
+                          constraints:
+                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                          onPressed: onLikeToggle,
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            isDisliked
+                                ? Icons.thumb_down_alt
+                                : Icons.thumb_down_alt_outlined,
+                            size: 19,
+                            color: isDisliked
+                                ? Colors.orangeAccent
+                                : (isDark
+                                    ? AppColors.darkTextMuted
+                                    : AppColors.lightTextMuted),
+                          ),
+                          tooltip: 'Menos noticias como esta',
+                          constraints:
+                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                          onPressed: onDislikeToggle,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),

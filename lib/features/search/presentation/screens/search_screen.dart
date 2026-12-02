@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:newsprovider/features/search/presentation/providers/search_provider.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
+import 'package:newsprovider/features/feed/presentation/providers/article_feedback_provider.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
@@ -259,6 +260,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 }
 
                 final bookmarkedIds = ref.watch(bookmarksProvider).map((b) => b.id).toSet();
+                final feedbackMap = ref.watch(articleFeedbackProvider);
 
                 return ListView.builder(
                   padding: const EdgeInsets.only(top: 4, bottom: 40),
@@ -269,8 +271,21 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     final article = rawArticle.copyWith(
                       isBookmarked: bookmarkedIds.contains(rawArticle.id),
                     );
+                    final fb = feedbackMap[article.id];
                     return StandardArticleCard(
                       article: article,
+                      isLiked: fb == 'like',
+                      isDisliked: fb == 'dislike',
+                      onLikeToggle: () async {
+                        await ref
+                            .read(articleFeedbackProvider.notifier)
+                            .toggleFeedback(article, 'like');
+                      },
+                      onDislikeToggle: () async {
+                        await ref
+                            .read(articleFeedbackProvider.notifier)
+                            .toggleFeedback(article, 'dislike');
+                      },
                       onTap: () => context.push('/article/${article.id}'),
                       onBookmarkToggle: () async {
                         await ref.read(bookmarksProvider.notifier).toggleBookmark(article);

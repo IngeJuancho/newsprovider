@@ -96,7 +96,7 @@ def _extract_rss_image_hint(entry: dict) -> Optional[str]:
 
 
 def _build_dynamic_queries(signals: UserSignals, max_queries: int = 8) -> List[str]:
-    """Selects top user searches + preferred entities to guide open-web discovery."""
+    """Selects top user searches, liked topics & preferred entities for open discovery."""
     ranked_terms: List[Tuple[str, float]] = []
     for term, count in signals.searchCounts.items():
         clean = term.strip()
@@ -111,6 +111,17 @@ def _build_dynamic_queries(signals: UserSignals, max_queries: int = 8) -> List[s
         if company.strip():
             ranked_terms.append((company.strip(), 2.0))
 
+    # Boost topics from liked articles & penalize topics from disliked articles
+    for ev in signals.interactions:
+        if ev.eventType == "like":
+            for tag in ev.tags:
+                if tag.strip():
+                    ranked_terms.append((tag.strip(), 1.5))
+        elif ev.eventType == "dislike":
+            for tag in ev.tags:
+                if tag.strip():
+                    ranked_terms.append((tag.strip(), -1.5))
+
     # Aggregate weights case-insensitively
     merged: Dict[str, Tuple[str, float]] = {}
     for term, weight in ranked_terms:
@@ -121,7 +132,8 @@ def _build_dynamic_queries(signals: UserSignals, max_queries: int = 8) -> List[s
         else:
             merged[key] = (term, weight)
 
-    sorted_terms = sorted(merged.values(), key=lambda x: x[1], reverse=True)
+    positive_terms = [v for v in merged.values() if v[1] > 0]
+    sorted_terms = sorted(positive_terms, key=lambda x: x[1], reverse=True)
     return [t[0] for t in sorted_terms[:max_queries]]
 
 

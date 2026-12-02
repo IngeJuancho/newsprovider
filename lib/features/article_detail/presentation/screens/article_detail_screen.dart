@@ -7,6 +7,7 @@ import 'package:newsprovider/features/preferences/presentation/providers/prefere
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import '../../../feed/domain/models/article.dart';
 import '../../../feed/presentation/providers/feed_providers.dart';
+import '../../../feed/presentation/providers/article_feedback_provider.dart';
 import '../../../feed/presentation/widgets/entity_badge.dart';
 import '../../../feed/presentation/widgets/article_image_banner.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -86,6 +87,42 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
               if (article == null) return const SizedBox.shrink();
               return Row(
                 children: [
+                  Consumer(
+                    builder: (context, ref, _) {
+                      final fb = ref.watch(articleFeedbackProvider)[article.id];
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: Icon(
+                              fb == 'like' ? Icons.favorite : Icons.favorite_border,
+                              color: fb == 'like' ? Colors.redAccent : null,
+                            ),
+                            tooltip: 'Me gusta',
+                            onPressed: () {
+                              ref
+                                  .read(articleFeedbackProvider.notifier)
+                                  .toggleFeedback(article, 'like');
+                            },
+                          ),
+                          IconButton(
+                            icon: Icon(
+                              fb == 'dislike'
+                                  ? Icons.thumb_down_alt
+                                  : Icons.thumb_down_alt_outlined,
+                              color: fb == 'dislike' ? Colors.orangeAccent : null,
+                            ),
+                            tooltip: 'Menos noticias como esta',
+                            onPressed: () {
+                              ref
+                                  .read(articleFeedbackProvider.notifier)
+                                  .toggleFeedback(article, 'dislike');
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                   IconButton(
                     icon: const Icon(Icons.share_outlined),
                     tooltip: 'Compartir enlace',

@@ -10,6 +10,10 @@ class StandardArticleCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback? onBookmarkToggle;
   final VoidCallback? onShare;
+  final bool isLiked;
+  final bool isDisliked;
+  final VoidCallback? onLikeToggle;
+  final VoidCallback? onDislikeToggle;
 
   const StandardArticleCard({
     super.key,
@@ -17,6 +21,10 @@ class StandardArticleCard extends StatelessWidget {
     required this.onTap,
     this.onBookmarkToggle,
     this.onShare,
+    this.isLiked = false,
+    this.isDisliked = false,
+    this.onLikeToggle,
+    this.onDislikeToggle,
   });
 
   bool get _shouldRenderCompactTypographic =>
@@ -162,17 +170,51 @@ class StandardArticleCard extends StatelessWidget {
                     Row(
                       children: [
                         if (article.primaryCompany != null) ...[
-                          EntityBadge(tag: article.primaryCompany!),
+                          Flexible(child: EntityBadge(tag: article.primaryCompany!)),
                           const SizedBox(width: 6),
                         ] else if (article.primaryCategory != null) ...[
-                          EntityBadge(tag: article.primaryCategory!),
+                          Flexible(child: EntityBadge(tag: article.primaryCategory!)),
                           const SizedBox(width: 6),
                         ],
 
                         const Spacer(),
 
                         IconButton(
-                          icon: const Icon(Icons.share_outlined, size: 20),
+                          icon: Icon(
+                            isLiked ? Icons.favorite : Icons.favorite_border,
+                            size: 20,
+                            color: isLiked
+                                ? Colors.redAccent
+                                : (isDark
+                                    ? AppColors.darkTextMuted
+                                    : AppColors.lightTextMuted),
+                          ),
+                          tooltip: isLiked ? 'Quitar me gusta' : 'Me gusta',
+                          constraints:
+                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                          onPressed: onLikeToggle,
+                        ),
+
+                        IconButton(
+                          icon: Icon(
+                            isDisliked
+                                ? Icons.thumb_down_alt
+                                : Icons.thumb_down_alt_outlined,
+                            size: 19,
+                            color: isDisliked
+                                ? Colors.orangeAccent
+                                : (isDark
+                                    ? AppColors.darkTextMuted
+                                    : AppColors.lightTextMuted),
+                          ),
+                          tooltip: 'Menos noticias como esta',
+                          constraints:
+                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                          onPressed: onDislikeToggle,
+                        ),
+
+                        IconButton(
+                          icon: const Icon(Icons.share_outlined, size: 19),
                           tooltip: 'Compartir noticia',
                           constraints:
                               const BoxConstraints(minWidth: 44, minHeight: 44),

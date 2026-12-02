@@ -129,30 +129,34 @@ def update_user_profile_and_model(
         ev_vecs = embedder.encode(texts)
 
         for ev, vec in zip(new_events, ev_vecs):
+            is_like = ev.eventType == "like"
+            is_dislike = ev.eventType == "dislike"
             is_positive = (
-                ev.eventType in ("bookmark", "read")
+                is_like
+                or ev.eventType in ("bookmark", "read")
                 or ev.dwellTimeSec >= POSITIVE_DWELL_TIME_SEC
             )
             is_negative = (
-                ev.eventType == "skip"
+                is_dislike
+                or ev.eventType == "skip"
                 or (ev.eventType == "open" and ev.dwellTimeSec <= NEGATIVE_SKIP_DWELL_SEC)
             )
 
             if is_positive:
+                alpha = min(0.50, EMA_DECAY_ALPHA * (1.35 if is_like else 1.0))
                 if float(np.linalg.norm(current_vec)) <= 1e-8:
                     current_vec = vec
                 else:
                     current_vec = _normalize_vec(
-                        (1.0 - EMA_DECAY_ALPHA) * current_vec + EMA_DECAY_ALPHA * vec
+                        (1.0 - alpha) * current_vec + alpha * vec
                     )
                 X_train.append(vec)
                 y_train.append(1)
                 profile.totalPositiveEvents += 1
             elif is_negative:
+                neg_step = EMA_DECAY_ALPHA * (0.60 if is_dislike else 0.25)
                 if float(np.linalg.norm(current_vec)) > 1e-8:
-                    current_vec = _normalize_vec(
-                        current_vec - (EMA_DECAY_ALPHA * 0.25) * vec
-                    )
+                    current_vec = _normalize_vec(current_vec - neg_step * vec)
                 X_train.append(vec)
                 y_train.append(0)
                 profile.totalNegativeEvents += 1

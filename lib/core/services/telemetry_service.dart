@@ -130,6 +130,52 @@ class TelemetryService {
     };
   }
 
+  /// Creates a new private GitHub Gist with initial user_signals.json and saves its ID.
+  Future<String?> createPrivateGist({
+    required String token,
+    UserPreferences? preferences,
+  }) async {
+    final cleanToken = token.trim();
+    if (cleanToken.isEmpty) return null;
+
+    try {
+      final payload = await buildSignalsPayload(preferences: preferences);
+      final resp = await _apiClient.dio.post(
+        'https://api.github.com/gists',
+        data: {
+          'description': 'NewsProvider ML User Signals (Private)',
+          'public': false,
+          'files': {
+            'user_signals.json': {
+              'content': const JsonEncoder.withIndent('  ').convert(payload),
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $cleanToken',
+            'Accept': 'application/vnd.github+json',
+          },
+          sendTimeout: const Duration(seconds: 8),
+          receiveTimeout: const Duration(seconds: 8),
+        ),
+      );
+      if (resp.statusCode != null &&
+          resp.statusCode! >= 200 &&
+          resp.statusCode! < 300 &&
+          resp.data is Map<String, dynamic>) {
+        final newId = resp.data['id'] as String?;
+        if (newId != null && newId.isNotEmpty) {
+          await saveGistCredentials(gistId: newId, token: cleanToken);
+          return newId;
+        }
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Syncs local user_signals.json to a private GitHub Gist if configured by user.
   Future<bool> syncToGistIfConfigured({UserPreferences? preferences}) async {
     final (gistId, token) = await getGistCredentials();

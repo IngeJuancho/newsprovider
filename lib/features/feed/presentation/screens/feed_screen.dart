@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
 import '../providers/feed_providers.dart';
+import '../providers/article_feedback_provider.dart';
 import '../widgets/ticker_bar.dart';
 import '../widgets/feed_category_chips.dart';
 import '../widgets/hero_article_card.dart';
@@ -174,8 +175,26 @@ class FeedScreen extends ConsumerWidget {
                     );
                   }
 
-                  final heroArticle = articles.where((a) => a.isHero).firstOrNull ?? articles.first;
-                  final otherArticles = articles.where((a) => a.id != heroArticle.id).toList();
+                  final feedbackMap = ref.watch(articleFeedbackProvider);
+                  final visibleArticles = articles
+                      .where((a) => feedbackMap[a.id] != 'dislike')
+                      .toList();
+
+                  if (visibleArticles.isEmpty) {
+                    return Center(
+                      child: Text(
+                        'Has ocultado todas las noticias de este filtro.',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    );
+                  }
+
+                  final heroArticle =
+                      visibleArticles.where((a) => a.isHero).firstOrNull ??
+                          visibleArticles.first;
+                  final otherArticles = visibleArticles
+                      .where((a) => a.id != heroArticle.id)
+                      .toList();
 
                   final bookmarkedIds = ref.watch(bookmarksProvider).map((b) => b.id).toSet();
 
@@ -187,10 +206,51 @@ class FeedScreen extends ConsumerWidget {
                     itemCount: 1 + otherArticles.length,
                     itemBuilder: (context, index) {
                       if (index == 0) {
+                        final heroFb = feedbackMap[heroArticle.id];
                         return HeroArticleCard(
                           article: heroArticle.copyWith(
                             isBookmarked: bookmarkedIds.contains(heroArticle.id),
                           ),
+                          isLiked: heroFb == 'like',
+                          isDisliked: heroFb == 'dislike',
+                          onLikeToggle: () async {
+                            final next = await ref
+                                .read(articleFeedbackProvider.notifier)
+                                .toggleFeedback(heroArticle, 'like');
+                            if (context.mounted && next == 'like') {
+                              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('❤️ Me gusta guardado — el motor priorizará temas similares'),
+                                  duration: Duration(seconds: 2),
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                            }
+                          },
+                          onDislikeToggle: () async {
+                            await ref
+                                .read(articleFeedbackProvider.notifier)
+                                .toggleFeedback(heroArticle, 'dislike');
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: const Text('👎 Mostraremos menos noticias como esta'),
+                                  action: SnackBarAction(
+                                    label: 'Deshacer',
+                                    onPressed: () {
+                                      ref
+                                          .read(articleFeedbackProvider.notifier)
+                                          .toggleFeedback(heroArticle, 'dislike');
+                                    },
+                                  ),
+                                  duration: const Duration(seconds: 3),
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                            }
+                          },
                           onTap: () => context.push('/article/${heroArticle.id}'),
                         );
                       }
@@ -199,9 +259,50 @@ class FeedScreen extends ConsumerWidget {
                       final article = rawArticle.copyWith(
                         isBookmarked: bookmarkedIds.contains(rawArticle.id),
                       );
+                      final fb = feedbackMap[article.id];
 
                       return StandardArticleCard(
                         article: article,
+                        isLiked: fb == 'like',
+                        isDisliked: fb == 'dislike',
+                        onLikeToggle: () async {
+                          final next = await ref
+                              .read(articleFeedbackProvider.notifier)
+                              .toggleFeedback(article, 'like');
+                          if (context.mounted && next == 'like') {
+                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('❤️ Me gusta guardado — el motor priorizará temas similares'),
+                                duration: Duration(seconds: 2),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          }
+                        },
+                        onDislikeToggle: () async {
+                          await ref
+                              .read(articleFeedbackProvider.notifier)
+                              .toggleFeedback(article, 'dislike');
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: const Text('👎 Mostraremos menos noticias como esta'),
+                                action: SnackBarAction(
+                                  label: 'Deshacer',
+                                  onPressed: () {
+                                    ref
+                                        .read(articleFeedbackProvider.notifier)
+                                        .toggleFeedback(article, 'dislike');
+                                  },
+                                ),
+                                duration: const Duration(seconds: 3),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          }
+                        },
                         onTap: () => context.push('/article/${article.id}'),
                         onBookmarkToggle: () async {
                           await ref.read(bookmarksProvider.notifier).toggleBookmark(article);
