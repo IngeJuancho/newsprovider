@@ -1,0 +1,537 @@
+{
+  "searchCounts": {
+    "Nvidia": 4,
+    "México": 3,
+    "Reserva Federal": 2,
+    "Inteligencia Artificial": 3,
+    "Agricultura": 1
+  },
+  "preferredCountries": [
+    "Estados Unidos",
+    "México",
+    "Alemania",
+    "China",
+    "Rusia"
+  ],
+  "preferredCompanies": [
+    "Nvidia Corp.",
+    "Apple Inc.",
+    "Tesla Inc.",
+    "Microsoft Corp.",
+    "Amazon.com",
+    "Alphabet Google",
+    "Applied Materials, Inc.",
+    "Jabil Inc.",
+    "Anthropic, PBC"
+  ],
+  "interactions": [
+    {
+      "articleId": "search-712772101",
+      "title": "Can Celestica's Advanced AI Data Center Solutions Drive Future Growth?",
+      "summary": "Can Celestica's Advanced AI Data Center Solutions Drive Future Growth?  TradingView",
+      "eventType": "read",
+      "dwellTimeSec": 34.39,
+      "timestamp": "2026-12-05T02:15:37.577802Z",
+      "tags": [
+        "JABIL INC",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-88fc872a06d14ef6",
+      "title": "Musk Says Taxi Life Is Hard. That's Exactly Why Cybercab Might Work.",
+      "summary": "Tesla's two-seat robotaxi is built for punishing work. The question is, what each car earns after the cleanups and rescues?",
+      "eventType": "open",
+      "dwellTimeSec": 10.03,
+      "timestamp": "2026-12-05T02:16:43.876023Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "search-541963716",
+      "title": "Applied Materials, Inc. : Morgan Stanley mantiene su recomendación de compra",
+      "summary": "Applied Materials, Inc. : Morgan Stanley mantiene su recomendación de compra  MarketScreener España",
+      "eventType": "open",
+      "dwellTimeSec": 4.43,
+      "timestamp": "2026-12-05T02:17:20.597373Z",
+      "tags": [
+        "Applied Materials, Inc.",
+        "España",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-c0298fc46897cf05",
+      "title": "Prevé BofA mayor crecimiento económico y dinamismo financiero para México en 2027",
+      "summary": "Prevé BofA mayor crecimiento económico y dinamismo financiero para México en 2027 El Comentario",
+      "eventType": "read",
+      "dwellTimeSec": 30.67,
+      "timestamp": "2026-12-05T02:18:19.904128Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 10.66,
+      "timestamp": "2026-12-05T02:31:47.746325Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "skip",
+      "dwellTimeSec": 0.94,
+      "timestamp": "2026-12-05T02:31:50.174605Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:31:52.211634Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 8.6,
+      "timestamp": "2026-12-05T02:31:59.427870Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 6.97,
+      "timestamp": "2026-12-05T02:32:18.159149Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "skip",
+      "dwellTimeSec": 2.64,
+      "timestamp": "2026-12-05T02:39:00.845415Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:39:02.305148Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 12.13,
+      "timestamp": "2026-12-05T02:39:13.674054Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-a7a3561936cfb99f",
+      "title": "Con la ayuda de la inteligencia artificial, China habría hackeado varias agencias estadounidenses",
+      "summary": "Con la ayuda de la inteligencia artificial, China habría hackeado varias agencias estadounidenses Infobae",
+      "eventType": "open",
+      "dwellTimeSec": 3.47,
+      "timestamp": "2026-12-05T02:40:55.774608Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-a3aaa801fe1bc290",
+      "title": "Cae presidente de Tim Hortons México por presunto fraude",
+      "summary": "Cae presidente de Tim Hortons México por presunto fraude El Norte",
+      "eventType": "skip",
+      "dwellTimeSec": 2.67,
+      "timestamp": "2026-12-05T02:41:11.938547Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-c96fff21536a9fbc",
+      "title": "Una avioneta sobrevuela La Habana y lanza panfletos contra el gobierno cubano, que lo califica como \"una clara provocación contrarrevolucionaria\"",
+      "summary": "Los panfletos pedían elecciones libres y libertad de expresión en el país. De momento se desconoce quién organizó el vuelo.",
+      "eventType": "open",
+      "dwellTimeSec": 5.82,
+      "timestamp": "2026-12-05T02:42:35.930332Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-031f051033508e92",
+      "title": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q Filing",
+      "summary": "The major indexes essentially erased weekly stock market gains as Nvidia and OpenAI slammed AI stocks on Friday.",
+      "eventType": "open",
+      "dwellTimeSec": 4.68,
+      "timestamp": "2026-12-05T02:49:04.957033Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "skip",
+      "dwellTimeSec": 2.17,
+      "timestamp": "2026-12-05T02:50:10.133849Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "skip",
+      "dwellTimeSec": 0.88,
+      "timestamp": "2026-12-05T02:50:13.091220Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:50:21.276487Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "open",
+      "dwellTimeSec": 5.6,
+      "timestamp": "2026-12-05T02:50:22.541953Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-905735509",
+      "title": "¿Puede la IA decidir el rumbo político de México?",
+      "summary": "¿Puede la IA decidir el rumbo político de México?  Central Electoral INE",
+      "eventType": "read",
+      "dwellTimeSec": 28.39,
+      "timestamp": "2026-12-05T02:51:51.296056Z",
+      "tags": [
+        "México",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-694253219",
+      "title": "Ford abandona Alemania 100 años después: \"Es el país más caro del mundo para fabricar un coche\"",
+      "summary": "Ford abandona Alemania 100 años después: \"Es el país más caro del mundo para fabricar un coche\"  Xataka",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:52:08.741400Z",
+      "tags": [
+        "Alemania",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-1014816118",
+      "title": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución",
+      "summary": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución  DW.com",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:52:58.025035Z",
+      "tags": [
+        "Japón",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-1014816118",
+      "title": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución",
+      "summary": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución  DW.com",
+      "eventType": "open",
+      "dwellTimeSec": 3.03,
+      "timestamp": "2026-12-05T02:52:59.583938Z",
+      "tags": [
+        "Japón",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-451724781",
+      "title": "Dos jóvenes argentinos auxiliaron a un anciano en Japón y la esposa le escribió a la embajada para agradecerles",
+      "summary": "Dos jóvenes argentinos auxiliaron a un anciano en Japón y la esposa le escribió a la embajada para agradecerles  Clarin.com",
+      "eventType": "skip",
+      "dwellTimeSec": 2.34,
+      "timestamp": "2026-12-05T02:54:05.554992Z",
+      "tags": [
+        "Japón",
+        "Argentina",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-7b18b04b49205096",
+      "title": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana - Investing.com México",
+      "summary": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana Investing.com México - Finanzas, Bolsa y Forex",
+      "eventType": "skip",
+      "dwellTimeSec": 1.91,
+      "timestamp": "2026-12-05T02:55:26.488051Z",
+      "tags": [
+        "Nvidia",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-7b18b04b49205096",
+      "title": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana - Investing.com México",
+      "summary": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana Investing.com México - Finanzas, Bolsa y Forex",
+      "eventType": "open",
+      "dwellTimeSec": 4.71,
+      "timestamp": "2026-12-05T02:55:32.574269Z",
+      "tags": [
+        "Nvidia",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6c74fbf27972b387",
+      "title": "CEO de Cloudflare advierte que la inteligencia artificial, y no la computación cuántica, es la mayor amenaza para la seguridad",
+      "summary": "El director ejecutivo de Cloudflare, Matthew Prince, advirtió que la inteligencia artificial está en camino de romper algunos de los mecanismos matemáticos que sostienen la seguridad de internet, y ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:02:41.644039Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6c74fbf27972b387",
+      "title": "CEO de Cloudflare advierte que la inteligencia artificial, y no la computación cuántica, es la mayor amenaza para la seguridad",
+      "summary": "El director ejecutivo de Cloudflare, Matthew Prince, advirtió que la inteligencia artificial está en camino de romper algunos de los mecanismos matemáticos que sostienen la seguridad de internet, y ...",
+      "eventType": "open",
+      "dwellTimeSec": 8.64,
+      "timestamp": "2026-12-05T03:02:42.187098Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6c74fbf27972b387",
+      "title": "CEO de Cloudflare advierte que la inteligencia artificial, y no la computación cuántica, es la mayor amenaza para la seguridad",
+      "summary": "El director ejecutivo de Cloudflare, Matthew Prince, advirtió que la inteligencia artificial está en camino de romper algunos de los mecanismos matemáticos que sostienen la seguridad de internet, y ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:02:43.897441Z",
+      "tags": [
+        "Intel Corporation",
+        "Tecnología e IA",
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-aa88590774934ad5",
+      "title": "Alibaba (BABA) Shifts From Nvidia Chips And Signs Vehicle AI Deal",
+      "summary": "Alibaba Group Holding (NYSE:BABA) is shifting some AI hardware budgets from Nvidia chips to domestic suppliers after fresh US export controls. Chinese cloud and internet firms are reportedly reallocating orders toward local GPU makers as access to advanced US chips tightens. Alibaba Cloud has signed an AI framework deal with Desay SV to co-develop edge cloud AI systems for intelligent vehicles in China. The move away from Nvidia hardware and the new Desay SV auto AI agreement both feed into...",
+      "eventType": "read",
+      "dwellTimeSec": 40.13,
+      "timestamp": "2026-12-05T03:04:01.965704Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-743e8f8a182a8d0e",
+      "title": "Cheniere Energy (LNG) Joins The S&P 500 Index",
+      "summary": "Cheniere Energy (NYSE:LNG) is set to join the S&P 500 index, triggering benchmark rebalancing by large index-tracking funds. The index change is expected to prompt billions of US dollars in passive flows as funds align holdings with the new S&P 500 composition. Inclusion in the S&P 500 typically increases trading activity and visibility for a stock as it enters the universe of large institutional portfolios. Cheniere Energy's upcoming move into the S&P 500 index comes against a backdrop of...",
+      "eventType": "read",
+      "dwellTimeSec": 35.4,
+      "timestamp": "2026-12-05T03:05:24.640201Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-743e8f8a182a8d0e",
+      "title": "Cheniere Energy (LNG) Joins The S&P 500 Index",
+      "summary": "Cheniere Energy (NYSE:LNG) is set to join the S&P 500 index, triggering benchmark rebalancing by large index-tracking funds. The index change is expected to prompt billions of US dollars in passive flows as funds align holdings with the new S&P 500 composition. Inclusion in the S&P 500 typically increases trading activity and visibility for a stock as it enters the universe of large institutional portfolios. Cheniere Energy's upcoming move into the S&P 500 index comes against a backdrop of...",
+      "eventType": "skip",
+      "dwellTimeSec": 0.98,
+      "timestamp": "2026-12-05T03:05:26.959501Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-30d78dc3c1204ff9",
+      "title": "Google, Nvidia, OpenAI y Anthropic acordaron con el rey Carlos III diez principios para el desarrollo de la IA",
+      "summary": "El documento establece que las compañías deberán rendir cuentas si desarrollan capacidades peligrosas sin salvaguardas, y que el control final debe ser humano",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:05:38.936644Z",
+      "tags": [
+        "Nvidia Corp.",
+        "Alphabet Google",
+        "Tecnología e IA",
+        "Nvidia",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-0334fea8bce78887",
+      "title": "Rincón de Romos tendrá la Segunda Feria Comunitaria del Maíz; habrá talleres, música, gastronomía y actividades culturales - El Sol del Centro",
+      "summary": "Rincón de Romos tendrá la Segunda Feria Comunitaria del Maíz; habrá talleres, música, gastronomía y actividades culturales - El Sol del Centro El Sol de México",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:07:50.869051Z",
+      "tags": [
+        "México",
+        "Tecnología e IA",
+        "Maíz",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-191919297",
+      "title": "Guanajuato otorgará apoyos para comercialización de maíz blanco a productores: conoce las fechas y requisitos",
+      "summary": "Guanajuato otorgará apoyos para comercialización de maíz blanco a productores: conoce las fechas y requisitos  MILENIO",
+      "eventType": "skip",
+      "dwellTimeSec": 1.21,
+      "timestamp": "2026-12-05T07:49:35.039024Z",
+      "tags": [
+        "Maiz",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-277205699",
+      "title": "Expone Secretario de Agricultura apoyos al maíz y trigo durante comparecencia ante el Congreso",
+      "summary": "Expone Secretario de Agricultura apoyos al maíz y trigo durante comparecencia ante el Congreso  www.noroeste.com.mx",
+      "eventType": "read",
+      "dwellTimeSec": 33.3,
+      "timestamp": "2026-12-05T07:50:32.194256Z",
+      "tags": [
+        "Maiz",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-548321128",
+      "title": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados",
+      "summary": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados  Gob MX",
+      "eventType": "bookmark",
+      "dwellTimeSec": 31.97,
+      "timestamp": "2026-12-05T07:51:16.167396Z",
+      "tags": [
+        "Maiz",
+        "Apple Inc.",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-548321128",
+      "title": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados",
+      "summary": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados  Gob MX",
+      "eventType": "read",
+      "dwellTimeSec": 104.41,
+      "timestamp": "2026-12-05T07:52:28.609223Z",
+      "tags": [
+        "Maiz",
+        "Apple Inc.",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-548321128",
+      "title": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados",
+      "summary": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados  Gob MX",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T07:52:30.667878Z",
+      "tags": [
+        "Maíz",
+        "Apple Inc.",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-445680852",
+      "title": "En el programa de semillas de temporaleros, las mujeres también son parte esencial para el gobierno: Secretario de Agricultura",
+      "summary": "En el programa de semillas de temporaleros, las mujeres también son parte esencial para el gobierno: Secretario de Agricultura  Gobierno del Estado de Sinaloa",
+      "eventType": "open",
+      "dwellTimeSec": 6.59,
+      "timestamp": "2026-12-05T07:54:30.437991Z",
+      "tags": [
+        "Agricultura",
+        "Geopolítica y Gobierno",
+        "Tecnología e IA"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-05T11:10:51.154Z"
+}

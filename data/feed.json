@@ -1,0 +1,1909 @@
+{
+  "generatedAt": "2026-12-05T11:11:17.668341+00:00",
+  "totalArticles": 60,
+  "topTopics": [
+    "Nvidia",
+    "México",
+    "Inteligencia Artificial",
+    "Reserva Federal",
+    "Agricultura"
+  ],
+  "articles": [
+    {
+      "id": "np-36f555939d710ed6",
+      "title": "Un acuerdo con Shein da la puntilla a 170 años de comercio en París",
+      "summary": "Los históricos grandes almacenes BHV echan el cierre, de momento temporal, por su pacto con la cadena china y varios impagos",
+      "url": "https://elpais.com/economia/negocios/carta-del-corresponsal/2026-12-05/un-acuerdo-con-shein-da-la-puntilla-a-170-anos-de-comercio-en-paris.html",
+      "publishedAt": "2026-12-05T04:30:00+00:00",
+      "sourceName": "El País Economía",
+      "content": "Los históricos grandes almacenes BHV echan el cierre, de momento temporal, por su pacto con la cadena china y varios impagos",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/5UPYEOOLS5GYVHBUE3AMUURFU4.jpg?auth=66933d553377a63ac6f8347e032a5e8e16f50117918fea45d9aff41fd8a5befc",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": true,
+      "isBreaking": true,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.6515,
+      "semanticSimilarity": 0.587,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-c13beef67f91b91e",
+      "title": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2026",
+      "summary": "This is the wrong question for long-term investors to ask.",
+      "url": "https://www.fool.com/investing/2026/12/05/prediction-nvidia-stock-will-be-worth-this-much-by-the-end-of-2026/?.tsrc=rss",
+      "publishedAt": "2026-12-05T10:20:02+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "This is the wrong question for long-term investors to ask.",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F1523f3a63a7f38239de584872b34da2543a5dcf9-1280x854.jpg&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.6099,
+      "semanticSimilarity": 0.5608,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-52e130ea5482c900",
+      "title": "Senator Mark Warner Calls Nvidia “the Central Bank of AI Finance.” Here’s What It Has Guaranteed",
+      "summary": "Key TakeawaysA Wall Street Journal report that OpenAI’s annualized revenue has stalled at about $50 billion hit NVIDIA, CoreWeave, Broadcom and AMD on Dec. 4, and NVIDIA then said its quarterly filing will be late.",
+      "url": "https://www.tikr.com/blog/senator-mark-warner-calls-nvidia-the-central-bank-of-ai-finance-heres-what-it-has-guaranteed?ref=yahoofinance&tlnk=yf-261205-6vj5mj3w&.tsrc=rss",
+      "publishedAt": "2026-12-05T10:05:27+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Key TakeawaysA Wall Street Journal report that OpenAI’s annualized revenue has stalled at about $50 billion hit NVIDIA, CoreWeave, Broadcom and AMD on Dec. 4, and NVIDIA then said its quarterly filing will be late.",
+      "imageUrl": "https://res.cloudinary.com/tikr/images/w_600,h_400,c_scale/f_webp,q_auto/v1792776593/images/Credo/Credo.png?_i=AA",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5934,
+      "semanticSimilarity": 0.6214,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-7898dd5e77069a0c",
+      "title": "Nvidia Is Facing A 'Category Five Storm,' Says Dan Ives — But He Sees A Buying Opportunity",
+      "summary": "During an interview with CNBC, Ives said the NVDA stock is already reflecting an unusually pessimistic outlook, even as demand for Nvidia's AI chips continues to outstrip supply.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nvidia-facing-category-five-storm-dan-ives-but-sees-buying-opportunity/cN5Jz59R9st?.tsrc=rss",
+      "publishedAt": "2026-12-05T09:36:39+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "During an interview with CNBC, Ives said the NVDA stock is already reflecting an unusually pessimistic outlook, even as demand for Nvidia's AI chips continues to outstrip supply.",
+      "imageUrl": "https://news.stocktwits-cdn.com/large_Getty_Images_2306474076_6bbe001c85.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5727,
+      "semanticSimilarity": 0.6122,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-62e052ae6071612d",
+      "title": "Al menos 5 muertos y 14 heridos en ataque a mina en Pakistán",
+      "summary": "Insurgentes atacaron el proyecto minero Reko Diq, donde mantienen como rehenes al menos a veinte personas.",
+      "url": "https://www.dw.com/es/al-menos-5-muertos-y-14-heridos-en-ataque-a-mina-en-pakistán/a-80148170?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T08:52:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Insurgentes atacaron el proyecto minero Reko Diq, donde mantienen como rehenes al menos a veinte personas.",
+      "imageUrl": "https://static.dw.com/image/62562102_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3089,
+      "semanticSimilarity": 0.4698,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-637fa746e9018830",
+      "title": "Reino Unido, OTAN y UE urgen a Rusia negociaciones de paz con Ucrania",
+      "summary": "\"Instamos a Rusia a acordar una fecha y a participar de forma constructiva en negociaciones sin más demora\", señalaron en un comunicado conjunto.",
+      "url": "https://www.dw.com/es/reino-unido-otan-y-ue-urgen-a-rusia-negociaciones-de-paz-con-ucrania/a-80147257?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T02:39:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "\"Instamos a Rusia a acordar una fecha y a participar de forma constructiva en negociaciones sin más demora\", señalaron en un comunicado conjunto.",
+      "imageUrl": "https://static.dw.com/image/61006273_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5724,
+      "semanticSimilarity": 0.4905,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-f10b44327a054574",
+      "title": "If You Can Only Buy 1 “Magnificent Seven” Stock Before 2027, Make It This 1",
+      "summary": "This stock is the best bargain of all.",
+      "url": "https://www.fool.com/investing/2026/12/05/if-you-can-only-buy-1-magnificent-seven-stock-before-2027-make-it-this-1/?.tsrc=rss",
+      "publishedAt": "2026-12-05T09:15:02+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "This stock is the best bargain of all.",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F879b82f7b8628f938ff020840832c8deefb5288c-2309x1299.jpg&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5549,
+      "semanticSimilarity": 0.5789,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-8cd70a23ff165039",
+      "title": "Is Nvidia Stock a Buy Below $140?",
+      "summary": "Nvidia's CEO saga has crushed the stock, but its business and valuation tell a different story.",
+      "url": "https://www.fool.com/investing/2026/12/05/is-nvidia-stock-a-buy-below-usd140/?.tsrc=rss",
+      "publishedAt": "2026-12-05T09:46:02+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Nvidia's CEO saga has crushed the stock, but its business and valuation tell a different story.",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F2addbb5ca1fc2054ed7515a647f07d8d7bff2687-1290x860.jpg&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5514,
+      "semanticSimilarity": 0.5472,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-5ec0147585cd9673",
+      "title": "3 Australian Undervalued Tech Stocks For December 2026",
+      "summary": "Recent probes into Nvidia’s internal controls have reminded investors that headline tech stocks can come with messy governance questions and rich price tags. Australian technology shares that look overlooked on valuation grounds give you a different angle. You are not paying up for hype, you are paying for businesses the market is currently discounting. This article highlights three stocks from an undervalued local tech screen that may deserve a closer look. The three undervalued tech stocks...",
+      "url": "https://finance.yahoo.com/technology/articles/3-australian-undervalued-tech-stocks-071310628.html?.tsrc=rss",
+      "publishedAt": "2026-12-05T07:13:10+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Recent probes into Nvidia’s internal controls have reminded investors that headline tech stocks can come with messy governance questions and rich price tags. Australian technology shares that look overlooked on valuation grounds give you a different angle. You are not paying up for hype, you are paying for businesses the market is currently discounting. This article highlights three stocks from an undervalued local tech screen that may deserve a closer look. The three undervalued tech stocks...",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/62f26e3bf058d22d9ff9ddf8c85d26e1cdaac07c35aae87e5e396f3f34aee7e1/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fsimply_wall_st__316%2F7a446fa528c2d7075acf74ceea90eeb1.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5398,
+      "semanticSimilarity": 0.6155,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-dee029991ca02098",
+      "title": "La ilusión del pronóstico",
+      "summary": "Por qué el pesimista parece el más listo de la sala, y por qué conviene desconfiar de él",
+      "url": "https://cincodias.elpais.com/opinion/2026-12-05/la-ilusion-del-pronostico.html",
+      "publishedAt": "2026-12-05T04:40:00+00:00",
+      "sourceName": "El País Economía",
+      "content": "Por qué el pesimista parece el más listo de la sala, y por qué conviene desconfiar de él",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/FXUOY3Z7HBLOPHK2Y3FNVT4M64.jpg?auth=8f9d9e164f2f2122fecc2c7f6f0489b482a0a443436409e48d2b896544840445",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3016,
+      "semanticSimilarity": 0.568,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-f2ad12b0daf30382",
+      "title": "3 AI Infrastructure Stocks for Investors Seeking Alternatives to Nvidia Stock",
+      "summary": "Nvidia’s board just widened its probe into CEO Jensen Huang, former executive Jay Puri and export control issues, and the after hours drop of about 4% shows how quickly confidence can wobble when governance questions hit a market leader. When a giant stumbles, capital often looks for fresh AI and semiconductor exposure elsewhere. This article walks through three stocks linked to that story and why their connection to Nvidia’s troubles might matter for your portfolio. The three stocks below...",
+      "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-investors-071442403.html?.tsrc=rss",
+      "publishedAt": "2026-12-05T07:14:42+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Nvidia’s board just widened its probe into CEO Jensen Huang, former executive Jay Puri and export control issues, and the after hours drop of about 4% shows how quickly confidence can wobble when governance questions hit a market leader. When a giant stumbles, capital often looks for fresh AI and semiconductor exposure elsewhere. This article walks through three stocks linked to that story and why their connection to Nvidia’s troubles might matter for your portfolio. The three stocks below...",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/c82edf4e44f755b236a92ed8c3c8c9d6aacf2473271be79de0cb78de3521d5a4/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fsimply_wall_st__316%2Fd8667990be0f7a973b8be81c8989089e.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.536,
+      "semanticSimilarity": 0.6107,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-aed1a71d19fd70a3",
+      "title": "Mike Waltz es nombrado nuevo portavoz de la Casa Blanca",
+      "summary": "El actual embajador de Estados Unidos ante la ONU, asumirá el cargo el próximo 1 de enero de 2027, anunció el presidente Donald Trump.",
+      "url": "https://www.dw.com/es/mike-waltz-es-nombrado-nuevo-portavoz-de-la-casa-blanca/a-80147791?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T06:16:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "El actual embajador de Estados Unidos ante la ONU, asumirá el cargo el próximo 1 de enero de 2027, anunció el presidente Donald Trump.",
+      "imageUrl": "https://static.dw.com/image/79790095_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5333,
+      "semanticSimilarity": 0.5917,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-1abec89eea9aab33",
+      "title": "Cómo se gestiona una coalición de gobierno: lo que la política tiene que aprender de la empresa a la hora de negociar",
+      "summary": "La búsqueda de acuerdos corporativos puede servir de referencia para el pacto de investidura que pretenden alcanzar PP y Vox. En toda alianza el nudo gordiano es el reparto del poder",
+      "url": "https://elpais.com/economia/negocios/2026-12-05/como-se-gestiona-una-coalicion-de-gobierno-lo-que-la-politica-tiene-que-aprender-de-la-empresa-a-la-hora-de-negociar.html",
+      "publishedAt": "2026-12-05T04:30:00+00:00",
+      "sourceName": "El País Economía",
+      "content": "La búsqueda de acuerdos corporativos puede servir de referencia para el pacto de investidura que pretenden alcanzar PP y Vox. En toda alianza el nudo gordiano es el reparto del poder",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/ISWQISRSQNBP3M7IDQ2XJ6U6W4.jpg?auth=92cf3ae3b51fc95aa64dc4617b0aef698d72e8e9b208478acc54c80eefcc130a",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5233,
+      "semanticSimilarity": 0.6303,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-d4b642cfbcf6cd35",
+      "title": "El Gobierno y la CNMC aprueban un recorte de la parte fija de la factura de la luz",
+      "summary": "La bajada de los peajes del 3,7% propuesta por el regulador y la de los cargos del 5,65% que plantea Transición aliviarán los altos precios de la energía",
+      "url": "https://cincodias.elpais.com/companias/2026-12-05/el-gobierno-y-la-cnmc-aprueban-un-importante-recorte-de-la-parte-fija-de-la-factura-de-la-luz.html",
+      "publishedAt": "2026-12-05T04:15:00+00:00",
+      "sourceName": "El País Economía",
+      "content": "La bajada de los peajes del 3,7% propuesta por el regulador y la de los cargos del 5,65% que plantea Transición aliviarán los altos precios de la energía",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/5OPNPECMO5JB7JVN3FK3GSA454.jpg?auth=dd439887e29da06a5f6a395faad2d73e6db831a84f531185bd95f858d8a175ad",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.5168,
+      "semanticSimilarity": 0.6183,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-f94bbcc4f7c9cffb",
+      "title": "La ofensiva de Washington mantiene la presión sobre Jensen Huang",
+      "summary": "El escándalo despierta más interés que otros debates tecnológicos por combinar sexo, espionaje, contrabando e IA",
+      "url": "https://cincodias.elpais.com/opinion/2026-12-05/la-ofensiva-de-washington-mantiene-la-presion-sobre-jensen-huang.html",
+      "publishedAt": "2026-12-05T04:40:00+00:00",
+      "sourceName": "El País Economía",
+      "content": "El escándalo despierta más interés que otros debates tecnológicos por combinar sexo, espionaje, contrabando e IA",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/6VCS2TJT25P57LQUV2V63FAILE.jpg?auth=5add95b8f650bf38a2cab1d4c9ffabc5baa5ba2d3ca8a04a4508a27b7427068f",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.2871,
+      "semanticSimilarity": 0.5475,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-c5c68acfecb4c28a",
+      "title": "No rompan el crecimiento económico",
+      "summary": "Si el PIB español no continúa aumentando por encima del 2%, como lo ha hecho en la última legislatura, no será posible mejorar el poder adquisivo ni el Estado de bienestar",
+      "url": "https://elpais.com/economia/2026-12-05/no-rompan-el-crecimiento-economico.html",
+      "publishedAt": "2026-12-05T04:45:01+00:00",
+      "sourceName": "El País Economía",
+      "content": "Si el PIB español no continúa aumentando por encima del 2%, como lo ha hecho en la última legislatura, no será posible mejorar el poder adquisivo ni el Estado de bienestar",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/M2Z3KHY33BCH3CQLCRG4XZQ2UQ.jpg?auth=f7c984bee499271ac55f0432b755d2b2122043ef17b802858933f069cbd32612",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.498,
+      "semanticSimilarity": 0.5793,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-5f2f28710071cefe",
+      "title": "Irán atribuye a fuego amigo derribo de F-16 de EE.UU. cerca de Ormuz",
+      "summary": "Autoridades militares iraníes informaron que una equivocación de identificación por parte del Comando Central de Estados Unidos habría provocado el ataque al avión siniestrado.",
+      "url": "https://www.dw.com/es/irán-atribuye-a-fuego-amigo-derribo-de-f-16-de-ee-uu-cerca-de-ormuz/a-80148441?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T10:04:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Autoridades militares iraníes informaron que una equivocación de identificación por parte del Comando Central de Estados Unidos habría provocado el ataque al avión siniestrado.",
+      "imageUrl": "https://static.dw.com/image/79685903_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4964,
+      "semanticSimilarity": 0.5156,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-277fa8ba33631bc7",
+      "title": "Incendio en un túnel vial causa 26 muertos en el este de China",
+      "summary": "A causa del incendio de un camión pesado, en el interior de un túnel de autopista, varios vehículos y personas quedaron atrapados.",
+      "url": "https://www.dw.com/es/incendio-en-un-túnel-vial-causa-26-muertos-en-el-este-de-china/a-80147413?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T03:59:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "A causa del incendio de un camión pesado, en el interior de un túnel de autopista, varios vehículos y personas quedaron atrapados.",
+      "imageUrl": "https://static.dw.com/image/79692776_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.489,
+      "semanticSimilarity": 0.464,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-3ae62afaf90df418",
+      "title": "¿Se prepara Alemania para una guerra en el espacio?",
+      "summary": "Alemania prevé invertir cerca de 7.000 millones de euros en armamento espacial. ¿Qué amenazas busca contrarrestar y qué consecuencias podría tener un conflicto en el espacio para la vida en la Tierra?",
+      "url": "https://www.dw.com/es/¿se-prepara-alemania-para-una-guerra-en-el-espacio/a-80146457?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-04T18:40:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Alemania prevé invertir cerca de 7.000 millones de euros en armamento espacial. ¿Qué amenazas busca contrarrestar y qué consecuencias podría tener un conflicto en el espacio para la vida en la Tierra?",
+      "imageUrl": "https://static.dw.com/image/77492136_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4819,
+      "semanticSimilarity": 0.5184,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-a69659d4b0b6d751",
+      "title": "EEUU rescata a piloto de avión estrellado cerca del estrecho de Ormuz",
+      "summary": "El militar, cuya identidad no fue revelada, fue localizado y rescatado por una embarcación no tripulada tras el presunto derribo de la aeronave.",
+      "url": "https://www.dw.com/es/eeuu-rescata-a-piloto-de-avión-estrellado-cerca-del-estrecho-de-ormuz/a-80147500?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T04:30:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "El militar, cuya identidad no fue revelada, fue localizado y rescatado por una embarcación no tripulada tras el presunto derribo de la aeronave.",
+      "imageUrl": "https://static.dw.com/image/80018733_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.284,
+      "semanticSimilarity": 0.5055,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-1a0192ff9e88ce92",
+      "title": "¿Guerra de satélites? De qué son capaces las armas espaciales",
+      "summary": "Rusia, China y ahora también Alemania: cada vez más países buscan armarse en el espacio. ¿Por qué los satélites son los principales objetivos y en qué se diferencian las armas espaciales?",
+      "url": "https://www.dw.com/es/¿guerra-de-satélites-de-qué-son-capaces-las-armas-espaciales/a-80146705?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-04T20:37:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Rusia, China y ahora también Alemania: cada vez más países buscan armarse en el espacio. ¿Por qué los satélites son los principales objetivos y en qué se diferencian las armas espaciales?",
+      "imageUrl": "https://static.dw.com/image/80139937_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4781,
+      "semanticSimilarity": 0.5276,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-a9345030c86a26dc",
+      "title": "Is It Too Late for SpaceX Stock to Make You a Millionaire?",
+      "summary": "Growth potential remains massive with SpaceX shares, but that may not necessarily make it a \"millionaire maker\" for those buying today.",
+      "url": "https://www.fool.com/investing/2026/12/05/is-it-too-late-for-spacex-stock-to-make-you-a-millionaire/?.tsrc=rss",
+      "publishedAt": "2026-12-05T07:50:02+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Growth potential remains massive with SpaceX shares, but that may not necessarily make it a \"millionaire maker\" for those buying today.",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Ffa223dbf29d09693cbc24357a80a17ab367e6827-2560x1707.jpg&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4744,
+      "semanticSimilarity": 0.5299,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-a0c200bd362face4",
+      "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+      "summary": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-05T02:34:15+00:00",
+      "sourceName": "BBC Business",
+      "content": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/82d3/live/a79b13e0-efea-11f1-94e8-f5fc2bd6120d.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4613,
+      "semanticSimilarity": 0.5549,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-482ba59738530064",
+      "title": "The biggest revelations of Jensen Huang's week in Washington",
+      "summary": "The Nvidia boss was questioned for many hours by lawmakers in public and private hearings.",
+      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-05T02:08:26+00:00",
+      "sourceName": "BBC Business",
+      "content": "The Nvidia boss was questioned for many hours by lawmakers in public and private hearings.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/8c87/live/b8397c30-ef60-11f1-86a9-4990d1e92fdd.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.435,
+      "semanticSimilarity": 0.5452,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-818b5334f7dbf737",
+      "title": "\"Derroté a la extrema derecha\": Lula encara a Milei y advierte de la \"línea roja” que amenaza el Mercosur",
+      "summary": "Lula advirtió este viernes 4 de diciembre que se está “cruzando una línea roja”, en una apasionada intervención en la cita del Mercosur, en la que el principal blanco fue Javier Milei. Tras denunciar que los recientes acuerdos económicos de Argentina \"violan el espíritu” del bloque, el mandatario brasileño dejó la puerta abierta para hacer negociaciones individuales. Además, apuntó: \"La democracia está aquí para sobrevivir\", al afirmar que él venció a la extrema derecha, \"Netanyahu perdió en Israel y Trump perdió en EE. UU.\".",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261205-derrot%C3%A9-a-la-extrema-derecha-lula-encara-a-milei-y-advierte-de-la-l%C3%ADnea-roja-que-amenaza-el-mercosur",
+      "publishedAt": "2026-12-05T03:26:52+00:00",
+      "sourceName": "France 24",
+      "content": "Lula advirtió este viernes 4 de diciembre que se está “cruzando una línea roja”, en una apasionada intervención en la cita del Mercosur, en la que el principal blanco fue Javier Milei. Tras denunciar que los recientes acuerdos económicos de Argentina \"violan el espíritu” del bloque, el mandatario brasileño dejó la puerta abierta para hacer negociaciones individuales. Además, apuntó: \"La democracia está aquí para sobrevivir\", al afirmar que él venció a la extrema derecha, \"Netanyahu perdió en Israel y Trump perdió en EE. UU.\".",
+      "imageUrl": "https://s.france24.com/media/display/bf806a9c-f057-11f1-897b-bb901a9e300d/w:1024/p:16x9/8022459821001w.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.2637,
+      "semanticSimilarity": 0.5477,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-0f5e52ee3076f46e",
+      "title": "Qué hay detrás del auge de los restaurantes de carnes a la parrilla en Corea del Norte de los que se regodea el hermético régimen",
+      "summary": "La proliferación de nuevos restaurantes de parrillada evidencia el auge de la clase consumidora en Corea del Norte. Pero, ¿de dónde viene esa prosperidad?",
+      "url": "https://www.bbc.com/mundo/articles/c3pw4v8ql1eko?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-05T05:01:20+00:00",
+      "sourceName": "BBC Mundo",
+      "content": "La proliferación de nuevos restaurantes de parrillada evidencia el auge de la clase consumidora en Corea del Norte. Pero, ¿de dónde viene esa prosperidad?",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/de0c/live/e16a33d0-e711-11f1-8eab-2f1116919fa3.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4267,
+      "semanticSimilarity": 0.6126,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-f2a93e29dd8a7ed7",
+      "title": "El gráfico del miedo a la IA: cuanto más inteligencia artificial usa un país, más le teme",
+      "summary": "Aunque nos estamos encontrando la inteligencia artificial hasta en la sopa, la realidad es que su adopción va por barrios y paradójicamente, la IA no ...",
+      "url": "https://www.xataka.com/robotica-e-ia/grafico-miedo-a-ia-cuanto-inteligencia-artificial-usa-pais-le-teme",
+      "publishedAt": "2026-12-05T01:00:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "Aunque nos estamos encontrando la inteligencia artificial hasta en la sopa, la realidad es que su adopción va por barrios y paradójicamente, la IA no ...",
+      "imageUrl": "https://i.blogs.es/32fef9/iaaaa/840_560.jpeg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "tecnología_e_ia",
+          "name": "Tecnología e IA",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4127,
+      "semanticSimilarity": 0.6337,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Tecnología e IA"
+    },
+    {
+      "id": "np-50202310b48331b6",
+      "title": "España: ¿\"el desconocimiento sobre la dictadura\" tiene algo que ver con el auge del ultraderechismo?",
+      "summary": "La derecha conservadora venció en las elecciones legislativas del 29 de noviembre a los socialistas de Pedro Sánchez y se prepara para gobernar con el apoyo de la extrema derecha, algo inédito desde el fin del franquismo hace medio siglo. El partido Vox atrae a una parte cada vez mayor de jóvenes que no vivieron la dictadura y que, según analistas, sufren una \"ignorancia total\" de ese periodo. Pero también apuntan a otros factores.",
+      "url": "https://www.france24.com/es/europa/20261205-espa%C3%B1a-el-desconocimiento-sobre-la-dictadura-tiene-algo-que-ver-con-el-auge-del-ultraderechismo",
+      "publishedAt": "2026-12-05T02:06:06+00:00",
+      "sourceName": "France 24",
+      "content": "La derecha conservadora venció en las elecciones legislativas del 29 de noviembre a los socialistas de Pedro Sánchez y se prepara para gobernar con el apoyo de la extrema derecha, algo inédito desde el fin del franquismo hace medio siglo. El partido Vox atrae a una parte cada vez mayor de jóvenes que no vivieron la dictadura y que, según analistas, sufren una \"ignorancia total\" de ese periodo. Pero también apuntan a otros factores.",
+      "imageUrl": "https://s.france24.com/media/display/50e4643c-efbf-11f1-b88a-7347ce762d59/w:1024/p:16x9/AFP-20260801-militellomirto-madridfa260731-np8I2-v1-HighRes-FalangeAndNucleoNac.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4067,
+      "semanticSimilarity": 0.5261,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-a20f783e5c620acf",
+      "title": "La factura oculta de ayudar a un hijo a comprar vivienda: “No le avales nunca. Si tienes algo de dinero, dáselo”",
+      "summary": "La petición de un fiador es hoy más común en el alquiler que en las hipotecas, pero en ambos casos quien firma puede acabar respondiendo con todo su patrimonio",
+      "url": "https://elpais.com/economia/negocios/2026-12-05/la-factura-oculta-de-ayudar-a-un-hijo-a-comprar-vivienda-no-le-avales-nunca-si-tienes-algo-de-dinero-daselo.html",
+      "publishedAt": "2026-12-05T04:30:00+00:00",
+      "sourceName": "El País Economía",
+      "content": "La petición de un fiador es hoy más común en el alquiler que en las hipotecas, pero en ambos casos quien firma puede acabar respondiendo con todo su patrimonio",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/EHVKLY4IFBCXJHGZ4MUBCMQTY4.jpg?auth=8a160d551c29dd4b997e4e73736e8efb09c948f0087417f71665518cf26d7897",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.4061,
+      "semanticSimilarity": 0.5977,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-fd9c179ecd638d7e",
+      "title": "Lula defiende la política comercial común y Milei desafía las reglas del Mercosur en tensa cumbre",
+      "summary": "Al recibir de Uruguay la presidencia pro tempore del Mercosur, el presidente argentino, Javier Milei, criticó el funcionamiento del bloque y aseguró que trabajará para que sus miembros puedan cerrar acuerdos comerciales por su cuenta con terceros países. Por su parte, el presidente de Brasil, Luiz Inácio Lula da Silva, insistió en que adoptar una política comercial común es precisamente la razón de ser del Mercosur.",
+      "url": "https://www.france24.com/es/video/20261205-lula-defiende-la-pol%C3%ADtica-comercial-com%C3%BAn-y-milei-desaf%C3%ADa-las-reglas-del-mercosur-en-tensa-cumbre",
+      "publishedAt": "2026-12-05T02:47:28+00:00",
+      "sourceName": "France 24",
+      "content": "Al recibir de Uruguay la presidencia pro tempore del Mercosur, el presidente argentino, Javier Milei, criticó el funcionamiento del bloque y aseguró que trabajará para que sus miembros puedan cerrar acuerdos comerciales por su cuenta con terceros países. Por su parte, el presidente de Brasil, Luiz Inácio Lula da Silva, insistió en que adoptar una política comercial común es precisamente la razón de ser del Mercosur.",
+      "imageUrl": "https://s.france24.com/media/display/07a16ab2-f056-11f1-896d-3d6b480227b1/w:1024/p:16x9/Ana-Miniatura-YT-2-1.png",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3046,
+      "semanticSimilarity": 0.5802,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-5ece0fd51504c72b",
+      "title": "Supremo de EE.UU. autoriza fusilamiento de autor de masacre en 2009",
+      "summary": "La ejecución está programada para este sábado en la misma base donde Nidal Hasan mató a 13 personas e hirió a más de 30.",
+      "url": "https://www.dw.com/es/supremo-de-ee-uu-autoriza-fusilamiento-de-autor-de-masacre-en-2009/a-80147233?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T01:24:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "La ejecución está programada para este sábado en la misma base donde Nidal Hasan mató a 13 personas e hirió a más de 30.",
+      "imageUrl": "https://static.dw.com/image/80107919_804.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.95,
+      "hasValidImage": true,
+      "imageExtractionLevel": 2,
+      "recommendationScore": 0.3989,
+      "semanticSimilarity": 0.4894,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-f76ce048415ec312",
+      "title": "De organizar las comidas a recordar turnos médicos: ocho usos prácticos de la inteligencia artificial",
+      "summary": "Los asistentes conversacionales pueden simplificar gestiones, despejar dudas y facilitar actividades diarias.Una guía para descubrir funciones útiles, ahorrar tiempo y desenvolverse con mayor confianz ...",
+      "url": "https://www.clarin.com/tecnologia/organizar-comidas-recordar-turnos-medicos-usos-practicos-inteligencia-artificial_0_HY4T7VVJVF.html",
+      "publishedAt": "2026-12-05T01:00:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "Los asistentes conversacionales pueden simplificar gestiones, despejar dudas y facilitar actividades diarias.Una guía para descubrir funciones útiles, ahorrar tiempo y desenvolverse con mayor confianz ...",
+      "imageUrl": "https://www.clarin.com/img/2026/11/04/74q6JJvHK_2000x1500__1.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3952,
+      "semanticSimilarity": 0.619,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-eb367bc6fc96b56f",
+      "title": "If the AI Sell-Off Has Further to Go, Jack Bogle’s One Big Move at the Dot-Com Peak Shows What a 67-Year-Old With $800,000 Can Do",
+      "summary": "Jack Bogle told investors to stay the course for decades. Around the 2000 peak he cut his own stocks in half. Here is his age-in-bonds rule worked on $800,000 at 67.",
+      "url": "https://247wallst.com/investing/2026/12/05/if-the-ai-sell-off-has-further-to-go-jack-bogles-one-big-move-at-the-dot-com-peak-shows-what-a-67-year-old-with-800000-can-do/?.tsrc=rss",
+      "publishedAt": "2026-12-05T10:12:00+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Jack Bogle told investors to stay the course for decades. Around the 2000 peak he cut his own stocks in half. Here is his age-in-bonds rule worked on $800,000 at 67.",
+      "imageUrl": "https://i.ytimg.com/vi/YxlbbhrCQDg/maxresdefault.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.85,
+      "hasValidImage": true,
+      "imageExtractionLevel": 3,
+      "recommendationScore": 0.3888,
+      "semanticSimilarity": 0.588,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-a9818805bdaf4a5c",
+      "title": "¿Vigilar al estudiantado o reconfigurar el aula?",
+      "summary": "¿Vigilar al estudiantado o reconfigurar el aula? MILENIO",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcnljaTRubGdVMUJ3cVM1Q2xxSFQyM0xiTHY3aG9XZVJkSEJvUGZYMklGcUFzT09BZWkwTWo5TUowNVFnQkYxWW9NXzVVcDhBWHRVVGltNkdVYXl1SGZpS1QxNm11djBzREIxdmdhQV9sdHdrRkxVRHFvQy1KeGZVWEFGN1JrV2c2MUVhdkl5MnZ0bmRRWlBmRGlxNUhTc19PMVpmR3QzMDk5VFZmTmxYRtIBsAFBVV95cUxQZXE4blBUNjM3dnR1WlpELTFFdW51aWFsb2dUYktMemg2UXhmajAxQ2pkQ1ZZWml5bEdGTDVtbWx1LTFHZUZtYVg2QXdxQmJrd2ZxdGppeHVSRDhkUmdhVDFXY2pYdGY4X1IycUd1UFduX1JIc25VdVlLU1RMc29ubGk2N0V5b2ZUcnZUOHl0RWRyX1F4VEdFRzJuOXZkVWo3YWZPbHFHS0hXRS0waloyTg?oc=5",
+      "publishedAt": "2026-12-05T09:46:44+00:00",
+      "sourceName": "MILENIO",
+      "content": "¿Vigilar al estudiantado o reconfigurar el aula? MILENIO",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.3883,
+      "semanticSimilarity": 0.5901,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-9b9d5f2fffd898d5",
+      "title": "Unesco incluye al zellige, un mosaico cerámico de Argelia, en su lista de patrimonio inmaterial",
+      "summary": "El zellige, azulejo de cerámica esmaltada distintivo de cualquier ciudad en Argelia, fue inscrito en la Lista del Patrimonio Cultural Inmaterial de la Humanidad de la Unesco. El Gobierno argelino celebró la decisión, mientras que Marruecos, que se había opuesto a la candidatura, la rechazó al considerar el zellige un elemento emblemático de su propio patrimonio. Las relaciones entre ambos países atraviesan una larga etapa de tensión por distintos motivos, entre ellos el conflicto del Sáhara Occidental. Argelia rompió relaciones diplomáticas con Marruecos en 2021.",
+      "url": "https://www.france24.com/es/video/20261205-unesco-incluye-al-zellige-un-mosaico-cer%C3%A1mico-de-argelia-en-su-lista-de-patrimonio-inmaterial",
+      "publishedAt": "2026-12-05T02:44:56+00:00",
+      "sourceName": "France 24",
+      "content": "El zellige, azulejo de cerámica esmaltada distintivo de cualquier ciudad en Argelia, fue inscrito en la Lista del Patrimonio Cultural Inmaterial de la Humanidad de la Unesco. El Gobierno argelino celebró la decisión, mientras que Marruecos, que se había opuesto a la candidatura, la rechazó al considerar el zellige un elemento emblemático de su propio patrimonio. Las relaciones entre ambos países atraviesan una larga etapa de tensión por distintos motivos, entre ellos el conflicto del Sáhara Occidental. Argelia rompió relaciones diplomáticas con Marruecos en 2021.",
+      "imageUrl": "https://s.france24.com/media/display/a17211ce-f055-11f1-9544-bb901a9e300d/w:1024/p:16x9/AFP-20261204-app-notitle261204-npqIi-v1-HighRes-AlgerianZelligeInscribedAsIntan.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.2631,
+      "semanticSimilarity": 0.5631,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-04452df9c68a4216",
+      "title": "Sergio Ángel: 'Incursión aérea en Cuba podría presionar un cambio frente a lo que viven los cubanos'",
+      "summary": "El Gobierno cubano denunció una incursión aérea sobre zonas urbanas de La Habana, después de que un avión pequeño sobrevolara la capital y presuntamente arrojara octavillas con mensajes a favor de las \"libertades civiles\" y de \"elecciones libres\". El presidente Miguel Díaz-Canel calificó el episodio como una violación de la soberanía nacional y lo vinculó con una escalada de tensiones con Estados Unidos, en un contexto de profunda crisis económica y nuevas presiones sobre la isla. Analizamos el tema con Sergio Ángel, profesor y director del Programa Cuba de la Universidad Sergio Arboleda.",
+      "url": "https://www.france24.com/es/video/20261205-sergio-%C3%A1ngel-incursi%C3%B3n-a%C3%A9rea-en-cuba-podr%C3%ADa-presionar-un-cambio-frente-a-lo-que-viven-los-cubanos",
+      "publishedAt": "2026-12-05T02:48:22+00:00",
+      "sourceName": "France 24",
+      "content": "El Gobierno cubano denunció una incursión aérea sobre zonas urbanas de La Habana, después de que un avión pequeño sobrevolara la capital y presuntamente arrojara octavillas con mensajes a favor de las \"libertades civiles\" y de \"elecciones libres\". El presidente Miguel Díaz-Canel calificó el episodio como una violación de la soberanía nacional y lo vinculó con una escalada de tensiones con Estados Unidos, en un contexto de profunda crisis económica y nuevas presiones sobre la isla. Analizamos el tema con Sergio Ángel, profesor y director del Programa Cuba de la Universidad Sergio Arboleda.",
+      "imageUrl": "https://s.france24.com/media/display/5c249bb4-f055-11f1-ac2a-7347ce762d59/w:1024/p:16x9/ES-20261204-190819-191333-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3869,
+      "semanticSimilarity": 0.5268,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-036c8887816a1923",
+      "title": "La deriva agéntica: el riesgo oculto que degrada el rendimiento de los agentes de IA",
+      "summary": "La deriva agéntica: el riesgo oculto que degrada el rendimiento de los agentes de IA IBM",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNV2FYLUg2d1pqbUhnVThtQlpDWlRwVWtYYjFpYlhGMHIyUVM1OFFnWi16aGFDMzVrVWs4ckR6ZlZSYk05bW9VMjNZa1MzcVZIVVVuZUpZRjNPaDFIRFM4Vm9oWTh2Zkl4TDdNSU5hRGo1UEZLUnRSX2VwRmJvNENGYVJmZXNEYlM1MmJKUy1GVWxrUnUtR2h5X3pwVVE?oc=5",
+      "publishedAt": "2026-12-05T10:21:47+00:00",
+      "sourceName": "IBM",
+      "content": "La deriva agéntica: el riesgo oculto que degrada el rendimiento de los agentes de IA IBM",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.3817,
+      "semanticSimilarity": 0.6023,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-fe7150efe83d85ac",
+      "title": "Engañados para ir al frente: México investigará señalamientos sobre reclutamiento por parte de Rusia",
+      "summary": "La embajada de Ucrania en México felicitó a las autoridades de ese país luego de que la presidenta Claudia Sheinbaum reconociera en su habitual conferencia de prensa matutina la denuncia de que Rusia está captando a jóvenes mexicanos bajo engaño para llevarlos a combatir en sus filas. En un comunicado, la legación ucraniana señaló que redes de trata de personas están reclutando por medio de ofertas falsas y coerción.",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261205-enga%C3%B1ados-para-ir-al-frente-m%C3%A9xico-investigar%C3%A1-se%C3%B1alamientos-sobre-reclutamiento-por-parte-de-rusia",
+      "publishedAt": "2026-12-05T01:19:17+00:00",
+      "sourceName": "France 24",
+      "content": "La embajada de Ucrania en México felicitó a las autoridades de ese país luego de que la presidenta Claudia Sheinbaum reconociera en su habitual conferencia de prensa matutina la denuncia de que Rusia está captando a jóvenes mexicanos bajo engaño para llevarlos a combatir en sus filas. En un comunicado, la legación ucraniana señaló que redes de trata de personas están reclutando por medio de ofertas falsas y coerción.",
+      "imageUrl": "https://s.france24.com/media/display/ea621822-f03f-11f1-bb6a-7347ce762d59/w:1024/p:16x9/AP26190428692086.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3814,
+      "semanticSimilarity": 0.5675,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-ed127b7e1d4a19a6",
+      "title": "El EZLN, una huella que perdura en la conciencia de México",
+      "summary": "El EZLN, una huella que perdura en la conciencia de México EL PAÍS",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQnV0STVfZHFZM0NfT2tpX3RObTFQUVRNLXRydUhoNExoS1RSU09JYUxpZVFQakFQYmNlbms4UHRCcXJ1alV3bjJ3bnl1M0s1S0tQLVpKZUlqTFhGQ0ZRWlRQeFZYVzF1R0c0OE9xYUdSWXl2eHM4TVFmVXc2b3JUR3FmYi1UVU9sOUx4WGx0UUZMT3ZSMGRaeURUTkpXT0Rq0gG0AUFVX3lxTE1wUXN3MnJCZUpxWFRPakVfNVExMGI0RllraExGVHNZZU5CTzlxOEhLaF9nWWRRc0FHcmFpNW9xS1ltRzNlTXBnLTdmWEl2TjBXT2ZZb1JXWmYxVjFGRnFwbGQtZGpfREYySnZpdmkxdk1VTE9OMklCUHl3a1p5Y0lXQkNXdHhGcEk2Q3pJcEJxMXdId21ra1o3QWswMzhSVGZUc01uMDNqY0h5MVEwWU1JS3gwQQ?oc=5",
+      "publishedAt": "2026-12-05T09:30:00+00:00",
+      "sourceName": "EL PAÍS",
+      "content": "El EZLN, una huella que perdura en la conciencia de México EL PAÍS",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.3791,
+      "semanticSimilarity": 0.6312,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-91875c0df1b9e431",
+      "title": "Francia rinde homenaje a las víctimas del atentado racista del 23 de octubre en Trappes",
+      "summary": "Este 24 de diciembre se llevó a cabo un homenaje en la plaza de Los Inválidos en París a las víctimas del atentado racista ocurrido en Trappes y La Verrière, el pasado 23 de octubre, en el que Pengo Bossio Wangi, un joven de 26 años, perdió la vida. Su madre, Valérie Brouziza pronunció un discurso. Siete personas más resultaron heridas tras el ataque.",
+      "url": "https://www.france24.com/es/video/20261205-francia-rinde-homenaje-a-las-v%C3%ADctimas-del-atentado-racista-del-23-de-octubre-en-trappes",
+      "publishedAt": "2026-12-05T02:44:04+00:00",
+      "sourceName": "France 24",
+      "content": "Este 24 de diciembre se llevó a cabo un homenaje en la plaza de Los Inválidos en París a las víctimas del atentado racista ocurrido en Trappes y La Verrière, el pasado 23 de octubre, en el que Pengo Bossio Wangi, un joven de 26 años, perdió la vida. Su madre, Valérie Brouziza pronunció un discurso. Siete personas más resultaron heridas tras el ataque.",
+      "imageUrl": "https://s.france24.com/media/display/8453dcbc-f055-11f1-9fb1-39135063a4e7/w:1024/p:16x9/capture-36c5971c.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.2165,
+      "semanticSimilarity": 0.4738,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-9a00999f0315450f",
+      "title": "Dutch Bros' Loyalty Program Now Drives 74% of Visits",
+      "summary": "The emerging retail coffee chain is leveraging its digital platform to support growth.",
+      "url": "https://www.fool.com/investing/2026/12/05/dutch-bros-loyalty-program-now-drives-74-of-visits/?.tsrc=rss",
+      "publishedAt": "2026-12-05T10:35:02+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "The emerging retail coffee chain is leveraging its digital platform to support growth.",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fef163a386899e9fece5f1ada93c167aa9bb34331-1290x860.jpg&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3767,
+      "semanticSimilarity": 0.5355,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-4e61f0147b23a2a0",
+      "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+      "summary": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
+      "url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-04T21:14:42+00:00",
+      "sourceName": "BBC Business",
+      "content": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/cdaa/live/282eaa60-effc-11f1-9413-21c989950c18.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3738,
+      "semanticSimilarity": 0.5777,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-866a250522cd488a",
+      "title": "¿Casas del Bienestar? Abren Registro a Viviendas en Renta de $2,000 en CDMX: Link para Solicitar¿Casas del Bienestar? Abren Registro a Viviendas en Renta de $2,000 en CDMX ...",
+      "summary": "Mientras las personas aún esperan las Viviendas del Bienestar, ya está abierto el pre-registro para obtener departamentos o casas en renta a partir de 2,000 pesos en CDMX.",
+      "url": "https://www.nmas.com.mx/ciudad-de-mexico/sociedad/programas-sociales/casas-bienestar-abren-registro-viviendas-renta-2000-pesos-cdmx-link-mandar-solicitud-2026/",
+      "publishedAt": "2026-12-04T19:25:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "Mientras las personas aún esperan las Viviendas del Bienestar, ya está abierto el pre-registro para obtener departamentos o casas en renta a partir de 2,000 pesos en CDMX.",
+      "imageUrl": "https://static.nmas.com.mx/Nmas/cms/casas-bienestar-abren-registro-viviendas-renta-2000-pesos-cdmx-link-mandar-solicitud-1376x774.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3728,
+      "semanticSimilarity": 0.5103,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-c87230bf9e081f8d",
+      "title": "No es la economía, estúpido. Es un país de propietarios.",
+      "summary": "El que tiene una escritura en su cajón ha ido a votar en masa, un mensaje a navegantes políticos de izquierda",
+      "url": "https://cincodias.elpais.com/opinion/2026-12-05/no-es-la-economia-estupido-es-un-pais-de-propietarios.html",
+      "publishedAt": "2026-12-05T04:45:01+00:00",
+      "sourceName": "El País Economía",
+      "content": "El que tiene una escritura en su cajón ha ido a votar en masa, un mensaje a navegantes políticos de izquierda",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.3707,
+      "semanticSimilarity": 0.5958,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-3d00802990fae342",
+      "title": "Bolton, exasesor de Trump, sentenciado a seis meses de prisión por retener información clasificada",
+      "summary": "John Bolton, exasesor de Seguridad Nacional de Donald Trump antes de convertirse en crítico del presidente de EE. UU., fue sentenciado este viernes 4 de diciembre por un tribunal federal a seis meses de prisión tras llegar a un acuerdo con la Fiscalía y declararse culpable de retener información clasificada. Nuestro corresponsal, Cristóbal Vásquez, nos amplió la información.",
+      "url": "https://www.france24.com/es/video/20261205-bolton-exasesor-de-trump-sentenciado-a-seis-meses-de-prisi%C3%B3n-por-retener-informaci%C3%B3n-clasificada",
+      "publishedAt": "2026-12-05T01:53:05+00:00",
+      "sourceName": "France 24",
+      "content": "John Bolton, exasesor de Seguridad Nacional de Donald Trump antes de convertirse en crítico del presidente de EE. UU., fue sentenciado este viernes 4 de diciembre por un tribunal federal a seis meses de prisión tras llegar a un acuerdo con la Fiscalía y declararse culpable de retener información clasificada. Nuestro corresponsal, Cristóbal Vásquez, nos amplió la información.",
+      "imageUrl": "https://s.france24.com/media/display/f8096346-f04d-11f1-9cff-bb901a9e300d/w:1024/p:16x9/ES-20261204-170334-170711-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.2518,
+      "semanticSimilarity": 0.5854,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-be08afc52734eb71",
+      "title": "3 Dividend Stocks With 50-Year Streaks That Can Keep Raising Payouts, Even if the Sell-Off Worsens",
+      "summary": "Stocks may keep wobbling, but these three Dividend Kings should keep raising their payouts.",
+      "url": "https://www.fool.com/investing/2026/12/05/3-dividend-stocks-with-50-year-streaks-that-can-keep-raising-payouts-even-if-the-sell-off-worsens/?.tsrc=rss",
+      "publishedAt": "2026-12-05T09:05:02+00:00",
+      "sourceName": "Yahoo Finance",
+      "content": "Stocks may keep wobbling, but these three Dividend Kings should keep raising their payouts.",
+      "imageUrl": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Ff105e6d51ff8103de7e26661c8d92e9df3bf2417-2560x1707.jpg&w=1200&op=resize",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3698,
+      "semanticSimilarity": 0.5563,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-2f4a7373f4d58046",
+      "title": "¿Y si la inteligencia artificial general llegara en 2027?",
+      "summary": "Una firma pequeña capaz de disputarle terreno a un gigante, o un profesional que saca adelante por su cuenta un proyecto que requería un departamento completo: el salto que viene puede medirse menos p ...",
+      "url": "https://forbes.com.mx/y-si-la-inteligencia-artificial-general-llegara-en-2027/",
+      "publishedAt": "2026-11-30T08:01:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "Una firma pequeña capaz de disputarle terreno a un gigante, o un profesional que saca adelante por su cuenta un proyecto que requería un departamento completo: el salto que viene puede medirse menos p ...",
+      "imageUrl": "https://cdn.forbes.com.mx/2026/11/Y-SI-LA-IAG-LLEGARA-EN-2027-copia.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.367,
+      "semanticSimilarity": 0.6212,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-0c680d53fa373a18",
+      "title": "La IA inquieta más a las chilenas, al mundo rural y a quienes no terminaron el colegio",
+      "summary": "La IA inquieta más a las chilenas, al mundo rural y a quienes no terminaron el colegio EL PAÍS",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaHU5QjlaSGhncUd1U3hvVGJxSWVIS1Y4eVZaSEpnVngzYVdrSVc2TnZkMGtMdDNhMDJvaEFjaHdyR2FOUUxRckNrWHNKTy15WmRGa3lQUVFCVkFkYlM0d0dWM25Ea3dLSjhjT0hZSmNNeFBpaEZuc0swdlFBWV9QaVhsVWF2Vm5SVUZmR1BKcmlBU2otcHk2X21pRldPbUgzaDlnRHpmT1pNMGhQUF93cll2WGduMFNRZWtSUXdYdGtURXFN0gHYAUFVX3lxTE9vUFVzczJRV2NLQUVzakhnbFdkY0QzdDdkTTVVRjIwNndwUXQzaEZmWWJHbnk4bWF4d3ZSOHFKRDh1dEZKRGlYVkptSHdMQUlyMEotMTRMVDlPMzdHVUpWdTFPYnRQUFJNT1hPbnpjaFh1ODNoV3hhTFEtbEZMd2tXXzNmQnltaW1kMF9GVEg3bDh2eUZFOS1GdHZlZ2o1bEl3OWRnSVhhS25zbVpWSjg5SXB4ZWxuZDAyUlg5TTcyTnVvMkc4WDdPcmo2c0lNSnFMQTdiRGs1OA?oc=5",
+      "publishedAt": "2026-12-05T09:30:00+00:00",
+      "sourceName": "EL PAÍS",
+      "content": "La IA inquieta más a las chilenas, al mundo rural y a quienes no terminaron el colegio EL PAÍS",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.3648,
+      "semanticSimilarity": 0.5826,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-4c22d08b0607c3d4",
+      "title": "Chancellor confirms £1.2bn miners' pension cash move",
+      "summary": "Michelle Welsh, Sherwood Forest MP, describes it as \"the last hurdle we needed to overcome\".",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gnvnw4890o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-04T20:51:29+00:00",
+      "sourceName": "BBC Business",
+      "content": "Michelle Welsh, Sherwood Forest MP, describes it as \"the last hurdle we needed to overcome\".",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/8798/live/0937b250-f024-11f1-99a1-253766e7ad8b.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3647,
+      "semanticSimilarity": 0.5201,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-37a10de2fafed8a2",
+      "title": "Mueren 23 migrantes africanos en naufragio frente a costas de Túnez",
+      "summary": "Al menos 14 personas sobrevivieron al hundimiento de la embarcación que zarpó de la costa de Maloulch.",
+      "url": "https://www.dw.com/es/mueren-23-migrantes-africanos-en-naufragio-frente-a-costas-de-túnez/a-80147249?maca=spa-rss-sp-all-1122-xml-mrss",
+      "publishedAt": "2026-12-05T01:53:00+00:00",
+      "sourceName": "Deutsche Welle (DW)",
+      "content": "Al menos 14 personas sobrevivieron al hundimiento de la embarcación que zarpó de la costa de Maloulch.",
+      "imageUrl": "https://static.dw.com/image/76617926_6.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.1911,
+      "semanticSimilarity": 0.4338,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-6388c2a4ae091fd2",
+      "title": "La difícil aritmética de los recortes de gasto que prometen PP y Vox: “Es una fantasía presupuestaria”",
+      "summary": "El bloque de la derecha propone reducir los desembolsos del sector público, pero los expertos ven imposible una reducción ambiciosa sin tocar pensiones o sanidad",
+      "url": "https://elpais.com/economia/2026-12-05/la-dificil-aritmetica-de-los-recortes-de-gasto-que-prometen-pp-y-vox-es-una-fantasia-presupuestaria.html",
+      "publishedAt": "2026-12-05T04:30:01+00:00",
+      "sourceName": "El País Economía",
+      "content": "El bloque de la derecha propone reducir los desembolsos del sector público, pero los expertos ven imposible una reducción ambiciosa sin tocar pensiones o sanidad",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.3624,
+      "semanticSimilarity": 0.5741,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-07649e8793d31b21",
+      "title": "La banca y el nuevo Gobierno: del impuesto al escudo cuántico",
+      "summary": "Las entidades españolas encaran un ciclo político que parece propicio, aunque los avances de IA ponen en riesgo sus defensas cibernéticas",
+      "url": "https://cincodias.elpais.com/opinion/2026-12-05/la-banca-y-el-nuevo-gobierno-del-impuesto-al-escudo-cuantico.html",
+      "publishedAt": "2026-12-05T04:40:00+00:00",
+      "sourceName": "El País Economía",
+      "content": "Las entidades españolas encaran un ciclo político que parece propicio, aunque los avances de IA ponen en riesgo sus defensas cibernéticas",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/7OQ3OL4GBJOLRLSRXQY3NJHHQI.jpg?auth=ac585da069e2f29a54616fd54f09489fee3f625a120d27a442eeba66bce2c52e",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.358,
+      "semanticSimilarity": 0.6048,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-0ac22c2bfebd5e81",
+      "title": "La inteligencia artificial y el nuevo valor del conocimiento: una revolución que transforma la economía",
+      "summary": "Como ocurrió con otras tecnologías en el siglo pasado, estos sistemas simplifican el análisis de datos y la anticipación de resultados. Esa baja redefine el trabajo y la manera en que las sociedades g ...",
+      "url": "https://www.infobae.com/cultura/2026/12/05/la-inteligencia-artificial-y-el-nuevo-valor-del-conocimiento-una-revolucion-que-transforma-la-economia/",
+      "publishedAt": "2026-12-04T19:30:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "Como ocurrió con otras tecnologías en el siglo pasado, estos sistemas simplifican el análisis de datos y la anticipación de resultados. Esa baja redefine el trabajo y la manera en que las sociedades g ...",
+      "imageUrl": "https://www.infobae.com/resizer/v2/ISZV3SHSRVHE3PBJZY2HSIS7IA.png?auth=7c2ce6ab142c362a39bbb0b4c193fab10effb2729d0821e79515fbc621b6ce7e&smart=true&width=1200&height=630&quality=85",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3316,
+      "semanticSimilarity": 0.6013,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-99bac21996034485",
+      "title": "Noticias de Estado de México en Milenio",
+      "summary": "¿Tu auto puede circular este viernes 4 de diciembre en CDMX y Edomex? Aquí te contamos qué hologramas, engomados y placas tienen restricción por la contingencia ambiental y qué unidades quedan exentas ...",
+      "url": "https://www.milenio.com/temas/estado-de-mexico",
+      "publishedAt": "2026-04-12T14:59:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "¿Tu auto puede circular este viernes 4 de diciembre en CDMX y Edomex? Aquí te contamos qué hologramas, engomados y placas tienen restricción por la contingencia ambiental y qué unidades quedan exentas ...",
+      "imageUrl": "https://www.milenio.com/bundles/appcamusassets/dist/images/milenio_monograma.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "méxico",
+          "name": "México",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3313,
+      "semanticSimilarity": 0.5871,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "México"
+    },
+    {
+      "id": "np-3c3eaa65ae5f3b46",
+      "title": "Cuba denuncia violación al espacio aéreo tras sobrevuelo de avión pequeño sobre La Habana",
+      "summary": "El Gobierno cubano de Miguel Díaz-Canel denunció este 4 de diciembre una incursión aérea sobre zonas urbanas de La Habana, después de que un avión pequeño sobrevolara la capital y presuntamente arrojara octavilla con mensajes a favor de las \"libertades civiles\" y de \"elecciones libres\".",
+      "url": "https://www.france24.com/es/video/20261205-cuba-denuncia-violaci%C3%B3n-al-espacio-a%C3%A9reo-tras-sobrevuelo-de-avi%C3%B3n-peque%C3%B1o-sobre-la-habana",
+      "publishedAt": "2026-12-05T01:52:10+00:00",
+      "sourceName": "France 24",
+      "content": "El Gobierno cubano de Miguel Díaz-Canel denunció este 4 de diciembre una incursión aérea sobre zonas urbanas de La Habana, después de que un avión pequeño sobrevolara la capital y presuntamente arrojara octavilla con mensajes a favor de las \"libertades civiles\" y de \"elecciones libres\".",
+      "imageUrl": "https://s.france24.com/media/display/af876ed0-f04b-11f1-b046-39135063a4e7/w:1024/p:16x9/ES-20261204-170126-170305-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.2292,
+      "semanticSimilarity": 0.5155,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-d1d96964c1e7439e",
+      "title": "Inflación ‘sorprende’ a diciembre: Se desacelera a 4.21%, la más baja desde 2021",
+      "summary": "La inflación en México despidió el 2024 con un notable enfriamiento hasta ubicarse en 4.21 por ciento anual en diciembre, desde el 4.55 por ciento anual reportado en noviembre, y ante su desempeño, ...",
+      "url": "https://www.elfinanciero.com.mx/economia/2025/01/09/inflacion-en-diciembre-se-desacelera-a-421-la-mas-baja-desde-2021/",
+      "publishedAt": "2025-01-08T23:11:00+00:00",
+      "sourceName": "Bing News Discovery",
+      "content": "La inflación en México despidió el 2024 con un notable enfriamiento hasta ubicarse en 4.21 por ciento anual en diciembre, desde el 4.55 por ciento anual reportado en noviembre, y ante su desempeño, ...",
+      "imageUrl": "https://www.elfinanciero.com.mx/resizer/v2/QG2DLRPV7VA3REEWB6GT4WFDSE.jpg?smart=true&auth=38202ee8fd079b2fc43f76b13ff7439197598428ca5e8d1d328d7627791eb7da&width=1200&height=630",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "macroeconomía_e_inflación",
+          "name": "Macroeconomía e Inflación",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3264,
+      "semanticSimilarity": 0.582,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Macroeconomía e Inflación"
+    },
+    {
+      "id": "np-8c0016d2fd4614ba",
+      "title": "¿Qué tan segura está nuestra información personal con el avance de la inteligencia artificial?",
+      "summary": "¿Qué tan segura está nuestra información personal con el avance de la inteligencia artificial? Univision",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVVI1MG02dGVCcmc4NVRubGFZUUYtMlItdXZIVjJrNlBjUUpQSDdLS1lKOFl4c2Fra01pcENjT19jdnlHVGpwS25rV29Jc3E1emhOcnVMZllrZGJnREhWSnlodEpUZnFmTDBqVlRJNy1jVUFtems0bV9kUmhRWFFfSzF6dFF0Zzl1ck9BbGVDRGxBLWZ0MlJUWC1YSjM2Mi11T3RKVzJuckw3ci1YdXY3RjN4SUtPSEtRUXdQTEY2M3dLTzNydnR2czV0alVJRi1JT0piSXlZZVFkR0k?oc=5",
+      "publishedAt": "2026-12-05T06:45:00+00:00",
+      "sourceName": "Univision",
+      "content": "¿Qué tan segura está nuestra información personal con el avance de la inteligencia artificial? Univision",
+      "imageUrl": null,
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "inteligencia_artificial",
+          "name": "Inteligencia Artificial",
+          "type": "category",
+          "symbol": null,
+          "icon": "🔍",
+          "marketChangePercent": null
+        },
+        {
+          "id": "economy",
+          "name": "Macroeconomía",
+          "type": "category",
+          "symbol": null,
+          "icon": "📊",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 0.0,
+      "hasValidImage": false,
+      "imageExtractionLevel": 4,
+      "recommendationScore": 0.3258,
+      "semanticSimilarity": 0.5961,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": "Inteligencia Artificial"
+    },
+    {
+      "id": "np-44f2a2b5dd89a2ca",
+      "title": "Wall Street se prepara para trasnochar",
+      "summary": "El Nasdaq, el NYSE Arca y otros tres mercados estadounidenses de valores amplían su horario de negociación hasta 23 horas diarias durante cinco días a la semana",
+      "url": "https://elpais.com/economia/2026-12-05/wall-street-se-prepara-para-trasnochar.html",
+      "publishedAt": "2026-12-05T04:45:01+00:00",
+      "sourceName": "El País Economía",
+      "content": "El Nasdaq, el NYSE Arca y otros tres mercados estadounidenses de valores amplían su horario de negociación hasta 23 horas diarias durante cinco días a la semana",
+      "imageUrl": "https://imagenes.elpais.com/resizer/v2/BCVY5RTPKRP2LDOR7YTICJQ4KI.jpg?auth=159a29d02022580daf172e393f70e5680f07923abd0268b1b4661f2a2727e030",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "markets",
+          "name": "Bolsa y Mercados",
+          "type": "category",
+          "symbol": null,
+          "icon": "📈",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3137,
+      "semanticSimilarity": 0.6104,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-48514616bfdd08ce",
+      "title": "4 grandes revelaciones que realizó el Jensen Huang durante sus comparecencias ante el Congreso de EE.UU.",
+      "summary": "El director de Nvidia fue interrogado durante horas por los legisladores en audiencias públicas y privadas.",
+      "url": "https://www.bbc.com/mundo/articles/cv5y14j12rlpo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-04T18:09:42+00:00",
+      "sourceName": "BBC Mundo",
+      "content": "El director de Nvidia fue interrogado durante horas por los legisladores en audiencias públicas y privadas.",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/c36c/live/38c5ede0-f00e-11f1-b013-077f8ca763ea.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.3117,
+      "semanticSimilarity": 0.5414,
+      "feedBucket": "exploitation",
+      "discoveredByQuery": null
+    },
+    {
+      "id": "np-ff46871697f4aea0",
+      "title": "¿Qué acciones han permitido verificar las denuncias de acoso del Gobierno de Colombia a la prensa?",
+      "summary": "Un grupo de periodistas en Colombia, directores de medios de comunicación, profesores universitarios, líderes de opinión, escritores y políticos firmaron una carta denunciando una serie de medidas que atentan contra la libertad de prensa. Son en total 482 personajes que rechazan intimidaciones y presiones por parte del Gobierno del presidente Abelardo de la Espriella, además de directivas de la Presidencia que exigen a directores y ministros pedir autorización para dar entrevistas y medidas que catalogan a los medios de comunicación como amigos o enemigos. Analizamos el tema con Daniel Pacheco, subdirector y editor general de 'La Silla Vacía'.",
+      "url": "https://www.france24.com/es/video/20261205-qu%C3%A9-acciones-han-permitido-verificar-las-denuncias-de-acoso-del-gobierno-de-colombia-a-la-prensa",
+      "publishedAt": "2026-12-05T01:52:05+00:00",
+      "sourceName": "France 24",
+      "content": "Un grupo de periodistas en Colombia, directores de medios de comunicación, profesores universitarios, líderes de opinión, escritores y políticos firmaron una carta denunciando una serie de medidas que atentan contra la libertad de prensa. Son en total 482 personajes que rechazan intimidaciones y presiones por parte del Gobierno del presidente Abelardo de la Espriella, además de directivas de la Presidencia que exigen a directores y ministros pedir autorización para dar entrevistas y medidas que catalogan a los medios de comunicación como amigos o enemigos. Analizamos el tema con Daniel Pacheco, subdirector y editor general de 'La Silla Vacía'.",
+      "imageUrl": "https://s.france24.com/media/display/d94af300-f04a-11f1-bf94-3d6b480227b1/w:1024/p:16x9/ES-20261204-131716-132837-CS.jpg",
+      "sourceIconUrl": null,
+      "tags": [
+        {
+          "id": "geopolitics",
+          "name": "Geopolítica",
+          "type": "category",
+          "symbol": null,
+          "icon": "🌍",
+          "marketChangePercent": null
+        }
+      ],
+      "isHero": false,
+      "isBreaking": false,
+      "visualQuality": 1.0,
+      "hasValidImage": true,
+      "imageExtractionLevel": 1,
+      "recommendationScore": 0.2305,
+      "semanticSimilarity": 0.5476,
+      "feedBucket": "exploration",
+      "discoveredByQuery": null
+    }
+  ]
+}
