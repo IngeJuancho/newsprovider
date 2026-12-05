@@ -6,6 +6,7 @@ import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/services/translation_service.dart';
+import 'package:newsprovider/core/services/seen_articles_service.dart';
 import '../../../feed/domain/models/article.dart';
 import '../../../feed/presentation/providers/feed_providers.dart';
 import '../../../feed/presentation/providers/article_feedback_provider.dart';
@@ -228,6 +229,7 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
             return const Center(child: Text('Noticia no encontrada'));
           }
           _loadedArticle = rawArticle;
+          ref.read(seenArticlesServiceProvider).markSeen(rawArticle.id);
           final preferredLang = ref.watch(preferencesProvider).preferredLanguage;
           final preferredLangName =
               TranslationService.languageDisplayName(preferredLang);

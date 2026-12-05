@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:newsprovider/core/network/api_client.dart';
+import 'package:newsprovider/core/services/seen_articles_service.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/services/translation_service.dart';
 import 'package:newsprovider/features/feed/data/datasources/rss_news_datasource.dart';
@@ -216,6 +217,56 @@ void main() {
       expect(result[0].id, equals('ml-1'));
       expect(result[1].id, equals('ml-2'));
       expect(result[1].feedBucket, equals('exploration'));
+    });
+
+    test('LiveNewsRepository rotates unseen articles to top and assigns Hero to unseen item',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final seenService = SeenArticlesService();
+      await seenService.markSeen('ml-1');
+
+      final client = ApiClient();
+      final fakeServerless = _FakeServerlessDataSource(
+        apiClient: client,
+        items: [
+          Article(
+            id: 'ml-1',
+            title: 'Already seen top article',
+            summary: 'Summary 1',
+            url: 'https://example.com/1',
+            publishedAt: DateTime.now(),
+            sourceName: 'Wire',
+            isHero: true,
+            hasValidImage: true,
+          ),
+          Article(
+            id: 'ml-2',
+            title: 'Fresh unseen article',
+            summary: 'Summary 2',
+            url: 'https://example.com/2',
+            publishedAt: DateTime.now(),
+            sourceName: 'Wire',
+            isHero: false,
+            hasValidImage: true,
+          ),
+        ],
+      );
+
+      final repo = LiveNewsRepository(
+        rssDataSource: RssNewsDataSource(apiClient: client),
+        serverlessDataSource: fakeServerless,
+        seenArticlesService: seenService,
+      );
+
+      final result = await repo.getFeedArticles(
+        preferences: const UserPreferences(),
+      );
+
+      expect(result.length, equals(2));
+      expect(result[0].id, equals('ml-2'));
+      expect(result[0].isHero, isTrue);
+      expect(result[1].id, equals('ml-1'));
+      expect(result[1].isHero, isFalse);
     });
   });
 }

@@ -5,11 +5,13 @@ import '../datasources/serverless_feed_datasource.dart';
 import '../datasources/entity_detection_service.dart';
 import 'mock_news_repository.dart';
 import '../../../../core/config/news_sources_config.dart';
+import '../../../../core/services/seen_articles_service.dart';
 import '../../../preferences/domain/models/user_preferences.dart';
 
 class LiveNewsRepository implements NewsRepository {
   final RssNewsDataSource rssDataSource;
   final ServerlessFeedDataSource? serverlessDataSource;
+  final SeenArticlesService? seenArticlesService;
   final MockNewsRepository mockRepository;
   final EntityDetectionService entityDetectionService;
 
@@ -22,6 +24,7 @@ class LiveNewsRepository implements NewsRepository {
   LiveNewsRepository({
     required this.rssDataSource,
     this.serverlessDataSource,
+    this.seenArticlesService,
     MockNewsRepository? mockRepository,
     this.entityDetectionService = const EntityDetectionService(),
   }) : mockRepository = mockRepository ?? MockNewsRepository();
@@ -45,6 +48,10 @@ class LiveNewsRepository implements NewsRepository {
         preferencesChanged ||
         DateTime.now().difference(_lastFetchTime!) > const Duration(minutes: 5);
 
+    final seenIds = seenArticlesService != null
+        ? await seenArticlesService!.getSeenIds()
+        : const <String>{};
+
     if (shouldFetchNetwork) {
       try {
         final aggregated = <Article>[];
@@ -61,17 +68,24 @@ class LiveNewsRepository implements NewsRepository {
           }
         }
 
-        // 2. Fallback to direct RSS channels ONLY when serverless feed is unavailable
-        if (!usedServerless) {
-          final generalFutures = NewsSourcesConfig.defaultChannels.map((channel) {
-            return rssDataSource.fetchChannelArticles(channel, preferences: preferences);
-          });
-          final generalResults = await Future.wait(generalFutures);
-          for (final list in generalResults) {
-            aggregated.addAll(list);
+        // Check how many unseen ML articles remain; if pull-to-refresh runs and
+        // fewer than 5 unseen articles remain, supplement with fresh live RSS discovery
+        final unseenMlCount =
+            aggregated.where((a) => !seenIds.contains(a.id)).length;
+        final needsLiveFallbackOrSupplement =
+            !usedServerless || (forceRefresh && unseenMlCount < 5);
+
+        if (needsLiveFallbackOrSupplement) {
+          if (!usedServerless) {
+            final generalFutures = NewsSourcesConfig.defaultChannels.map((channel) {
+              return rssDataSource.fetchChannelArticles(channel, preferences: preferences);
+            });
+            final generalResults = await Future.wait(generalFutures);
+            for (final list in generalResults) {
+              aggregated.addAll(list);
+            }
           }
 
-          // Targeted live queries for user's active countries/companies in fallback mode
           final targetedQueries = <String>[];
           for (final country in preferences.allCountries) {
             if (preferences.selectedCountryIds.contains(country.id)) {
@@ -100,7 +114,7 @@ class LiveNewsRepository implements NewsRepository {
           }
         }
 
-        // 3. Deduplicate preserving exact order
+        // 3. Deduplicate preserving order
         final uniqueArticles = <String, Article>{};
         for (final a in aggregated) {
           final key = a.url.isNotEmpty ? a.url : a.title;
@@ -172,12 +186,30 @@ class LiveNewsRepository implements NewsRepository {
       });
     }
 
-    // Ensure Hero is assigned to the top visually verified article if none marked
-    if (articles.isNotEmpty && !articles.any((a) => a.isHero)) {
-      final heroIdx = articles.indexWhere((a) => a.hasValidImage);
-      final targetIdx = heroIdx >= 0 ? heroIdx : 0;
-      articles[targetIdx] =
-          articles[targetIdx].copyWith(isHero: true, isBreaking: true);
+    // Rotate unseen articles to the top while preserving 80/20 order inside each bucket
+    if (seenIds.isNotEmpty && articles.isNotEmpty) {
+      final unseen = <Article>[];
+      final seen = <Article>[];
+      for (final art in articles) {
+        if (seenIds.contains(art.id)) {
+          seen.add(art.copyWith(isHero: false, isBreaking: false));
+        } else {
+          unseen.add(art.copyWith(isHero: false, isBreaking: false));
+        }
+      }
+      if (unseen.isNotEmpty) {
+        articles = [...unseen, ...seen];
+      }
+    }
+
+    // Ensure Hero is assigned to the top visually verified unseen article
+    if (articles.isNotEmpty) {
+      if (!articles.any((a) => a.isHero)) {
+        final heroIdx = articles.indexWhere((a) => a.hasValidImage);
+        final targetIdx = heroIdx >= 0 ? heroIdx : 0;
+        articles[targetIdx] =
+            articles[targetIdx].copyWith(isHero: true, isBreaking: true);
+      }
     }
 
     return articles;

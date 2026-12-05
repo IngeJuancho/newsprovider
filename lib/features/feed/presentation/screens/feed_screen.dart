@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
+import '../../../../core/services/seen_articles_service.dart';
 import '../providers/feed_providers.dart';
 import '../providers/article_feedback_provider.dart';
 import '../widgets/ticker_bar.dart';
@@ -253,6 +254,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                         itemCount: 1 + otherArticles.length,
                         itemBuilder: (context, index) {
                           if (index == 0) {
+                            ref
+                                .read(seenArticlesServiceProvider)
+                                .markSeen(heroArticle.id);
                             final heroFb = feedbackMap[heroArticle.id];
                             return HeroArticleCard(
                               article: heroArticle.copyWith(
@@ -311,6 +315,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                           }
 
                           final rawArticle = otherArticles[index - 1];
+                          ref
+                              .read(seenArticlesServiceProvider)
+                              .markSeen(rawArticle.id);
                           final article = rawArticle.copyWith(
                             isBookmarked: bookmarkedIds.contains(rawArticle.id),
                           );

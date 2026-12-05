@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/services/seen_articles_service.dart';
 import '../../domain/models/article.dart';
 import '../../domain/repositories/news_repository.dart';
 import '../../data/datasources/rss_news_datasource.dart';
@@ -24,9 +25,11 @@ final serverlessFeedDataSourceProvider = Provider<ServerlessFeedDataSource>((ref
 final newsRepositoryProvider = Provider<NewsRepository>((ref) {
   final rssDataSource = ref.watch(rssNewsDataSourceProvider);
   final serverlessDataSource = ref.watch(serverlessFeedDataSourceProvider);
+  final seenArticlesService = ref.watch(seenArticlesServiceProvider);
   return LiveNewsRepository(
     rssDataSource: rssDataSource,
     serverlessDataSource: serverlessDataSource,
+    seenArticlesService: seenArticlesService,
   );
 });
 
