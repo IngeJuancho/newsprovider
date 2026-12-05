@@ -77,6 +77,9 @@ class UserInteractionEvent:
             tags=[str(x) for x in raw.get("tags", [])],
         )
 
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
 
 @dataclass
 class UserSignals:
@@ -101,6 +104,15 @@ class UserSignals:
             ],
             updatedAt=str(raw.get("updatedAt", "")),
         )
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "searchCounts": dict(self.searchCounts),
+            "preferredCountries": list(self.preferredCountries),
+            "preferredCompanies": list(self.preferredCompanies),
+            "interactions": [ev.to_dict() for ev in self.interactions],
+            "updatedAt": self.updatedAt,
+        }
 
 
 @dataclass

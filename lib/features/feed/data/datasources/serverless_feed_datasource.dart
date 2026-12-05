@@ -36,20 +36,81 @@ class ServerlessFeedDataSource {
 
   final ApiClient apiClient;
   final String feedUrl;
+  final String? workerFeedUrl;
+  final String? workerProfileUrl;
 
   ServerlessFeedDataSource({
     required this.apiClient,
     this.feedUrl = BackendConfig.feedJsonUrl,
-  });
+    String? workerFeedUrl,
+    String? workerProfileUrl,
+  })  : workerFeedUrl = workerFeedUrl ??
+            (BackendConfig.isWorkerConfigured ? BackendConfig.workerFeedUrl : null),
+        workerProfileUrl = workerProfileUrl ??
+            (BackendConfig.isWorkerConfigured ? BackendConfig.workerProfileUrl : null);
 
-  Future<List<Article>> fetchRankedFeed({bool bypassCache = false}) async {
+  Future<List<Article>> fetchRankedFeed({
+    bool bypassCache = false,
+    String? category,
+    int limit = 60,
+  }) async {
+    // 1. Primary path: Cloudflare Worker + D1 live API (`GET /api/feed`)
+    if (workerFeedUrl != null && workerFeedUrl!.isNotEmpty) {
+      final workerArticles = await _fetchFromUrl(
+        _buildWorkerFeedUri(
+          workerFeedUrl!,
+          bypassCache: bypassCache,
+          category: category,
+          limit: limit,
+        ),
+        bypassCache: bypassCache,
+      );
+      if (workerArticles.isNotEmpty) {
+        return workerArticles;
+      }
+    }
+
+    // 2. Secondary fallback: GitHub static feed.json artifact
+    final fallbackUrl = bypassCache
+        ? '$feedUrl?_ts=${DateTime.now().millisecondsSinceEpoch}'
+        : feedUrl;
+    final githubArticles = await _fetchFromUrl(
+      fallbackUrl,
+      bypassCache: bypassCache,
+    );
+    if (githubArticles.isNotEmpty) {
+      return githubArticles;
+    }
+
+    // 3. Offline local cache fallback
+    return _readOfflineCache();
+  }
+
+  String _buildWorkerFeedUri(
+    String baseUrl, {
+    required bool bypassCache,
+    String? category,
+    required int limit,
+  }) {
+    final baseUri = Uri.parse(baseUrl);
+    final params = Map<String, String>.from(baseUri.queryParameters);
+    params['limit'] = limit.toString();
+    if (category != null && category.trim().isNotEmpty && category != 'all') {
+      params['category'] = category.trim().toLowerCase();
+    }
+    if (bypassCache) {
+      params['_ts'] = DateTime.now().millisecondsSinceEpoch.toString();
+    }
+    return baseUri.replace(queryParameters: params).toString();
+  }
+
+  Future<List<Article>> _fetchFromUrl(
+    String url, {
+    required bool bypassCache,
+  }) async {
     try {
-      final effectiveUrl = bypassCache
-          ? '$feedUrl?_ts=${DateTime.now().millisecondsSinceEpoch}'
-          : feedUrl;
-
       final response = await apiClient.dio.get<dynamic>(
-        effectiveUrl,
+        url,
         options: Options(
           responseType: ResponseType.json,
           headers: bypassCache ? {'Cache-Control': 'no-cache'} : null,
@@ -75,10 +136,9 @@ class ServerlessFeedDataSource {
         }
       }
     } catch (_) {
-      // Fall through to local offline cache
+      // Allow caller to try fallback sources cleanly
     }
-
-    return _readOfflineCache();
+    return [];
   }
 
   Future<void> _saveOfflineCache(List<dynamic> rawArticles) async {
@@ -104,23 +164,30 @@ class ServerlessFeedDataSource {
   }
 
   Future<MlProfileSummary?> fetchUserProfileSummary() async {
-    try {
-      final response = await apiClient.dio.get<dynamic>(
-        BackendConfig.userProfileJsonUrl,
-        options: Options(
-          responseType: ResponseType.json,
-          receiveTimeout: const Duration(seconds: 5),
-          sendTimeout: const Duration(seconds: 5),
-        ),
-      );
-      dynamic data = response.data;
-      if (data is String) {
-        data = jsonDecode(data);
-      }
-      if (data is Map<String, dynamic>) {
-        return MlProfileSummary.fromJson(data);
-      }
-    } catch (_) {}
+    final candidates = <String>[
+      if (workerProfileUrl != null && workerProfileUrl!.isNotEmpty) workerProfileUrl!,
+      BackendConfig.userProfileJsonUrl,
+    ];
+
+    for (final url in candidates) {
+      try {
+        final response = await apiClient.dio.get<dynamic>(
+          url,
+          options: Options(
+            responseType: ResponseType.json,
+            receiveTimeout: const Duration(seconds: 5),
+            sendTimeout: const Duration(seconds: 5),
+          ),
+        );
+        dynamic data = response.data;
+        if (data is String) {
+          data = jsonDecode(data);
+        }
+        if (data is Map<String, dynamic>) {
+          return MlProfileSummary.fromJson(data);
+        }
+      } catch (_) {}
+    }
     return null;
   }
 }

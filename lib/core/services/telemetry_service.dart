@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/feed/domain/models/article.dart';
 import '../../features/preferences/domain/models/user_preferences.dart';
+import '../config/backend_config.dart';
 import '../network/api_client.dart';
 
 class TelemetryService {
@@ -13,8 +15,53 @@ class TelemetryService {
   static const _keyGistToken = 'telemetry_gist_token_v1';
 
   final ApiClient _apiClient;
+  final String? workerSignalsUrl;
 
-  TelemetryService({ApiClient? apiClient}) : _apiClient = apiClient ?? ApiClient();
+  TelemetryService({
+    ApiClient? apiClient,
+    this.workerSignalsUrl,
+  }) : _apiClient = apiClient ?? ApiClient();
+
+  String? get _effectiveWorkerSignalsUrl {
+    if (workerSignalsUrl != null && workerSignalsUrl!.trim().isNotEmpty) {
+      return workerSignalsUrl!.trim();
+    }
+    return BackendConfig.isWorkerConfigured ? BackendConfig.workerSignalsUrl : null;
+  }
+
+  Future<void> _sendSignalToWorker(Map<String, dynamic> payload) async {
+    final url = _effectiveWorkerSignalsUrl;
+    if (url == null) return;
+    try {
+      await _apiClient.dio.post<dynamic>(
+        url,
+        data: payload,
+        options: Options(
+          headers: const {'Content-Type': 'application/json'},
+          sendTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+        ),
+      );
+    } catch (_) {
+      // Non-blocking best-effort telemetry; local SharedPreferences still holds history
+    }
+  }
+
+  List<String> _extractPreferredCountries(UserPreferences? preferences) {
+    if (preferences == null) return const [];
+    return preferences.allCountries
+        .where((c) => preferences.selectedCountryIds.contains(c.id))
+        .map((c) => c.name)
+        .toList();
+  }
+
+  List<String> _extractPreferredCompanies(UserPreferences? preferences) {
+    if (preferences == null) return const [];
+    return preferences.allCompanies
+        .where((c) => preferences.followedCompanyIds.contains(c.id))
+        .map((c) => c.name)
+        .toList();
+  }
 
   Future<Map<String, int>> getSearchCounts() async {
     try {
@@ -48,33 +95,52 @@ class TelemetryService {
       final counts = await getSearchCounts();
       counts[query] = (counts[query] ?? 0) + 1;
       await prefs.setString(_keySearchCounts, jsonEncode(counts));
-      await syncToGistIfConfigured(preferences: preferences);
+
+      unawaited(_sendSignalToWorker({
+        'signalType': 'search',
+        'eventType': 'search',
+        'searchQuery': query,
+        'preferredCountries': _extractPreferredCountries(preferences),
+        'preferredCompanies': _extractPreferredCompanies(preferences),
+        'timestamp': DateTime.now().toUtc().toIso8601String(),
+      }));
+      unawaited(syncToGistIfConfigured(preferences: preferences));
     } catch (_) {}
   }
 
   Future<void> recordInteraction({
     required Article article,
-    required String eventType, // open | read | skip | bookmark
+    required String eventType, // open | read | skip | bookmark | like | dislike
     double dwellTimeSec = 0.0,
     UserPreferences? preferences,
   }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final list = prefs.getStringList(_keyInteractions) ?? [];
+      final timestamp = DateTime.now().toUtc().toIso8601String();
+      final normalizedDwell = double.parse(dwellTimeSec.toStringAsFixed(2));
+      final tags = article.tags.map((t) => t.name).toList();
       final event = {
         'articleId': article.id,
         'title': article.title,
         'summary': article.summary,
         'eventType': eventType,
-        'dwellTimeSec': double.parse(dwellTimeSec.toStringAsFixed(2)),
-        'timestamp': DateTime.now().toUtc().toIso8601String(),
-        'tags': article.tags.map((t) => t.name).toList(),
+        'dwellTimeSec': normalizedDwell,
+        'timestamp': timestamp,
+        'tags': tags,
       };
       list.add(jsonEncode(event));
       // Keep bounded latest 200 interactions
       final trimmed = list.length > 200 ? list.sublist(list.length - 200) : list;
       await prefs.setStringList(_keyInteractions, trimmed);
-      await syncToGistIfConfigured(preferences: preferences);
+
+      unawaited(_sendSignalToWorker({
+        'signalType': 'interaction',
+        ...event,
+        'preferredCountries': _extractPreferredCountries(preferences),
+        'preferredCompanies': _extractPreferredCompanies(preferences),
+      }));
+      unawaited(syncToGistIfConfigured(preferences: preferences));
     } catch (_) {}
   }
 
@@ -107,19 +173,8 @@ class TelemetryService {
     final counts = await getSearchCounts();
     final interactions = await getInteractions();
 
-    final countries = preferences == null
-        ? <String>[]
-        : preferences.allCountries
-            .where((c) => preferences.selectedCountryIds.contains(c.id))
-            .map((c) => c.name)
-            .toList();
-
-    final companies = preferences == null
-        ? <String>[]
-        : preferences.allCompanies
-            .where((c) => preferences.followedCompanyIds.contains(c.id))
-            .map((c) => c.name)
-            .toList();
+    final countries = _extractPreferredCountries(preferences);
+    final companies = _extractPreferredCompanies(preferences);
 
     return {
       'searchCounts': counts,

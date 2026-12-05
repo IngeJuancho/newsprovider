@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -296,7 +299,143 @@ void main() {
       expect(loaded, isNotNull);
       expect(loaded!.title, equals('Saved last week'));
     });
+
+    test('ServerlessFeedDataSource consumes Worker /api/feed and falls back cleanly on network error',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final client = ApiClient();
+      var requestedUrls = <String>[];
+
+      client.dio.httpClientAdapter = _FakeHttpAdapter((options) async {
+        requestedUrls.add(options.uri.toString());
+        if (options.uri.toString().contains('/api/feed')) {
+          return ResponseBody.fromString(
+            jsonEncode({
+              'generatedAt': '2026-12-04T20:00:00Z',
+              'totalArticles': 1,
+              'topTopics': ['Nvidia'],
+              'articles': [
+                {
+                  'id': 'worker-art-1',
+                  'title': 'Worker D1 Ranked Headline',
+                  'summary': 'Served from Cloudflare D1',
+                  'url': 'https://example.com/d1',
+                  'publishedAt': '2026-12-04T19:00:00Z',
+                  'sourceName': 'WorkerWire',
+                  'tags': [],
+                  'isHero': true,
+                  'hasValidImage': false,
+                  'imageExtractionLevel': 4,
+                  'recommendationScore': 0.94,
+                  'semanticSimilarity': 0.88,
+                  'feedBucket': 'exploitation',
+                }
+              ],
+            }),
+            200,
+            headers: {
+              Headers.contentTypeHeader: [Headers.jsonContentType],
+            },
+          );
+        }
+        throw DioException(requestOptions: options, message: 'Unexpected URL');
+      });
+
+      final ds = ServerlessFeedDataSource(
+        apiClient: client,
+        workerFeedUrl: 'https://worker.example.dev/api/feed',
+        feedUrl: 'https://fallback.example.dev/feed.json',
+      );
+
+      final articles = await ds.fetchRankedFeed(category: 'Tech', limit: 25);
+      expect(articles.length, equals(1));
+      expect(articles.first.id, equals('worker-art-1'));
+      expect(articles.first.recommendationScore, equals(0.94));
+      expect(requestedUrls.first, contains('/api/feed'));
+      expect(requestedUrls.first, contains('category=tech'));
+      expect(requestedUrls.first, contains('limit=25'));
+
+      // Now simulate network failure on both Worker & fallback -> returns cached article
+      client.dio.httpClientAdapter = _FakeHttpAdapter((options) async {
+        throw DioException.connectionError(
+          requestOptions: options,
+          reason: 'Offline',
+        );
+      });
+
+      final cached = await ds.fetchRankedFeed();
+      expect(cached.length, equals(1));
+      expect(cached.first.id, equals('worker-art-1'));
+    });
+
+    test('TelemetryService posts interaction payload asynchronously to Worker /api/signals',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final client = ApiClient();
+      Map<String, dynamic>? postedBody;
+      String? postedUrl;
+
+      client.dio.httpClientAdapter = _FakeHttpAdapter((options) async {
+        postedUrl = options.uri.toString();
+        postedBody = options.data is Map<String, dynamic>
+            ? Map<String, dynamic>.from(options.data as Map<String, dynamic>)
+            : jsonDecode(options.data.toString()) as Map<String, dynamic>;
+        return ResponseBody.fromString(
+          '{"ok":true,"inserted":1}',
+          201,
+          headers: {
+            Headers.contentTypeHeader: [Headers.jsonContentType],
+          },
+        );
+      });
+
+      final telemetry = TelemetryService(
+        apiClient: client,
+        workerSignalsUrl: 'https://worker.example.dev/api/signals',
+      );
+
+      final article = Article(
+        id: 'sig-1',
+        title: 'Fed holds rates',
+        summary: 'Central bank decision',
+        url: 'https://example.com/fed',
+        publishedAt: DateTime.now(),
+        sourceName: 'Wire',
+      );
+
+      await telemetry.recordInteraction(
+        article: article,
+        eventType: 'like',
+        dwellTimeSec: 12.3,
+        preferences: const UserPreferences(),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      expect(postedUrl, equals('https://worker.example.dev/api/signals'));
+      expect(postedBody, isNotNull);
+      expect(postedBody!['signalType'], equals('interaction'));
+      expect(postedBody!['articleId'], equals('sig-1'));
+      expect(postedBody!['eventType'], equals('like'));
+      expect(postedBody!['dwellTimeSec'], equals(12.3));
+    });
   });
+}
+
+class _FakeHttpAdapter implements HttpClientAdapter {
+  final Future<ResponseBody> Function(RequestOptions options) handler;
+
+  _FakeHttpAdapter(this.handler);
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) =>
+      handler(options);
+
+  @override
+  void close({bool force = false}) {}
 }
 
 class _FakeServerlessDataSource extends ServerlessFeedDataSource {
@@ -308,7 +447,11 @@ class _FakeServerlessDataSource extends ServerlessFeedDataSource {
   });
 
   @override
-  Future<List<Article>> fetchRankedFeed({bool bypassCache = false}) async {
+  Future<List<Article>> fetchRankedFeed({
+    bool bypassCache = false,
+    String? category,
+    int limit = 60,
+  }) async {
     return items;
   }
 }

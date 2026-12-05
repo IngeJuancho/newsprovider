@@ -1,4 +1,4 @@
-"""Persistence layer for JSON artifacts, joblib model state, and optional Gist sync."""
+"""Persistence layer for JSON artifacts, joblib model state, Cloudflare Worker & Gist sync."""
 
 from __future__ import annotations
 
@@ -34,6 +34,138 @@ def _write_json(path: Path, payload: Dict[str, Any]) -> None:
     with tmp_path.open("w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     tmp_path.replace(path)
+
+
+def _default_seed_signals() -> UserSignals:
+    return UserSignals(
+        searchCounts={"Nvidia": 3, "México": 3, "Reserva Federal": 2},
+        preferredCountries=["México", "Estados Unidos", "Alemania"],
+        preferredCompanies=["Nvidia", "Apple", "Tesla"],
+        interactions=[],
+        updatedAt=datetime.now(timezone.utc).isoformat(),
+    )
+
+
+def _merge_signals(base: UserSignals, pending: UserSignals) -> UserSignals:
+    merged_counts: Dict[str, int] = dict(base.searchCounts)
+    for term, count in pending.searchCounts.items():
+        clean_term = term.strip()
+        if clean_term and count > 0:
+            merged_counts[clean_term] = merged_counts.get(clean_term, 0) + count
+
+    preferred_countries = (
+        list(pending.preferredCountries)
+        if pending.preferredCountries
+        else list(base.preferredCountries)
+    )
+    preferred_companies = (
+        list(pending.preferredCompanies)
+        if pending.preferredCompanies
+        else list(base.preferredCompanies)
+    )
+
+    seen_keys = {
+        (ev.articleId, ev.eventType, ev.timestamp) for ev in base.interactions
+    }
+    merged_interactions = list(base.interactions)
+    for ev in pending.interactions:
+        key = (ev.articleId, ev.eventType, ev.timestamp)
+        if key not in seen_keys:
+            seen_keys.add(key)
+            merged_interactions.append(ev)
+
+    if len(merged_interactions) > 250:
+        merged_interactions = merged_interactions[-250:]
+
+    return UserSignals(
+        searchCounts=merged_counts,
+        preferredCountries=preferred_countries,
+        preferredCompanies=preferred_companies,
+        interactions=merged_interactions,
+        updatedAt=pending.updatedAt or datetime.now(timezone.utc).isoformat(),
+    )
+
+
+def fetch_signals_from_worker_if_configured() -> Optional[UserSignals]:
+    """
+    Fetches pending unprocessed user signals from the Cloudflare Worker D1 API
+    (`GET /api/signals/pending`) when WORKER_URL and ADMIN_API_KEY env vars exist.
+    """
+    worker_url = os.environ.get("WORKER_URL", "").strip().rstrip("/")
+    admin_key = os.environ.get("ADMIN_API_KEY", "").strip()
+    if not worker_url or not admin_key:
+        return None
+
+    try:
+        resp = requests.get(
+            f"{worker_url}/api/signals/pending",
+            headers={
+                "Authorization": f"Bearer {admin_key}",
+                "Accept": "application/json",
+            },
+            timeout=15,
+        )
+        if resp.status_code != 200:
+            logger.warning("Worker /api/signals/pending returned HTTP %s", resp.status_code)
+            return None
+
+        parsed = resp.json()
+        if not isinstance(parsed, dict):
+            return None
+        logger.info(
+            "Fetched %s pending signals from Cloudflare Worker.",
+            parsed.get("pendingCount", len(parsed.get("interactions") or [])),
+        )
+        return UserSignals.from_dict(parsed)
+    except Exception as exc:
+        logger.warning("Could not fetch signals from Cloudflare Worker: %s", exc)
+        return None
+
+
+def sync_feed_to_worker_if_configured(
+    articles: List[ArticleItem],
+    profile: UserProfileState,
+) -> bool:
+    """
+    Pushes the final ranked feed to Cloudflare Worker (`POST /api/sync-feed`)
+    when WORKER_URL and ADMIN_API_KEY env vars exist.
+    """
+    worker_url = os.environ.get("WORKER_URL", "").strip().rstrip("/")
+    admin_key = os.environ.get("ADMIN_API_KEY", "").strip()
+    if not worker_url or not admin_key:
+        return False
+
+    payload = {
+        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "totalArticles": len(articles),
+        "topTopics": profile.topTopics,
+        "totalPositiveEvents": profile.totalPositiveEvents,
+        "totalNegativeEvents": profile.totalNegativeEvents,
+        "articles": [a.to_dict() for a in articles],
+    }
+
+    try:
+        resp = requests.post(
+            f"{worker_url}/api/sync-feed",
+            json=payload,
+            headers={
+                "Authorization": f"Bearer {admin_key}",
+                "Content-Type": "application/json",
+            },
+            timeout=20,
+        )
+        if resp.status_code in (200, 201):
+            logger.info("Synced %d ranked articles to Cloudflare Worker D1.", len(articles))
+            return True
+        logger.warning(
+            "Worker /api/sync-feed returned HTTP %s: %s",
+            resp.status_code,
+            resp.text[:300],
+        )
+        return False
+    except Exception as exc:
+        logger.warning("Could not sync feed to Cloudflare Worker: %s", exc)
+        return False
 
 
 def fetch_signals_from_gist_if_configured() -> Optional[UserSignals]:
@@ -72,20 +204,22 @@ def fetch_signals_from_gist_if_configured() -> Optional[UserSignals]:
 
 
 def load_user_signals(path: Path = SIGNALS_PATH) -> UserSignals:
+    raw = _read_json(path)
+    base_signals = UserSignals.from_dict(raw) if raw is not None else _default_seed_signals()
+
+    worker_signals = fetch_signals_from_worker_if_configured()
+    if worker_signals is not None:
+        return _merge_signals(base_signals, worker_signals)
+
     gist_signals = fetch_signals_from_gist_if_configured()
     if gist_signals is not None:
         return gist_signals
 
-    raw = _read_json(path)
-    if raw is None:
-        return UserSignals(
-            searchCounts={"Nvidia": 3, "México": 3, "Reserva Federal": 2},
-            preferredCountries=["México", "Estados Unidos", "Alemania"],
-            preferredCompanies=["Nvidia", "Apple", "Tesla"],
-            interactions=[],
-            updatedAt=datetime.now(timezone.utc).isoformat(),
-        )
-    return UserSignals.from_dict(raw)
+    return base_signals
+
+
+def save_user_signals(signals: UserSignals, path: Path = SIGNALS_PATH) -> None:
+    _write_json(path, signals.to_dict())
 
 
 def load_user_profile(path: Path = PROFILE_PATH) -> UserProfileState:

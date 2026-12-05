@@ -24,6 +24,8 @@ from storage import (
     load_user_signals,
     save_feed_json,
     save_user_profile,
+    save_user_signals,
+    sync_feed_to_worker_if_configured,
 )
 
 logging.basicConfig(
@@ -73,10 +75,15 @@ def run_pipeline(dry_run: bool = False) -> int:
             )
         return 0
 
-    logger.info("5. Persisting feed.json, user_profile.json, and model_state.joblib...")
+    logger.info("5. Persisting local backups (feed.json, user_profile.json, user_signals.json, model_state.joblib)...")
     save_feed_json(ranked_feed, profile)
     save_user_profile(profile)
+    save_user_signals(signals)
     save_sgd_model(clf, MODEL_STATE_PATH)
+
+    logger.info("6. Syncing ranked feed to Cloudflare Worker (if configured)...")
+    sync_feed_to_worker_if_configured(ranked_feed, profile)
+
     logger.info("Pipeline completed successfully (%d articles saved).", len(ranked_feed))
     return 0
 
