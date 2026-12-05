@@ -18,8 +18,12 @@ class BackendConfig {
       workerBaseUrl.trim().replaceFirst(RegExp(r'/+$'), '');
 
   static String get workerFeedUrl => '$normalizedWorkerBaseUrl/api/feed';
+  static String get workerSearchUrl => '$normalizedWorkerBaseUrl/api/search';
+  static String get workerQuotesUrl => '$normalizedWorkerBaseUrl/api/quotes';
   static String get workerSignalsUrl => '$normalizedWorkerBaseUrl/api/signals';
   static String get workerProfileUrl => '$normalizedWorkerBaseUrl/api/profile';
+  static String workerImageProxyUrl(String targetUrl) =>
+      '$normalizedWorkerBaseUrl/api/image?url=${Uri.encodeComponent(targetUrl)}';
 
   /// Fallback static JSON artifacts on GitHub `data` branch.
   static const String feedJsonUrl =

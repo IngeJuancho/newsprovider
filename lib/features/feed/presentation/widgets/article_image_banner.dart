@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
+import '../../../../core/config/backend_config.dart';
 import '../../../../core/network/image_resolver_service.dart';
 import '../../domain/models/article.dart';
 
@@ -75,7 +76,17 @@ class _ArticleImageBannerState extends State<ArticleImageBanner> {
             highlightColor: isDark ? const Color(0xFF334155) : const Color(0xFFF1F5F9),
             child: Container(color: Colors.white),
           ),
-          errorWidget: (context, url, error) => _buildEditorialFallback(isDark),
+          errorWidget: (context, failedUrl, error) {
+            if (BackendConfig.isWorkerConfigured &&
+                !failedUrl.contains('/api/image?url=')) {
+              return CachedNetworkImage(
+                imageUrl: BackendConfig.workerImageProxyUrl(failedUrl),
+                fit: BoxFit.cover,
+                errorWidget: (_, _, _) => _buildEditorialFallback(isDark),
+              );
+            }
+            return _buildEditorialFallback(isDark);
+          },
         ),
       );
     }

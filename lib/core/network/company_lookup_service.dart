@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:newsprovider/core/config/backend_config.dart';
 import 'package:newsprovider/core/network/api_client.dart';
 import 'package:newsprovider/features/feed/domain/models/entity_tag.dart';
 
@@ -219,6 +220,33 @@ class CompanyLookupService {
     final unique = symbols.where((s) => s.trim().isNotEmpty).toSet().toList();
     if (unique.isEmpty) return {};
 
+    // 1. Try cached Cloudflare Worker quotes proxy first
+    if (BackendConfig.isWorkerConfigured) {
+      try {
+        final joined = unique.map((s) => s.trim().toUpperCase()).join(',');
+        final resp = await _apiClient.dio.get<dynamic>(
+          '${BackendConfig.workerQuotesUrl}?symbols=${Uri.encodeComponent(joined)}',
+          options: Options(
+            responseType: ResponseType.json,
+            sendTimeout: const Duration(seconds: 4),
+            receiveTimeout: const Duration(seconds: 4),
+          ),
+        );
+        final data = resp.data;
+        if (data is Map<String, dynamic> && data['quotes'] is Map) {
+          final rawQuotes = data['quotes'] as Map;
+          final parsed = <String, double>{};
+          rawQuotes.forEach((k, v) {
+            if (v is num) parsed[k.toString()] = v.toDouble();
+          });
+          if (parsed.isNotEmpty) return parsed;
+        }
+      } catch (_) {
+        // Fall back to direct Yahoo Finance queries
+      }
+    }
+
+    // 2. Fallback: direct Yahoo Finance queries
     final entries = await Future.wait(
       unique.map((sym) async {
         final pct = await fetchLiveChangePercent(sym);

@@ -44,6 +44,7 @@ interface SyncFeedRequest {
 }
 
 interface SignalInput {
+  deviceId?: string;
   signalType?: string;
   articleId?: string;
   title?: string;
@@ -83,6 +84,7 @@ interface ArticleRow {
 
 interface SignalRow {
   id: number;
+  device_id: string;
   signal_type: string;
   article_id: string;
   title: string;
@@ -186,12 +188,13 @@ async function handleGetFeed(request: Request, env: Env): Promise<Response> {
   const articlesStmt = hasCategoryFilter
     ? env.DB.prepare(
         `SELECT * FROM articles
-         WHERE LOWER(category) = ?
+         WHERE is_active = 1 AND LOWER(category) = ?
          ORDER BY score DESC, published_at DESC
          LIMIT ?`
       ).bind(categoryParam, limit)
     : env.DB.prepare(
         `SELECT * FROM articles
+         WHERE is_active = 1
          ORDER BY score DESC, published_at DESC
          LIMIT ?`
       ).bind(limit);
@@ -260,17 +263,19 @@ async function handlePostSignals(request: Request, env: Env): Promise<Response> 
 
   const insertStmt = env.DB.prepare(
     `INSERT INTO user_signals (
-      signal_type, article_id, title, summary, event_type, dwell_time_sec,
+      device_id, signal_type, article_id, title, summary, event_type, dwell_time_sec,
       tags_json, search_query, preferred_countries_json, preferred_companies_json,
       timestamp, processed
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`
   );
 
   const nowIso = new Date().toISOString();
   const batchStmts = events.map((ev) => {
+    const deviceId = String(ev.deviceId || 'default').trim() || 'default';
     const signalType = (ev.signalType || (ev.searchQuery ? 'search' : 'interaction')).trim();
     const eventType = (ev.eventType || (signalType === 'search' ? 'search' : 'open')).trim();
     return insertStmt.bind(
+      deviceId,
       signalType,
       String(ev.articleId || ''),
       String(ev.title || ''),
@@ -313,8 +318,8 @@ async function handleSyncFeed(request: Request, env: Env): Promise<Response> {
       id, title, summary, content, url, image_url, published_at, source_name,
       source_icon_url, tags_json, category, is_hero, is_breaking,
       visual_quality, has_valid_image, image_extraction_level, score,
-      semantic_similarity, feed_bucket, discovered_by_query, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      semantic_similarity, feed_bucket, discovered_by_query, updated_at, is_active
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`
   );
 
   const statements: D1PreparedStatement[] = payload.articles.map((a) =>
@@ -343,9 +348,14 @@ async function handleSyncFeed(request: Request, env: Env): Promise<Response> {
     )
   );
 
-  // Remove stale articles that aged out of the ranked feed so score DESC stays fresh
+  // Archive older articles instead of deleting them immediately (searchable via /api/search),
+  // and purge only entries older than 14 days to keep D1 compact.
+  const cutoffIso = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
   statements.push(
-    env.DB.prepare(`DELETE FROM articles WHERE updated_at != ?`).bind(syncTimestamp)
+    env.DB.prepare(`UPDATE articles SET is_active = 0 WHERE updated_at != ?`).bind(syncTimestamp)
+  );
+  statements.push(
+    env.DB.prepare(`DELETE FROM articles WHERE is_active = 0 AND updated_at < ?`).bind(cutoffIso)
   );
 
   const upsertMetaStmt = env.DB.prepare(
@@ -376,9 +386,18 @@ async function handleGetPendingSignals(request: Request, env: Env): Promise<Resp
   const authError = authorizeAdmin(request, env);
   if (authError) return authError;
 
-  const res = await env.DB.prepare(
-    `SELECT * FROM user_signals WHERE processed = 0 ORDER BY timestamp ASC, id ASC`
-  ).all<SignalRow>();
+  const url = new URL(request.url);
+  const deviceId = (url.searchParams.get('deviceId') || '').trim();
+
+  const res = deviceId
+    ? await env.DB.prepare(
+        `SELECT * FROM user_signals WHERE processed = 0 AND device_id = ? ORDER BY timestamp ASC, id ASC`
+      )
+        .bind(deviceId)
+        .all<SignalRow>()
+    : await env.DB.prepare(
+        `SELECT * FROM user_signals WHERE processed = 0 ORDER BY timestamp ASC, id ASC`
+      ).all<SignalRow>();
 
   const rows = res.results ?? [];
   const searchCounts: Record<string, number> = {};
@@ -442,6 +461,172 @@ async function handleGetPendingSignals(request: Request, env: Env): Promise<Resp
   });
 }
 
+async function handleSearchArchive(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const q = (url.searchParams.get('q') || '').trim();
+  const limitRaw = Number.parseInt(url.searchParams.get('limit') || '30', 10);
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 100) : 30;
+
+  if (q.length < 2) {
+    return jsonResponse({ query: q, totalArticles: 0, articles: [] });
+  }
+
+  const pattern = `%${q}%`;
+  const res = await env.DB.prepare(
+    `SELECT * FROM articles
+     WHERE title LIKE ? OR summary LIKE ? OR source_name LIKE ? OR tags_json LIKE ?
+     ORDER BY is_active DESC, published_at DESC, score DESC
+     LIMIT ?`
+  )
+    .bind(pattern, pattern, pattern, pattern, limit)
+    .all<ArticleRow>();
+
+  const articles = (res.results ?? []).map(mapArticleRowToJson);
+  return jsonResponse({
+    query: q,
+    totalArticles: articles.length,
+    articles,
+  });
+}
+
+async function handleGetQuotes(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const rawSymbols = (url.searchParams.get('symbols') || '').trim();
+  const symbols = Array.from(
+    new Set(
+      rawSymbols
+        .split(',')
+        .map((s) => s.trim().toUpperCase())
+        .filter((s) => /^[A-Z0-9.\-=^]{1,15}$/.test(s))
+    )
+  ).slice(0, 20);
+
+  if (symbols.length === 0) {
+    return jsonResponse({ quotes: {} });
+  }
+
+  const cache = caches.default;
+  const cacheKey = new Request(
+    `${url.origin}/api/quotes?symbols=${symbols.slice().sort().join(',')}`,
+    { method: 'GET' }
+  );
+  const cachedResp = await cache.match(cacheKey);
+  if (cachedResp) {
+    return cachedResp;
+  }
+
+  const quotes: Record<string, number> = {};
+  await Promise.all(
+    symbols.map(async (sym) => {
+      try {
+        const resp = await fetch(
+          `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=1d`,
+          {
+            headers: {
+              'User-Agent': 'Mozilla/5.0 (compatible; NewsProviderWorker/1.0)',
+              Accept: 'application/json',
+            },
+          }
+        );
+        if (!resp.ok) return;
+        const data = (await resp.json()) as {
+          chart?: {
+            result?: Array<{
+              meta?: {
+                regularMarketPrice?: number;
+                chartPreviousClose?: number;
+                previousClose?: number;
+              };
+            }>;
+          };
+        };
+        const meta = data?.chart?.result?.[0]?.meta;
+        const price = meta?.regularMarketPrice;
+        const prev = meta?.chartPreviousClose ?? meta?.previousClose;
+        if (typeof price === 'number' && typeof prev === 'number' && prev > 0) {
+          quotes[sym] = Number((((price - prev) / prev) * 100).toFixed(2));
+        }
+      } catch {
+        // Ignore single-symbol failures
+      }
+    })
+  );
+
+  const response = new Response(JSON.stringify({ quotes }), {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=180',
+      ...CORS_HEADERS,
+    },
+  });
+  await cache.put(cacheKey, response.clone());
+  return response;
+}
+
+function isSafePublicUrl(target: URL): boolean {
+  if (target.protocol !== 'http:' && target.protocol !== 'https:') return false;
+  const host = target.hostname.toLowerCase();
+  if (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '::1' ||
+    host.endsWith('.local') ||
+    host.startsWith('10.') ||
+    host.startsWith('192.168.') ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+  ) {
+    return false;
+  }
+  return true;
+}
+
+async function handleImageProxy(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const rawTarget = (url.searchParams.get('url') || '').trim();
+  if (!rawTarget) {
+    return jsonResponse({ error: 'Missing url parameter' }, 400);
+  }
+
+  let target: URL;
+  try {
+    target = new URL(rawTarget);
+  } catch {
+    return jsonResponse({ error: 'Invalid url' }, 400);
+  }
+
+  if (!isSafePublicUrl(target)) {
+    return jsonResponse({ error: 'Forbidden host' }, 403);
+  }
+
+  const upstream = await fetch(target.toString(), {
+    headers: {
+      'User-Agent':
+        'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+      Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+      Referer: `${target.origin}/`,
+    },
+  });
+
+  if (!upstream.ok) {
+    return new Response(null, { status: upstream.status, headers: CORS_HEADERS });
+  }
+
+  const contentType = upstream.headers.get('Content-Type') || 'image/jpeg';
+  if (!contentType.toLowerCase().startsWith('image/')) {
+    return jsonResponse({ error: 'Upstream is not an image' }, 415);
+  }
+
+  return new Response(upstream.body, {
+    status: 200,
+    headers: {
+      'Content-Type': contentType,
+      'Cache-Control': 'public, max-age=86400',
+      ...CORS_HEADERS,
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === 'OPTIONS') {
@@ -454,6 +639,15 @@ export default {
     try {
       if (request.method === 'GET' && path === '/api/feed') {
         return await handleGetFeed(request, env);
+      }
+      if (request.method === 'GET' && path === '/api/search') {
+        return await handleSearchArchive(request, env);
+      }
+      if (request.method === 'GET' && path === '/api/quotes') {
+        return await handleGetQuotes(request);
+      }
+      if (request.method === 'GET' && path === '/api/image') {
+        return await handleImageProxy(request);
       }
       if (request.method === 'GET' && path === '/api/profile') {
         return await handleGetProfile(env);

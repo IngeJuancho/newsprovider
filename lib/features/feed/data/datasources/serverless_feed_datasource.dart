@@ -163,6 +163,35 @@ class ServerlessFeedDataSource {
     }
   }
 
+  Future<List<Article>> searchArchive(String query, {int limit = 30}) async {
+    final clean = query.trim();
+    if (clean.length < 2 || !BackendConfig.isWorkerConfigured) return [];
+    try {
+      final url =
+          '${BackendConfig.workerSearchUrl}?q=${Uri.encodeComponent(clean)}&limit=$limit';
+      final response = await apiClient.dio.get<dynamic>(
+        url,
+        options: Options(
+          responseType: ResponseType.json,
+          receiveTimeout: const Duration(seconds: 5),
+          sendTimeout: const Duration(seconds: 5),
+        ),
+      );
+      dynamic data = response.data;
+      if (data is String) {
+        data = jsonDecode(data);
+      }
+      if (data is Map<String, dynamic>) {
+        final rawArticles = data['articles'] as List<dynamic>? ?? [];
+        return rawArticles
+            .whereType<Map<String, dynamic>>()
+            .map(Article.fromJson)
+            .toList();
+      }
+    } catch (_) {}
+    return [];
+  }
+
   Future<MlProfileSummary?> fetchUserProfileSummary() async {
     final candidates = <String>[
       if (workerProfileUrl != null && workerProfileUrl!.isNotEmpty) workerProfileUrl!,

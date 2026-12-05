@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,9 +14,11 @@ class TelemetryService {
   static const _keyInteractions = 'telemetry_interactions_v1';
   static const _keyGistId = 'telemetry_gist_id_v1';
   static const _keyGistToken = 'telemetry_gist_token_v1';
+  static const _keyDeviceId = 'telemetry_device_id_v1';
 
   final ApiClient _apiClient;
   final String? workerSignalsUrl;
+  String? _cachedDeviceId;
 
   TelemetryService({
     ApiClient? apiClient,
@@ -28,6 +31,27 @@ class TelemetryService {
       return trimmed.isEmpty ? null : trimmed;
     }
     return BackendConfig.isWorkerConfigured ? BackendConfig.workerSignalsUrl : null;
+  }
+
+  Future<String> getOrCreateDeviceId() async {
+    if (_cachedDeviceId != null) return _cachedDeviceId!;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final existing = prefs.getString(_keyDeviceId);
+      if (existing != null && existing.trim().isNotEmpty) {
+        _cachedDeviceId = existing;
+        return existing;
+      }
+      final rng = Random.secure();
+      final bytes = List<int>.generate(12, (_) => rng.nextInt(256));
+      final generated =
+          'dev-${bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join()}';
+      await prefs.setString(_keyDeviceId, generated);
+      _cachedDeviceId = generated;
+      return generated;
+    } catch (_) {
+      return 'dev-fallback';
+    }
   }
 
   Future<void> _sendSignalToWorker(Map<String, dynamic> payload) async {
@@ -97,7 +121,9 @@ class TelemetryService {
       counts[query] = (counts[query] ?? 0) + 1;
       await prefs.setString(_keySearchCounts, jsonEncode(counts));
 
+      final deviceId = await getOrCreateDeviceId();
       unawaited(_sendSignalToWorker({
+        'deviceId': deviceId,
         'signalType': 'search',
         'eventType': 'search',
         'searchQuery': query,
@@ -135,7 +161,9 @@ class TelemetryService {
       final trimmed = list.length > 200 ? list.sublist(list.length - 200) : list;
       await prefs.setStringList(_keyInteractions, trimmed);
 
+      final deviceId = await getOrCreateDeviceId();
       unawaited(_sendSignalToWorker({
+        'deviceId': deviceId,
         'signalType': 'interaction',
         ...event,
         'preferredCountries': _extractPreferredCountries(preferences),

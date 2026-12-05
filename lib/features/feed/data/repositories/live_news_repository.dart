@@ -270,9 +270,17 @@ class LiveNewsRepository implements NewsRepository {
     }).toList();
 
     try {
-      final liveResults = await rssDataSource.searchLiveArticles(cleanQuery);
-      if (liveResults.isNotEmpty) {
-        for (final a in liveResults) {
+      final results = await Future.wait([
+        rssDataSource.searchLiveArticles(cleanQuery),
+        serverlessDataSource?.searchArchive(cleanQuery) ??
+            Future.value(const <Article>[]),
+      ]);
+      final liveResults = results[0];
+      final archiveResults = results[1];
+      final mergedRemote = [...archiveResults, ...liveResults];
+
+      if (mergedRemote.isNotEmpty) {
+        for (final a in mergedRemote) {
           if (!_cachedArticles.any((c) => c.id == a.id)) {
             _cachedArticles.add(a);
           }
@@ -282,7 +290,7 @@ class LiveNewsRepository implements NewsRepository {
         for (final a in localMatches) {
           combined[a.url] = a;
         }
-        for (final a in liveResults) {
+        for (final a in mergedRemote) {
           combined[a.url] = a;
         }
         return combined.values.toList();
