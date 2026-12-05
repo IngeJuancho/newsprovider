@@ -1,8 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ShareHelper {
   ShareHelper._();
+
+  static Future<void> shareArticle(
+    BuildContext context, {
+    required String title,
+    required String url,
+  }) async {
+    try {
+      final result = await SharePlus.instance.share(
+        ShareParams(
+          text: '$title\n$url',
+          subject: title,
+          title: 'Compartir noticia',
+        ),
+      );
+      if (result.status != ShareResultStatus.unavailable) {
+        return;
+      }
+    } catch (_) {
+      // Fallback to clipboard copy on platforms/tests without share plugin support.
+    }
+    if (!context.mounted) return;
+    await copyArticleLink(context, title: title, url: url);
+  }
 
   static Future<void> copyArticleLink(
     BuildContext context, {

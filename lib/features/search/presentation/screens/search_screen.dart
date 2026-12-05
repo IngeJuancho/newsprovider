@@ -230,36 +230,59 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     children: [
                       const Icon(Icons.wifi_off_rounded, size: 40, color: AppColors.marketLoss),
                       const SizedBox(height: 8),
-                      Text('Error en la búsqueda en vivo: $err'),
+                      Text(
+                        'Error en la búsqueda en vivo: $err',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton.icon(
+                        onPressed: () => ref.invalidate(searchResultsProvider),
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('Reintentar'),
+                      ),
                     ],
                   ),
                 ),
               ),
               data: (articles) {
                 if (articles.isEmpty) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.search_off_rounded,
-                            size: 48,
-                            color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+                  return RefreshIndicator(
+                    color: AppColors.primaryBlue,
+                    onRefresh: () => ref.refresh(searchResultsProvider.future),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
+                        ),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(32),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.search_off_rounded,
+                                    size: 48,
+                                    color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    'Sin resultados para "$currentQuery"',
+                                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    'Verifica la ortografía o prueba con palabras más generales (ej. país, sector o empresa).',
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'Sin resultados para "$currentQuery"',
-                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Verifica la ortografía o prueba con palabras más generales (ej. país, sector o empresa).',
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   );
@@ -271,10 +294,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     .where((a) => feedbackMap[a.id] != 'dislike')
                     .toList();
 
-                return ListView.builder(
-                  padding: const EdgeInsets.only(top: 4, bottom: 40),
-                  physics: const BouncingScrollPhysics(),
-                  itemCount: visibleArticles.length,
+                return RefreshIndicator(
+                  color: AppColors.primaryBlue,
+                  onRefresh: () => ref.refresh(searchResultsProvider.future),
+                  child: ListView.builder(
+                    padding: const EdgeInsets.only(top: 4, bottom: 40),
+                    physics: const AlwaysScrollableScrollPhysics(
+                      parent: BouncingScrollPhysics(),
+                    ),
+                    itemCount: visibleArticles.length,
                   itemBuilder: (context, index) {
                     final rawArticle = visibleArticles[index];
                     final article = rawArticle.copyWith(
@@ -325,12 +353,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                           );
                         }
                       },
-                      onTap: () => context.push('/article/${article.id}'),
+                      onTap: () => context.push(
+                        '/article/${article.id}',
+                        extra: article,
+                      ),
                       onBookmarkToggle: () async {
                         await ref.read(bookmarksProvider.notifier).toggleBookmark(article);
                       },
                       onShare: () {
-                        ShareHelper.copyArticleLink(
+                        ShareHelper.shareArticle(
                           context,
                           title: article.title,
                           url: article.url,
@@ -338,6 +369,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       },
                     );
                   },
+                  ),
                 );
               },
             ),

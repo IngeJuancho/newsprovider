@@ -368,8 +368,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                                   );
                                 }
                               },
-                              onTap: () =>
-                                  context.push('/article/${heroArticle.id}'),
+                              onTap: () => context.push(
+                                '/article/${heroArticle.id}',
+                                extra: heroArticle,
+                              ),
                             );
                           }
 
@@ -426,14 +428,17 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                                 );
                               }
                             },
-                            onTap: () => context.push('/article/${article.id}'),
+                            onTap: () => context.push(
+                              '/article/${article.id}',
+                              extra: article,
+                            ),
                             onBookmarkToggle: () async {
                               await ref
                                   .read(bookmarksProvider.notifier)
                                   .toggleBookmark(article);
                             },
                             onShare: () {
-                              ShareHelper.copyArticleLink(
+                              ShareHelper.shareArticle(
                                 context,
                                 title: article.title,
                                 url: article.url,

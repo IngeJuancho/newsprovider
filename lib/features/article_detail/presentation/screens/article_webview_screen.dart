@@ -164,7 +164,7 @@ class _ArticleWebViewScreenState extends ConsumerState<ArticleWebViewScreen> {
               icon: const Icon(Icons.share_outlined, size: 20),
               tooltip: 'Compartir enlace',
               onPressed: () {
-                ShareHelper.copyArticleLink(
+                ShareHelper.shareArticle(
                   context,
                   title: widget.title ?? _domain,
                   url: widget.url,

@@ -8,6 +8,8 @@ import 'package:newsprovider/features/feed/presentation/widgets/ticker_bar.dart'
 import 'package:newsprovider/features/feed/presentation/widgets/feed_category_chips.dart';
 import 'package:newsprovider/features/feed/presentation/providers/feed_providers.dart';
 import 'package:newsprovider/features/feed/data/repositories/mock_news_repository.dart';
+import 'package:newsprovider/features/feed/domain/models/article.dart';
+import 'package:newsprovider/features/article_detail/presentation/screens/article_detail_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -73,5 +75,44 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Tu lista de lectura está vacía'), findsOneWidget);
+  });
+
+  testWidgets('ArticleDetailScreen renders initialArticle passed via GoRouter extra when lookup returns null',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final liveSearchArticle = Article(
+      id: 'live-search-only-1',
+      title: 'Live Search Only Headline',
+      summary: 'Detailed live search article summary.',
+      url: 'https://news.google.com/rss/articles/live-only',
+      publishedAt: DateTime(2026, 12, 4, 12, 0),
+      sourceName: 'LiveWire',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          articleDetailProvider('live-search-only-1').overrideWith((ref) async => null),
+        ],
+        child: MaterialApp(
+          home: ArticleDetailScreen(
+            articleId: 'live-search-only-1',
+            initialArticle: liveSearchArticle,
+          ),
+        ),
+      ),
+    );
+
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.text('Live Search Only Headline'), findsOneWidget);
+    expect(find.text('Noticia no encontrada'), findsNothing);
   });
 }

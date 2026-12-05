@@ -93,7 +93,7 @@ class BookmarksScreen extends ConsumerWidget {
                 final article = bookmarks[index];
                 return StandardArticleCard(
                   article: article,
-                  onTap: () => context.push('/article/${article.id}'),
+                  onTap: () => context.push('/article/${article.id}', extra: article),
                   onBookmarkToggle: () async {
                     await ref.read(bookmarksProvider.notifier).toggleBookmark(article);
                     if (context.mounted) {
@@ -106,7 +106,7 @@ class BookmarksScreen extends ConsumerWidget {
                     }
                   },
                   onShare: () {
-                    ShareHelper.copyArticleLink(
+                    ShareHelper.shareArticle(
                       context,
                       title: article.title,
                       url: article.url,

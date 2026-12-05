@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../widgets/scaffold_with_nav_bar.dart';
+import '../../features/feed/domain/models/article.dart';
 import '../../features/feed/presentation/screens/feed_screen.dart';
 import '../../features/search/presentation/screens/search_screen.dart';
 import '../../features/bookmarks/presentation/screens/bookmarks_screen.dart';
@@ -62,7 +63,11 @@ final appRouter = GoRouter(
       path: '/article/:id',
       builder: (context, state) {
         final id = state.pathParameters['id'] ?? '';
-        return ArticleDetailScreen(articleId: id);
+        final initialArticle = state.extra is Article ? state.extra as Article : null;
+        return ArticleDetailScreen(
+          articleId: id,
+          initialArticle: initialArticle,
+        );
       },
     ),
     GoRoute(

@@ -18,8 +18,13 @@ import '../../../../core/utils/share_helper.dart';
 
 class ArticleDetailScreen extends ConsumerStatefulWidget {
   final String articleId;
+  final Article? initialArticle;
 
-  const ArticleDetailScreen({super.key, required this.articleId});
+  const ArticleDetailScreen({
+    super.key,
+    required this.articleId,
+    this.initialArticle,
+  });
 
   @override
   ConsumerState<ArticleDetailScreen> createState() => _ArticleDetailScreenState();
@@ -93,7 +98,16 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final articleAsync = ref.watch(articleDetailProvider(widget.articleId));
+    final fetchedAsync = ref.watch(articleDetailProvider(widget.articleId));
+    final AsyncValue<Article?> articleAsync = fetchedAsync.when(
+      data: (article) => AsyncValue.data(article ?? widget.initialArticle),
+      loading: () => widget.initialArticle != null
+          ? AsyncValue.data(widget.initialArticle)
+          : const AsyncValue.loading(),
+      error: (err, st) => widget.initialArticle != null
+          ? AsyncValue.data(widget.initialArticle)
+          : AsyncValue.error(err, st),
+    );
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -180,7 +194,7 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                     icon: const Icon(Icons.share_outlined),
                     tooltip: 'Compartir enlace',
                     onPressed: () {
-                      ShareHelper.copyArticleLink(
+                      ShareHelper.shareArticle(
                         context,
                         title: article.title,
                         url: article.url,
