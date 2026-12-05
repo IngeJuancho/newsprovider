@@ -590,7 +590,7 @@ async function handleImageProxy(request: Request): Promise<Response> {
     headers: {
       'User-Agent':
         'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
-      Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+      Accept: 'image/jpeg,image/png,image/gif,*/*;q=0.5',
       Referer: `${target.origin}/`,
     },
   });

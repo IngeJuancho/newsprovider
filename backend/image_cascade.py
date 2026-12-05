@@ -81,9 +81,13 @@ def _inspect_image_dimensions(
 ) -> Optional[Tuple[int, int]]:
     """Downloads image header/bytes (up to cap) and returns (width, height) via Pillow."""
     try:
+        headers = {
+            **BROWSER_HEADERS,
+            "Accept": "image/jpeg,image/png,image/gif,*/*;q=0.5",
+        }
         resp = session.get(
             image_url,
-            headers=BROWSER_HEADERS,
+            headers=headers,
             timeout=REQUEST_TIMEOUT_SEC,
             stream=True,
         )
@@ -106,6 +110,8 @@ def _inspect_image_dimensions(
 
         buf.seek(0)
         with Image.open(buf) as img:
+            if img.mode == "CMYK":
+                return None
             return img.size
     except Exception:
         return None

@@ -69,6 +69,7 @@ class _ArticleImageBannerState extends State<ArticleImageBanner> {
         aspectRatio: widget.aspectRatio,
         child: CachedNetworkImage(
           imageUrl: url,
+          cacheKey: 'rgb_v2_$url',
           httpHeaders: ImageResolverService.browserHeaders,
           fit: BoxFit.cover,
           placeholder: (context, _) => Shimmer.fromColors(
@@ -79,9 +80,16 @@ class _ArticleImageBannerState extends State<ArticleImageBanner> {
           errorWidget: (context, failedUrl, error) {
             if (BackendConfig.isWorkerConfigured &&
                 !failedUrl.contains('/api/image?url=')) {
+              final proxyUrl = BackendConfig.workerImageProxyUrl(failedUrl);
               return CachedNetworkImage(
-                imageUrl: BackendConfig.workerImageProxyUrl(failedUrl),
+                imageUrl: proxyUrl,
+                cacheKey: 'rgb_v2_proxy_$failedUrl',
                 fit: BoxFit.cover,
+                placeholder: (context, _) => Shimmer.fromColors(
+                  baseColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                  highlightColor: isDark ? const Color(0xFF334155) : const Color(0xFFF1F5F9),
+                  child: Container(color: Colors.white),
+                ),
                 errorWidget: (_, _, _) => _buildEditorialFallback(isDark),
               );
             }
