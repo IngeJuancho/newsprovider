@@ -37,7 +37,6 @@ CREATE INDEX IF NOT EXISTS idx_articles_category
 
 CREATE TABLE IF NOT EXISTS user_signals (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  device_id TEXT NOT NULL DEFAULT 'default',
   signal_type TEXT NOT NULL DEFAULT 'interaction',
   article_id TEXT NOT NULL DEFAULT '',
   title TEXT NOT NULL DEFAULT '',
@@ -54,9 +53,6 @@ CREATE TABLE IF NOT EXISTS user_signals (
 
 CREATE INDEX IF NOT EXISTS idx_user_signals_processed
   ON user_signals (processed, timestamp ASC, id ASC);
-
-CREATE INDEX IF NOT EXISTS idx_user_signals_device
-  ON user_signals (device_id, processed);
 
 CREATE TABLE IF NOT EXISTS feed_meta (
   key TEXT PRIMARY KEY,

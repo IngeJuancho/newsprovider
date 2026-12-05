@@ -44,7 +44,6 @@ interface SyncFeedRequest {
 }
 
 interface SignalInput {
-  deviceId?: string;
   signalType?: string;
   articleId?: string;
   title?: string;
@@ -84,7 +83,6 @@ interface ArticleRow {
 
 interface SignalRow {
   id: number;
-  device_id: string;
   signal_type: string;
   article_id: string;
   title: string;
@@ -263,19 +261,17 @@ async function handlePostSignals(request: Request, env: Env): Promise<Response> 
 
   const insertStmt = env.DB.prepare(
     `INSERT INTO user_signals (
-      device_id, signal_type, article_id, title, summary, event_type, dwell_time_sec,
+      signal_type, article_id, title, summary, event_type, dwell_time_sec,
       tags_json, search_query, preferred_countries_json, preferred_companies_json,
       timestamp, processed
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`
   );
 
   const nowIso = new Date().toISOString();
   const batchStmts = events.map((ev) => {
-    const deviceId = String(ev.deviceId || 'default').trim() || 'default';
     const signalType = (ev.signalType || (ev.searchQuery ? 'search' : 'interaction')).trim();
     const eventType = (ev.eventType || (signalType === 'search' ? 'search' : 'open')).trim();
     return insertStmt.bind(
-      deviceId,
       signalType,
       String(ev.articleId || ''),
       String(ev.title || ''),
@@ -386,18 +382,9 @@ async function handleGetPendingSignals(request: Request, env: Env): Promise<Resp
   const authError = authorizeAdmin(request, env);
   if (authError) return authError;
 
-  const url = new URL(request.url);
-  const deviceId = (url.searchParams.get('deviceId') || '').trim();
-
-  const res = deviceId
-    ? await env.DB.prepare(
-        `SELECT * FROM user_signals WHERE processed = 0 AND device_id = ? ORDER BY timestamp ASC, id ASC`
-      )
-        .bind(deviceId)
-        .all<SignalRow>()
-    : await env.DB.prepare(
-        `SELECT * FROM user_signals WHERE processed = 0 ORDER BY timestamp ASC, id ASC`
-      ).all<SignalRow>();
+  const res = await env.DB.prepare(
+    `SELECT * FROM user_signals WHERE processed = 0 ORDER BY timestamp ASC, id ASC`
+  ).all<SignalRow>();
 
   const rows = res.results ?? [];
   const searchCounts: Record<string, number> = {};
