@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:newsprovider/core/network/api_client.dart';
 import 'package:newsprovider/core/services/seen_articles_service.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/services/translation_service.dart';
+import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
 import 'package:newsprovider/features/feed/data/datasources/rss_news_datasource.dart';
 import 'package:newsprovider/features/feed/data/datasources/serverless_feed_datasource.dart';
 import 'package:newsprovider/features/feed/data/repositories/live_news_repository.dart';
 import 'package:newsprovider/features/feed/domain/models/article.dart';
+import 'package:newsprovider/features/feed/presentation/providers/feed_providers.dart';
 import 'package:newsprovider/features/preferences/domain/models/user_preferences.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/article_image_banner.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
@@ -267,6 +270,31 @@ void main() {
       expect(result[0].isHero, isTrue);
       expect(result[1].id, equals('ml-1'));
       expect(result[1].isHero, isFalse);
+    });
+
+    test('articleDetailProvider falls back to bookmarksProvider when not in current feed',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final bookmarkedArticle = Article(
+        id: 'old-bookmark-1',
+        title: 'Saved last week',
+        summary: 'Old article summary',
+        url: 'https://example.com/old',
+        publishedAt: DateTime.now(),
+        sourceName: 'SavedSource',
+      );
+
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      await container
+          .read(bookmarksProvider.notifier)
+          .toggleBookmark(bookmarkedArticle);
+
+      final loaded =
+          await container.read(articleDetailProvider('old-bookmark-1').future);
+      expect(loaded, isNotNull);
+      expect(loaded!.title, equals('Saved last week'));
     });
   });
 }

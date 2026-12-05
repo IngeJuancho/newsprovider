@@ -1,12 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/network/company_lookup_service.dart';
 import '../../../../core/services/seen_articles_service.dart';
+import '../../../bookmarks/presentation/providers/bookmarks_provider.dart';
+import '../../../preferences/presentation/providers/preferences_provider.dart';
 import '../../domain/models/article.dart';
 import '../../domain/repositories/news_repository.dart';
 import '../../data/datasources/rss_news_datasource.dart';
 import '../../data/datasources/serverless_feed_datasource.dart';
 import '../../data/repositories/live_news_repository.dart';
-import '../../../preferences/presentation/providers/preferences_provider.dart';
 
 final apiClientProvider = Provider<ApiClient>((ref) {
   return ApiClient();
@@ -42,7 +44,8 @@ class SelectedCategoryNotifier extends Notifier<String> {
   }
 }
 
-final selectedCategoryFilterProvider = NotifierProvider<SelectedCategoryNotifier, String>(() {
+final selectedCategoryFilterProvider =
+    NotifierProvider<SelectedCategoryNotifier, String>(() {
   return SelectedCategoryNotifier();
 });
 
@@ -78,5 +81,28 @@ final heroArticleProvider = FutureProvider<Article?>((ref) async {
 
 final articleDetailProvider = FutureProvider.family<Article?, String>((ref, id) async {
   final repository = ref.watch(newsRepositoryProvider);
-  return repository.getArticleById(id);
+  final fromRepo = await repository.getArticleById(id);
+  if (fromRepo != null) return fromRepo;
+
+  // Fallback to locally saved bookmarks so old or offline bookmarked articles always open
+  final bookmarks = ref.read(bookmarksProvider);
+  return bookmarks.where((b) => b.id == id).firstOrNull;
+});
+
+final liveTickerQuotesProvider = FutureProvider<Map<String, double>>((ref) async {
+  final client = ref.watch(apiClientProvider);
+  final preferences = ref.watch(preferencesProvider);
+  final symbols = preferences.allCompanies
+      .where((c) => preferences.followedCompanyIds.contains(c.id))
+      .map((c) => c.symbol ?? '')
+      .where((s) => s.isNotEmpty)
+      .toList();
+
+  if (symbols.isEmpty) return {};
+  return CompanyLookupService(apiClient: client).fetchBatchQuotes(symbols);
+});
+
+final mlProfileSummaryProvider = FutureProvider<MlProfileSummary?>((ref) async {
+  final ds = ref.watch(serverlessFeedDataSourceProvider);
+  return ds.fetchUserProfileSummary();
 });

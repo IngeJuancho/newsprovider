@@ -179,6 +179,61 @@ class CompanyLookupService {
 
     return offlineMatches;
   }
+
+  /// Fetches live daily percent change for a stock ticker via Yahoo Finance chart API.
+  Future<double?> fetchLiveChangePercent(String symbol) async {
+    final clean = symbol.trim();
+    if (clean.isEmpty) return null;
+    try {
+      final url =
+          'https://query1.finance.yahoo.com/v8/finance/chart/${Uri.encodeComponent(clean)}?range=1d&interval=1d';
+      final response = await _apiClient.dio.get(
+        url,
+        options: Options(
+          responseType: ResponseType.json,
+          receiveTimeout: const Duration(seconds: 5),
+          sendTimeout: const Duration(seconds: 5),
+          validateStatus: (status) => status != null && status < 500,
+        ),
+      );
+
+      if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
+        final chart = response.data['chart'] as Map<String, dynamic>?;
+        final results = chart?['result'] as List<dynamic>?;
+        if (results != null && results.isNotEmpty) {
+          final meta = results.first['meta'] as Map<String, dynamic>?;
+          final price = (meta?['regularMarketPrice'] as num?)?.toDouble();
+          final prevClose = (meta?['chartPreviousClose'] as num?)?.toDouble() ??
+              (meta?['previousClose'] as num?)?.toDouble();
+          if (price != null && prevClose != null && prevClose > 0) {
+            return ((price - prevClose) / prevClose) * 100.0;
+          }
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  /// Fetches live daily percent changes for a list of symbols concurrently.
+  Future<Map<String, double>> fetchBatchQuotes(List<String> symbols) async {
+    final unique = symbols.where((s) => s.trim().isNotEmpty).toSet().toList();
+    if (unique.isEmpty) return {};
+
+    final entries = await Future.wait(
+      unique.map((sym) async {
+        final pct = await fetchLiveChangePercent(sym);
+        return pct != null ? MapEntry(sym, pct) : null;
+      }),
+    );
+
+    final result = <String, double>{};
+    for (final entry in entries) {
+      if (entry != null) {
+        result[entry.key] = entry.value;
+      }
+    }
+    return result;
+  }
 }
 
 extension _StringCompare on String {

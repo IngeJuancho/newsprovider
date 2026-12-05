@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:newsprovider/core/network/company_lookup_service.dart';
+import 'package:newsprovider/core/services/seen_articles_service.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/utils/country_flag_service.dart';
 import 'package:newsprovider/features/feed/domain/models/entity_tag.dart';
@@ -576,7 +577,170 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
           ),
           const SizedBox(height: 28),
 
-          // Section 6: Serverless ML Sync (Optional Gist)
+          // Section 6: Appearance (Theme Mode)
+          _buildSectionHeader(
+            context,
+            icon: Icons.palette_outlined,
+            title: 'Apariencia Visual',
+            subtitle: 'Elige entre modo claro, oscuro OLED o automático del sistema',
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: const [
+              ('system', '📱 Sistema'),
+              ('light', '☀️ Claro'),
+              ('dark', '🌙 Oscuro'),
+            ].map((item) {
+              final isSelected = preferences.themeMode == item.$1;
+              return ChoiceChip(
+                selected: isSelected,
+                label: Text(item.$2),
+                labelStyle: TextStyle(
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected
+                      ? Colors.white
+                      : (isDark
+                          ? AppColors.darkTextPrimary
+                          : AppColors.lightTextPrimary),
+                ),
+                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
+                selectedColor: AppColors.primaryBlue,
+                side: BorderSide(
+                  color: isSelected
+                      ? AppColors.primaryBlue
+                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                  width: 1,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                onSelected: (_) async {
+                  await notifier.setThemeMode(item.$1);
+                },
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 28),
+
+          // Section 7: ML Profile & Seen History
+          _buildSectionHeader(
+            context,
+            icon: Icons.psychology_outlined,
+            title: 'Perfil ML e Historial de Lectura',
+            subtitle: 'Lo que el algoritmo ha aprendido y control de noticias vistas',
+          ),
+          const SizedBox(height: 12),
+          Consumer(
+            builder: (context, ref, _) {
+              final profileAsync = ref.watch(mlProfileSummaryProvider);
+              return Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkCard : Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    profileAsync.when(
+                      loading: () => const Text(
+                        'Consultando perfil ML...',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                      error: (_, _) => const Text(
+                        'Perfil ML disponible al conectarse a internet',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                      data: (summary) {
+                        if (summary == null) {
+                          return const Text(
+                            'Sin métricas remotas todavía',
+                            style: TextStyle(fontSize: 12),
+                          );
+                        }
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Señales procesadas: 👍 ${summary.totalPositiveEvents} positivas  •  👎 ${summary.totalNegativeEvents} negativas',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: isDark
+                                    ? AppColors.darkTextPrimary
+                                    : AppColors.lightTextPrimary,
+                              ),
+                            ),
+                            if (summary.topTopics.isNotEmpty) ...[
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 6,
+                                children: summary.topTopics
+                                    .map(
+                                      (topic) => Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.primaryBlue
+                                              .withValues(alpha: 0.12),
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Text(
+                                          topic,
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.primaryBlue,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            ],
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          await ref.read(seenArticlesServiceProvider).clear();
+                          ref.invalidate(feedArticlesProvider);
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Historial de noticias vistas restablecido',
+                                ),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.history_toggle_off, size: 18),
+                        label: const Text('Restablecer noticias vistas'),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 28),
+
+          // Section 8: Serverless ML Sync (Optional Gist)
           _buildSectionHeader(
             context,
             icon: Icons.hub_outlined,

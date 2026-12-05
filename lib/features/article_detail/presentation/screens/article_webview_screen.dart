@@ -4,6 +4,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/services/translation_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/share_helper.dart';
 import '../../../preferences/presentation/providers/preferences_provider.dart';
 
 class ArticleWebViewScreen extends ConsumerStatefulWidget {
@@ -163,8 +164,10 @@ class _ArticleWebViewScreenState extends ConsumerState<ArticleWebViewScreen> {
               icon: const Icon(Icons.share_outlined, size: 20),
               tooltip: 'Compartir enlace',
               onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Enlace copiado: ${widget.url}')),
+                ShareHelper.copyArticleLink(
+                  context,
+                  title: widget.title ?? _domain,
+                  url: widget.url,
                 );
               },
             ),

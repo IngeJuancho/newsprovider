@@ -33,6 +33,9 @@ void main() {
       ProviderScope(
         overrides: [
           newsRepositoryProvider.overrideWithValue(MockNewsRepository()),
+          liveTickerQuotesProvider.overrideWith(
+            (ref) async => const {'NVDA': 3.42, 'AAPL': -0.68},
+          ),
         ],
         child: const GlobalPulseApp(),
       ),

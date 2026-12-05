@@ -13,6 +13,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
   static const _keyCustomCountries = 'pref_custom_countries';
   static const _keyCustomCompanies = 'pref_custom_companies';
   static const _keyPreferredLanguage = 'pref_preferred_language';
+  static const _keyThemeMode = 'pref_theme_mode';
 
   @override
   UserPreferences build() {
@@ -38,6 +39,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
           .map((item) => EntityTag.fromJson(jsonDecode(item) as Map<String, dynamic>))
           .toList();
       final preferredLang = prefs.getString(_keyPreferredLanguage) ?? 'es';
+      final themeMode = prefs.getString(_keyThemeMode) ?? 'system';
 
       state = state.copyWith(
         selectedCountryIds: countries,
@@ -47,6 +49,7 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
         customCountries: customCountries,
         customCompanies: customCompanies,
         preferredLanguage: preferredLang,
+        themeMode: themeMode,
       );
     } catch (_) {
       // Fallback to defaults
@@ -197,6 +200,12 @@ class PreferencesNotifier extends Notifier<UserPreferences> {
     state = state.copyWith(preferredLanguage: languageCode);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyPreferredLanguage, languageCode);
+  }
+
+  Future<void> setThemeMode(String mode) async {
+    state = state.copyWith(themeMode: mode);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyThemeMode, mode);
   }
 }
 

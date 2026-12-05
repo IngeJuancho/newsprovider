@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
+import 'package:newsprovider/features/search/presentation/providers/search_provider.dart';
 import '../../../../core/services/seen_articles_service.dart';
+import '../../../../core/utils/share_helper.dart';
+import '../../domain/models/article.dart';
 import '../providers/feed_providers.dart';
 import '../providers/article_feedback_provider.dart';
 import '../widgets/ticker_bar.dart';
@@ -23,6 +26,8 @@ class FeedScreen extends ConsumerStatefulWidget {
 class _FeedScreenState extends ConsumerState<FeedScreen> {
   final ScrollController _scrollController = ScrollController();
   bool _showScrollToTop = false;
+  List<Article> _currentVisibleArticles = const [];
+  final Set<String> _sessionMarkedSeen = {};
 
   @override
   void initState() {
@@ -32,9 +37,27 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
 
   void _onScroll() {
     if (!_scrollController.hasClients) return;
-    final shouldShow = _scrollController.offset > 450;
+    final offset = _scrollController.offset;
+    final shouldShow = offset > 450;
     if (shouldShow != _showScrollToTop) {
       setState(() => _showScrollToTop = shouldShow);
+    }
+    _markVisibleItemsSeen(offset);
+  }
+
+  void _markVisibleItemsSeen(double offset) {
+    if (_currentVisibleArticles.isEmpty) return;
+    final estimatedMaxIdx =
+        ((offset / 280.0).floor() + 2).clamp(0, _currentVisibleArticles.length - 1);
+    final toMark = <String>[];
+    for (int i = 0; i <= estimatedMaxIdx; i++) {
+      final id = _currentVisibleArticles[i].id;
+      if (_sessionMarkedSeen.add(id)) {
+        toMark.add(id);
+      }
+    }
+    if (toMark.isNotEmpty) {
+      ref.read(seenArticlesServiceProvider).markSeenBatch(toMark);
     }
   }
 
@@ -186,7 +209,18 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   ),
                 ),
                 data: (articles) {
+                  final activeFilter = ref.watch(selectedCategoryFilterProvider);
                   if (articles.isEmpty) {
+                    final prefs = ref.watch(preferencesProvider);
+                    final filterLabel = prefs.allCountries
+                            .where((c) => c.id == activeFilter)
+                            .firstOrNull
+                            ?.name ??
+                        prefs.allCompanies
+                            .where((c) => c.id == activeFilter)
+                            .firstOrNull
+                            ?.name;
+
                     return Center(
                       child: Padding(
                         padding: const EdgeInsets.all(32),
@@ -205,11 +239,30 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'Prueba ajustando tus países, empresas o categorías preferidas.',
+                              filterLabel != null
+                                  ? 'No hay noticias recientes de $filterLabel en este lote. Puedes buscarlo en vivo en la web.'
+                                  : 'Prueba ajustando tus países, empresas o categorías preferidas.',
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodySmall,
                             ),
                             const SizedBox(height: 16),
+                            if (filterLabel != null) ...[
+                              ElevatedButton.icon(
+                                onPressed: () {
+                                  ref
+                                      .read(searchQueryProvider.notifier)
+                                      .updateQuery(filterLabel);
+                                  context.go('/search');
+                                },
+                                icon: const Icon(Icons.search, size: 18),
+                                label: Text('Buscar en vivo "$filterLabel"'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.primaryBlue,
+                                  foregroundColor: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                            ],
                             OutlinedButton(
                               onPressed: () => context.push('/preferences'),
                               child: const Text('Ajustar Preferencias'),
@@ -224,6 +277,15 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   final visibleArticles = articles
                       .where((a) => feedbackMap[a.id] != 'dislike')
                       .toList();
+
+                  _currentVisibleArticles = visibleArticles;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) {
+                      _markVisibleItemsSeen(
+                        _scrollController.hasClients ? _scrollController.offset : 0.0,
+                      );
+                    }
+                  });
 
                   if (visibleArticles.isEmpty) {
                     return Center(
@@ -254,9 +316,6 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                         itemCount: 1 + otherArticles.length,
                         itemBuilder: (context, index) {
                           if (index == 0) {
-                            ref
-                                .read(seenArticlesServiceProvider)
-                                .markSeen(heroArticle.id);
                             final heroFb = feedbackMap[heroArticle.id];
                             return HeroArticleCard(
                               article: heroArticle.copyWith(
@@ -315,9 +374,6 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                           }
 
                           final rawArticle = otherArticles[index - 1];
-                          ref
-                              .read(seenArticlesServiceProvider)
-                              .markSeen(rawArticle.id);
                           final article = rawArticle.copyWith(
                             isBookmarked: bookmarkedIds.contains(rawArticle.id),
                           );
@@ -377,12 +433,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                                   .toggleBookmark(article);
                             },
                             onShare: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content:
-                                      Text('Enlace copiado: ${article.url}'),
-                                  duration: const Duration(seconds: 2),
-                                ),
+                              ShareHelper.copyArticleLink(
+                                context,
+                                title: article.title,
+                                url: article.url,
                               );
                             },
                           );

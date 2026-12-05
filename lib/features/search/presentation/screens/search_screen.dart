@@ -8,6 +8,7 @@ import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks
 import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/theme/app_colors.dart';
+import 'package:newsprovider/core/utils/share_helper.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
@@ -43,6 +44,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<String>(searchQueryProvider, (prev, next) {
+      if (_controller.text != next) {
+        _controller.text = next;
+      }
+    });
     final searchResultsAsync = ref.watch(searchResultsProvider);
     final currentQuery = ref.watch(searchQueryProvider);
     final preferences = ref.watch(preferencesProvider);
@@ -324,8 +330,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         await ref.read(bookmarksProvider.notifier).toggleBookmark(article);
                       },
                       onShare: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Enlace copiado: ${article.url}')),
+                        ShareHelper.copyArticleLink(
+                          context,
+                          title: article.title,
+                          url: article.url,
                         );
                       },
                     );

@@ -14,6 +14,7 @@ import '../../../feed/presentation/widgets/entity_badge.dart';
 import '../../../feed/presentation/widgets/article_image_banner.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/date_formatter.dart';
+import '../../../../core/utils/share_helper.dart';
 
 class ArticleDetailScreen extends ConsumerStatefulWidget {
   final String articleId;
@@ -179,8 +180,10 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                     icon: const Icon(Icons.share_outlined),
                     tooltip: 'Compartir enlace',
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Enlace copiado: ${article.url}')),
+                      ShareHelper.copyArticleLink(
+                        context,
+                        title: article.title,
+                        url: article.url,
                       );
                     },
                   ),

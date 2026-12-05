@@ -10,6 +10,7 @@ class UserPreferences {
   final List<EntityTag> customCountries;
   final List<EntityTag> customCompanies;
   final String preferredLanguage; // 'es', 'en', 'pt', 'fr', 'de'
+  final String themeMode; // 'system', 'light', 'dark'
 
   const UserPreferences({
     this.selectedCountryIds = const {'us', 'mx', 'de'},
@@ -19,6 +20,7 @@ class UserPreferences {
     this.customCountries = const [],
     this.customCompanies = const [],
     this.preferredLanguage = 'es',
+    this.themeMode = 'system',
   });
 
   static const Map<String, String> supportedLanguages = {
@@ -37,6 +39,7 @@ class UserPreferences {
     List<EntityTag>? customCountries,
     List<EntityTag>? customCompanies,
     String? preferredLanguage,
+    String? themeMode,
   }) {
     return UserPreferences(
       selectedCountryIds: selectedCountryIds ?? this.selectedCountryIds,
@@ -46,6 +49,7 @@ class UserPreferences {
       customCountries: customCountries ?? this.customCountries,
       customCompanies: customCompanies ?? this.customCompanies,
       preferredLanguage: preferredLanguage ?? this.preferredLanguage,
+      themeMode: themeMode ?? this.themeMode,
     );
   }
 

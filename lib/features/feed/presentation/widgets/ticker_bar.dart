@@ -12,6 +12,7 @@ class TickerBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final preferences = ref.watch(preferencesProvider);
     final activeFilter = ref.watch(selectedCategoryFilterProvider);
+    final liveQuotes = ref.watch(liveTickerQuotesProvider).value ?? {};
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Filter companies followed by user (default + custom added)
@@ -49,7 +50,11 @@ class TickerBar extends ConsumerWidget {
         ),
         itemBuilder: (context, index) {
           final company = followedCompanies[index];
-          final isPos = company.isPositiveChange;
+          final livePct = company.symbol != null
+              ? liveQuotes[company.symbol]
+              : null;
+          final pct = livePct ?? company.marketChangePercent ?? 0.0;
+          final isPos = pct >= 0;
           final changeColor = isPos ? AppColors.marketGain : AppColors.marketLoss;
           final isActive = activeFilter == company.id;
 
@@ -84,7 +89,7 @@ class TickerBar extends ConsumerWidget {
               ),
               child: Center(
                 child: Semantics(
-                  label: '${company.name}, ${company.symbol}, ${isPos ? "sube" : "baja"} ${company.marketChangePercent}%',
+                  label: '${company.name}, ${company.symbol}, ${isPos ? "sube" : "baja"} ${pct.toStringAsFixed(2)}%',
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -104,7 +109,7 @@ class TickerBar extends ConsumerWidget {
                         size: 16,
                       ),
                       Text(
-                        '${isPos ? '+' : ''}${company.marketChangePercent?.toStringAsFixed(2)}%',
+                        '${isPos ? '+' : ''}${pct.toStringAsFixed(2)}%',
                         style: AppTypography.tickerStyle(
                           isDark: isDark,
                           fontSize: 11,

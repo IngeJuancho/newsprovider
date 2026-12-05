@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
 import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
 import 'package:newsprovider/core/theme/app_colors.dart';
+import 'package:newsprovider/core/utils/share_helper.dart';
 
 class BookmarksScreen extends ConsumerWidget {
   const BookmarksScreen({super.key});
@@ -105,8 +106,10 @@ class BookmarksScreen extends ConsumerWidget {
                     }
                   },
                   onShare: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Enlace copiado: ${article.url}')),
+                    ShareHelper.copyArticleLink(
+                      context,
+                      title: article.title,
+                      url: article.url,
                     );
                   },
                 );
