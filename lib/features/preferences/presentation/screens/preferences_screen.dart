@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:newsprovider/core/network/company_lookup_service.dart';
 import 'package:newsprovider/core/services/seen_articles_service.dart';
-import 'package:newsprovider/core/utils/country_flag_service.dart';
-import 'package:newsprovider/features/feed/domain/models/entity_tag.dart';
-import 'package:newsprovider/features/preferences/domain/models/user_preferences.dart';
-import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
-import 'package:newsprovider/features/feed/presentation/providers/feed_providers.dart';
 import 'package:newsprovider/core/theme/app_colors.dart';
 import 'package:newsprovider/core/theme/app_typography.dart';
+import 'package:newsprovider/core/utils/country_flag_service.dart';
+import 'package:newsprovider/features/feed/domain/models/entity_tag.dart';
+import 'package:newsprovider/features/feed/presentation/providers/feed_providers.dart';
+import 'package:newsprovider/features/preferences/domain/models/user_preferences.dart';
+import 'package:newsprovider/features/preferences/presentation/providers/preferences_provider.dart';
 
 class PreferencesScreen extends ConsumerStatefulWidget {
   const PreferencesScreen({super.key});
@@ -19,204 +19,82 @@ class PreferencesScreen extends ConsumerStatefulWidget {
 }
 
 class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
-  final TextEditingController _countryController = TextEditingController();
-  final TextEditingController _companyController = TextEditingController();
-
   final CompanyLookupService _companyLookupService = CompanyLookupService();
 
-  String _countrySearchQuery = '';
-  String _companySearchQuery = '';
-
-  List<CountryData> _countrySuggestions = [];
-  List<CompanyLookupResult> _companySuggestions = [];
-  bool _isLoadingCompanies = false;
-  Timer? _companyDebounce;
-
-  @override
-  void dispose() {
-    _countryController.dispose();
-    _companyController.dispose();
-    _companyDebounce?.cancel();
-    super.dispose();
-  }
-
-  void _onCountryQueryChanged(String val) {
-    setState(() {
-      _countrySearchQuery = val;
-      _countrySuggestions = val.trim().isEmpty ? [] : CountryFlagService.search(val);
-    });
-  }
-
-  void _onCompanyQueryChanged(String val) {
-    setState(() => _companySearchQuery = val);
-    _companyDebounce?.cancel();
-
-    if (val.trim().isEmpty) {
-      setState(() {
-        _companySuggestions = [];
-        _isLoadingCompanies = false;
-      });
-      return;
-    }
-
-    // Immediate offline search
-    final offlineMatches = _companyLookupService.searchOffline(val);
-    setState(() {
-      _companySuggestions = offlineMatches;
-      _isLoadingCompanies = true;
-    });
-
-    // Debounced live API search
-    _companyDebounce = Timer(const Duration(milliseconds: 350), () async {
-      final liveResults = await _companyLookupService.searchLive(val);
-      if (mounted && _companySearchQuery == val) {
-        setState(() {
-          _companySuggestions = liveResults;
-          _isLoadingCompanies = false;
-        });
-      }
-    });
-  }
-
-  void _onAddCountryFromData(CountryData country) async {
-    final countryTag = EntityTag(
+  Future<void> _addCountryFromData(CountryData country) async {
+    final tag = EntityTag(
       id: country.code.toLowerCase(),
       name: country.name,
       type: EntityType.country,
       icon: country.flag,
     );
-
-    final notifier = ref.read(preferencesProvider.notifier);
-    await notifier.addCountry(countryTag);
+    await ref.read(preferencesProvider.notifier).addCountry(tag);
     ref.invalidate(feedArticlesProvider);
-
-    _countryController.clear();
-    setState(() {
-      _countrySearchQuery = '';
-      _countrySuggestions = [];
-    });
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${country.flag} ${country.name} agregado a tus intereses'),
-          duration: const Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
+    _showFeedback('${country.flag} ${country.name} agregado a tu feed');
   }
 
-  void _onAddCountry(String rawName) async {
+  Future<void> _addCustomCountry(String rawName) async {
     final name = rawName.trim();
     if (name.isEmpty) return;
 
-    // Check in CountryFlagService first
     final found = CountryFlagService.find(name);
     if (found != null) {
-      _onAddCountryFromData(found);
+      await _addCountryFromData(found);
       return;
     }
 
-    // Fallback if not found in list (e.g. ISO code typed directly)
     final flag = name.length == 2 ? CountryFlagService.flagFromCode(name) : '🌍';
-    final countryTag = EntityTag(
+    final tag = EntityTag(
       id: name.toLowerCase().replaceAll(' ', '_'),
       name: name[0].toUpperCase() + (name.length > 1 ? name.substring(1) : ''),
       type: EntityType.country,
       icon: flag,
     );
-
-    final notifier = ref.read(preferencesProvider.notifier);
-    await notifier.addCountry(countryTag);
+    await ref.read(preferencesProvider.notifier).addCountry(tag);
     ref.invalidate(feedArticlesProvider);
-
-    _countryController.clear();
-    setState(() {
-      _countrySearchQuery = '';
-      _countrySuggestions = [];
-    });
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${countryTag.icon ?? "🌍"} ${countryTag.name} agregado a tus intereses'),
-          duration: const Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
+    _showFeedback('${tag.icon ?? "🌍"} ${tag.name} agregado a tu feed');
   }
 
-  void _onAddCompanyFromResult(CompanyLookupResult result) async {
+  Future<void> _addCompanyFromResult(CompanyLookupResult result) async {
     final tag = result.toEntityTag();
-
-    final notifier = ref.read(preferencesProvider.notifier);
-    await notifier.addCompany(tag);
+    await ref.read(preferencesProvider.notifier).addCompany(tag);
     ref.invalidate(feedArticlesProvider);
-
-    _companyController.clear();
-    setState(() {
-      _companySearchQuery = '';
-      _companySuggestions = [];
-    });
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${tag.name} (${tag.symbol ?? ""}) agregada a tus empresas seguidas'),
-          duration: const Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
+    _showFeedback('${tag.name} (${tag.symbol ?? ""}) agregada');
   }
 
-  void _onAddCompany(String rawName) async {
+  Future<void> _addCustomCompany(String rawName) async {
     final name = rawName.trim();
     if (name.isEmpty) return;
 
-    // If there is an active top suggestion, pick that
-    if (_companySuggestions.isNotEmpty) {
-      _onAddCompanyFromResult(_companySuggestions.first);
-      return;
-    }
-
-    // Try finding in offline catalog
     final offline = _companyLookupService.searchOffline(name);
     if (offline.isNotEmpty) {
-      _onAddCompanyFromResult(offline.first);
+      await _addCompanyFromResult(offline.first);
       return;
     }
 
     final symbol = name.length <= 5 ? name.toUpperCase() : null;
-    final companyTag = EntityTag(
+    final tag = EntityTag(
       id: name.toLowerCase().replaceAll(' ', '_'),
       name: name[0].toUpperCase() + (name.length > 1 ? name.substring(1) : ''),
       symbol: symbol,
       type: EntityType.company,
       marketChangePercent: 0.0,
     );
-
-    final notifier = ref.read(preferencesProvider.notifier);
-    await notifier.addCompany(companyTag);
+    await ref.read(preferencesProvider.notifier).addCompany(tag);
     ref.invalidate(feedArticlesProvider);
+    _showFeedback('${tag.name} agregada a tus empresas seguidas');
+  }
 
-    _companyController.clear();
-    setState(() {
-      _companySearchQuery = '';
-      _companySuggestions = [];
-    });
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${companyTag.name} agregada a tus empresas seguidas'),
-          duration: const Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
+  void _showFeedback(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -226,980 +104,1069 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Preferencias de Feed'),
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Preferencias'),
+          bottom: TabBar(
+            labelColor: AppColors.primaryBlue,
+            unselectedLabelColor:
+                isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+            indicatorColor: AppColors.primaryBlue,
+            indicatorWeight: 2.5,
+            labelStyle:
+                const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+            unselectedLabelStyle:
+                const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+            tabs: const [
+              Tab(text: 'Intereses'),
+              Tab(text: 'Apariencia'),
+              Tab(text: 'Motor ML'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            _buildInterestsTab(context, preferences, notifier, isDark),
+            _buildAppearanceTab(context, preferences, notifier, isDark),
+            _buildMlTab(context, isDark),
+          ],
+        ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        children: [
-          // Informational Card
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.darkSurface : const Color(0xFFF1F5F9),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                width: 1,
-              ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.auto_awesome, color: AppColors.primaryBlue, size: 24),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Feed Personalizado Global',
-                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // TAB 1: Intereses (solo elementos activos + BottomSheet para agregar)
+  // ---------------------------------------------------------------------------
+  Widget _buildInterestsTab(
+    BuildContext context,
+    UserPreferences preferences,
+    PreferencesNotifier notifier,
+    bool isDark,
+  ) {
+    final activeCountries = preferences.allCountries
+        .where((c) => preferences.selectedCountryIds.contains(c.id))
+        .toList();
+    final activeCompanies = preferences.allCompanies
+        .where((c) => preferences.followedCompanyIds.contains(c.id))
+        .toList();
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+      children: [
+        _PreferenceSectionCard(
+          isDark: isDark,
+          icon: Icons.public_rounded,
+          title: 'Países (${activeCountries.length})',
+          actionLabel: '+ Agregar',
+          onAction: () => _openCountryPickerSheet(context, preferences),
+          child: activeCountries.isEmpty
+              ? _buildEmptyHint(
+                  'Sin países seleccionados. Toca "+ Agregar" para elegir.',
+                  isDark,
+                )
+              : Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: activeCountries.map((country) {
+                    final isCustom =
+                        preferences.customCountries.any((c) => c.id == country.id);
+                    return InputChip(
+                      avatar: Text(
+                        country.icon ?? '🌍',
+                        style: const TextStyle(fontSize: 14),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Busca y añade cualquier país del mundo con su bandera oficial o cualquier empresa global con su ticker bursátil. Las noticias se priorizarán automáticamente.',
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Section 1: Countries
-          _buildSectionHeader(
-            context,
-            icon: Icons.public,
-            title: 'Países de Interés',
-            subtitle: 'Buscador global de países con banderas y códigos oficiales',
-          ),
-          const SizedBox(height: 12),
-
-          // Search & Add Bar for Countries
-          _buildSearchAndAddBar(
-            controller: _countryController,
-            hintText: 'Buscar país (ej. Colombia, España, Japón, Alemania...)',
-            onChanged: _onCountryQueryChanged,
-            onAdd: () => _onAddCountry(_countryController.text),
-            isDark: isDark,
-          ),
-
-          // Real-time Suggestions for Countries
-          if (_countrySearchQuery.isNotEmpty)
-            _buildCountrySuggestionsCard(isDark, preferences),
-
-          const SizedBox(height: 12),
-
-          // Country Chips List
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: preferences.allCountries.map((country) {
-              final isSelected = preferences.selectedCountryIds.contains(country.id);
-              final isCustom = preferences.customCountries.any((c) => c.id == country.id);
-
-              return FilterChip(
-                selected: isSelected,
-                showCheckmark: false,
-                avatar: Text(country.icon ?? '🌍', style: const TextStyle(fontSize: 14)),
-                label: Text(country.name),
-                labelStyle: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary),
-                ),
-                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
-                selectedColor: AppColors.primaryBlue,
-                side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryBlue
-                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                  width: 1,
-                ),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                onSelected: (_) async {
-                  await notifier.toggleCountry(country.id);
-                  ref.invalidate(feedArticlesProvider);
-                },
-                deleteIcon: isCustom ? const Icon(Icons.close, size: 14) : null,
-                onDeleted: isCustom
-                    ? () async {
-                        await notifier.removeCustomCountry(country.id);
-                        ref.invalidate(feedArticlesProvider);
-                      }
-                    : null,
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 28),
-
-          // Section 2: Companies
-          _buildSectionHeader(
-            context,
-            icon: Icons.business_outlined,
-            title: 'Empresas y Tickers Bursátiles',
-            subtitle: 'Buscador en tiempo real de empresas y acciones mundiales',
-          ),
-          const SizedBox(height: 12),
-
-          // Search & Add Bar for Companies
-          _buildSearchAndAddBar(
-            controller: _companyController,
-            hintText: 'Buscar empresa o ticker (ej. Ferrari, Toyota, Intel...)',
-            onChanged: _onCompanyQueryChanged,
-            onAdd: () => _onAddCompany(_companyController.text),
-            isDark: isDark,
-            isLoading: _isLoadingCompanies,
-          ),
-
-          // Real-time Suggestions for Companies
-          if (_companySearchQuery.isNotEmpty)
-            _buildCompanySuggestionsCard(isDark, preferences),
-
-          const SizedBox(height: 12),
-
-          // Company Chips List
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: preferences.allCompanies.map((company) {
-              final isSelected = preferences.followedCompanyIds.contains(company.id);
-              final isCustom = preferences.customCompanies.any((c) => c.id == company.id);
-
-              return FilterChip(
-                selected: isSelected,
-                showCheckmark: false,
-                label: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (company.symbol != null) ...[
-                      Text(
-                        company.symbol!,
-                        style: AppTypography.tickerStyle(
-                          isDark: isDark,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: isSelected ? Colors.white : null,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                    ],
-                    Text(
-                      company.name,
-                      style: TextStyle(
+                      label: Text(country.name),
+                      labelStyle: TextStyle(
                         fontSize: 12,
-                        color: isSelected
-                            ? Colors.white.withValues(alpha: 0.9)
-                            : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
+                        fontWeight: FontWeight.w600,
+                        color: isDark
+                            ? AppColors.darkTextPrimary
+                            : AppColors.lightTextPrimary,
                       ),
-                    ),
-                  ],
-                ),
-                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
-                selectedColor: AppColors.primaryBlue,
-                side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryBlue
-                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                  width: 1,
-                ),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                onSelected: (_) async {
-                  await notifier.toggleCompany(company.id);
-                  ref.invalidate(feedArticlesProvider);
-                },
-                deleteIcon: isCustom ? const Icon(Icons.close, size: 14) : null,
-                onDeleted: isCustom
-                    ? () async {
-                        await notifier.removeCustomCompany(company.id);
+                      backgroundColor: isDark
+                          ? AppColors.darkSurface
+                          : const Color(0xFFF8FAFC),
+                      side: BorderSide(
+                        color: AppColors.primaryBlue.withValues(alpha: 0.45),
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      deleteIcon: const Icon(Icons.close, size: 15),
+                      onDeleted: () async {
+                        if (isCustom) {
+                          await notifier.removeCustomCountry(country.id);
+                        } else {
+                          await notifier.toggleCountry(country.id);
+                        }
                         ref.invalidate(feedArticlesProvider);
-                      }
-                    : null,
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 28),
-
-          // Section 3: Organizations
-          _buildSectionHeader(
-            context,
-            icon: Icons.account_balance_outlined,
-            title: 'Organismos e Instituciones',
-            subtitle: 'Bancos centrales, foros multilaterales y cárteles globales',
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: UserPreferences.availableOrganizations.map((org) {
-              final isSelected = preferences.followedOrganizationIds.contains(org.id);
-              return FilterChip(
-                selected: isSelected,
-                showCheckmark: false,
-                avatar: Text(org.icon ?? '🏛️', style: const TextStyle(fontSize: 14)),
-                label: Text(org.name),
-                labelStyle: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary),
+                      },
+                    );
+                  }).toList(),
                 ),
-                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
-                selectedColor: AppColors.primaryBlue,
-                side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryBlue
-                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                  width: 1,
+        ),
+        const SizedBox(height: 14),
+        _PreferenceSectionCard(
+          isDark: isDark,
+          icon: Icons.trending_up_rounded,
+          title: 'Empresas y Tickers (${activeCompanies.length})',
+          actionLabel: '+ Agregar',
+          onAction: () => _openCompanyPickerSheet(context, preferences),
+          child: activeCompanies.isEmpty
+              ? _buildEmptyHint(
+                  'Sin empresas seguidas. Toca "+ Agregar" para buscar.',
+                  isDark,
+                )
+              : Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: activeCompanies.map((company) {
+                    final isCustom =
+                        preferences.customCompanies.any((c) => c.id == company.id);
+                    return InputChip(
+                      label: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (company.symbol != null) ...[
+                            Text(
+                              company.symbol!,
+                              style: AppTypography.tickerStyle(
+                                isDark: isDark,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primaryBlue,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Text(
+                            company.name,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: isDark
+                                  ? AppColors.darkTextPrimary
+                                  : AppColors.lightTextPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                      backgroundColor: isDark
+                          ? AppColors.darkSurface
+                          : const Color(0xFFF8FAFC),
+                      side: BorderSide(
+                        color: AppColors.primaryBlue.withValues(alpha: 0.45),
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      deleteIcon: const Icon(Icons.close, size: 15),
+                      onDeleted: () async {
+                        if (isCustom) {
+                          await notifier.removeCustomCompany(company.id);
+                        } else {
+                          await notifier.toggleCompany(company.id);
+                        }
+                        ref.invalidate(feedArticlesProvider);
+                      },
+                    );
+                  }).toList(),
                 ),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                onSelected: (_) async {
-                  await notifier.toggleOrganization(org.id);
-                  ref.invalidate(feedArticlesProvider);
-                },
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 28),
-
-          // Section 4: Categories
-          _buildSectionHeader(
-            context,
-            icon: Icons.category_outlined,
-            title: 'Categorías Principales',
-            subtitle: 'Áreas de interés temático para priorizar noticias',
-          ),
-          const SizedBox(height: 12),
-          Wrap(
+        ),
+        const SizedBox(height: 14),
+        _PreferenceSectionCard(
+          isDark: isDark,
+          icon: Icons.category_outlined,
+          title: 'Categorías (${preferences.selectedCategoryIds.length})',
+          child: Wrap(
             spacing: 8,
             runSpacing: 8,
             children: UserPreferences.availableCategories.map((cat) {
-              final isSelected = preferences.selectedCategoryIds.contains(cat.id);
-              return FilterChip(
-                selected: isSelected,
-                showCheckmark: false,
-                avatar: Text(cat.icon ?? '📌', style: const TextStyle(fontSize: 14)),
-                label: Text(cat.name),
-                labelStyle: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary),
-                ),
-                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
-                selectedColor: AppColors.primaryBlue,
-                side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryBlue
-                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                  width: 1,
-                ),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                onSelected: (_) async {
+              final isSelected =
+                  preferences.selectedCategoryIds.contains(cat.id);
+              return _buildCompactFilterChip(
+                label: cat.name,
+                iconText: cat.icon ?? '📌',
+                isSelected: isSelected,
+                isDark: isDark,
+                onTap: () async {
                   await notifier.toggleCategory(cat.id);
                   ref.invalidate(feedArticlesProvider);
                 },
               );
             }).toList(),
           ),
-          const SizedBox(height: 28),
-
-          // Section 5: Preferred Reading Language
-          _buildSectionHeader(
-            context,
-            icon: Icons.translate_rounded,
-            title: 'Idioma de Lectura Preferido',
-            subtitle:
-                'Si una noticia está en otro idioma, la app lo detectará y te preguntará si deseas traducirla',
-          ),
-          const SizedBox(height: 12),
-          Wrap(
+        ),
+        const SizedBox(height: 14),
+        _PreferenceSectionCard(
+          isDark: isDark,
+          icon: Icons.account_balance_outlined,
+          title:
+              'Organismos (${preferences.followedOrganizationIds.length})',
+          child: Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: UserPreferences.supportedLanguages.entries.map((entry) {
-              final isSelected = preferences.preferredLanguage == entry.key;
-              return ChoiceChip(
-                selected: isSelected,
-                label: Text(entry.value),
-                labelStyle: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark
-                          ? AppColors.darkTextPrimary
-                          : AppColors.lightTextPrimary),
-                ),
-                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
-                selectedColor: AppColors.primaryBlue,
-                side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryBlue
-                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                  width: 1,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                onSelected: (_) async {
-                  await notifier.setPreferredLanguage(entry.key);
+            children: UserPreferences.availableOrganizations.map((org) {
+              final isSelected =
+                  preferences.followedOrganizationIds.contains(org.id);
+              return _buildCompactFilterChip(
+                label: org.name,
+                iconText: org.icon ?? '🏛️',
+                isSelected: isSelected,
+                isDark: isDark,
+                onTap: () async {
+                  await notifier.toggleOrganization(org.id);
+                  ref.invalidate(feedArticlesProvider);
                 },
               );
             }).toList(),
           ),
-          const SizedBox(height: 28),
+        ),
+      ],
+    );
+  }
 
-          // Section 6: Appearance (Theme Mode)
-          _buildSectionHeader(
-            context,
-            icon: Icons.palette_outlined,
-            title: 'Apariencia Visual',
-            subtitle: 'Elige entre modo claro, oscuro OLED o automático del sistema',
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: const [
-              ('system', '📱 Sistema'),
-              ('light', '☀️ Claro'),
-              ('dark', '🌙 Oscuro'),
-            ].map((item) {
-              final isSelected = preferences.themeMode == item.$1;
-              return ChoiceChip(
-                selected: isSelected,
-                label: Text(item.$2),
-                labelStyle: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected
-                      ? Colors.white
-                      : (isDark
-                          ? AppColors.darkTextPrimary
-                          : AppColors.lightTextPrimary),
-                ),
-                backgroundColor: isDark ? AppColors.darkCard : Colors.white,
-                selectedColor: AppColors.primaryBlue,
-                side: BorderSide(
-                  color: isSelected
-                      ? AppColors.primaryBlue
-                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                  width: 1,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                onSelected: (_) async {
-                  await notifier.setThemeMode(item.$1);
-                },
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 28),
+  // ---------------------------------------------------------------------------
+  // TAB 2: Apariencia e Idioma (filas compactas estilo Settings)
+  // ---------------------------------------------------------------------------
+  Widget _buildAppearanceTab(
+    BuildContext context,
+    UserPreferences preferences,
+    PreferencesNotifier notifier,
+    bool isDark,
+  ) {
+    final currentLangLabel =
+        UserPreferences.supportedLanguages[preferences.preferredLanguage] ??
+            preferences.preferredLanguage.toUpperCase();
 
-          // Section 7: ML Profile & Seen History
-          _buildSectionHeader(
-            context,
-            icon: Icons.psychology_outlined,
-            title: 'Perfil ML e Historial de Lectura',
-            subtitle: 'Lo que el algoritmo ha aprendido y control de noticias vistas',
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+      children: [
+        Material(
+          color: isDark ? AppColors.darkCard : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(
+              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            ),
           ),
-          const SizedBox(height: 12),
-          Consumer(
-            builder: (context, ref, _) {
-              final profileAsync = ref.watch(mlProfileSummaryProvider);
-              return Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: isDark ? AppColors.darkCard : Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                  ),
-                ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    profileAsync.when(
-                      loading: () => const Text(
-                        'Consultando perfil ML...',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      error: (_, _) => const Text(
-                        'Perfil ML disponible al conectarse a internet',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      data: (summary) {
-                        if (summary == null) {
-                          return const Text(
-                            'Sin métricas remotas todavía',
-                            style: TextStyle(fontSize: 12),
-                          );
-                        }
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Señales procesadas: 👍 ${summary.totalPositiveEvents} positivas  •  👎 ${summary.totalNegativeEvents} negativas',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: isDark
-                                    ? AppColors.darkTextPrimary
-                                    : AppColors.lightTextPrimary,
-                              ),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.palette_outlined,
+                          size: 20,
+                          color: AppColors.primaryBlue,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'Tema visual',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: isDark
+                                  ? AppColors.darkTextPrimary
+                                  : AppColors.lightTextPrimary,
                             ),
-                            if (summary.topTopics.isNotEmpty) ...[
-                              const SizedBox(height: 8),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: summary.topTopics
-                                    .map(
-                                      (topic) => Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 4,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primaryBlue
-                                              .withValues(alpha: 0.12),
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                        child: Text(
-                                          topic,
-                                          style: const TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.primaryBlue,
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                    .toList(),
-                              ),
-                            ],
-                          ],
-                        );
-                      },
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () async {
-                          await ref.read(seenArticlesServiceProvider).clear();
-                          ref.invalidate(feedArticlesProvider);
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Historial de noticias vistas restablecido',
-                                ),
-                                behavior: SnackBarBehavior.floating,
-                              ),
-                            );
+                      child: SegmentedButton<String>(
+                        segments: const [
+                          ButtonSegment(
+                            value: 'system',
+                            label: Text('Sistema'),
+                            icon: Icon(Icons.phone_android_rounded, size: 16),
+                          ),
+                          ButtonSegment(
+                            value: 'light',
+                            label: Text('Claro'),
+                            icon: Icon(Icons.light_mode_rounded, size: 16),
+                          ),
+                          ButtonSegment(
+                            value: 'dark',
+                            label: Text('Oscuro'),
+                            icon: Icon(Icons.dark_mode_rounded, size: 16),
+                          ),
+                        ],
+                        selected: {preferences.themeMode},
+                        onSelectionChanged: (selection) {
+                          if (selection.isNotEmpty) {
+                            notifier.setThemeMode(selection.first);
                           }
                         },
-                        icon: const Icon(Icons.history_toggle_off, size: 18),
-                        label: const Text('Restablecer noticias vistas'),
                       ),
                     ),
                   ],
                 ),
+              ),
+              Divider(
+                height: 1,
+                color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+              ),
+              ListTile(
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                leading: const Icon(
+                  Icons.translate_rounded,
+                  size: 20,
+                  color: AppColors.primaryBlue,
+                ),
+                title: const Text(
+                  'Idioma de lectura',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text(
+                  'Ofrece traducir noticias en otro idioma',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: isDark
+                        ? AppColors.darkTextMuted
+                        : AppColors.lightTextMuted,
+                  ),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      currentLangLabel,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryBlue,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: isDark
+                          ? AppColors.darkTextMuted
+                          : AppColors.lightTextMuted,
+                    ),
+                  ],
+                ),
+                onTap: () => _openLanguagePickerSheet(context, preferences),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // TAB 3: Motor ML (Perfil aprendido + control de historial)
+  // ---------------------------------------------------------------------------
+  Widget _buildMlTab(BuildContext context, bool isDark) {
+    final profileAsync = ref.watch(mlProfileSummaryProvider);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+      children: [
+        _PreferenceSectionCard(
+          isDark: isDark,
+          icon: Icons.psychology_outlined,
+          title: 'Aprendizaje del Algoritmo',
+          child: profileAsync.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                'Consultando perfil ML...',
+                style: TextStyle(fontSize: 12),
+              ),
+            ),
+            error: (_, _) => const Text(
+              'Perfil ML disponible al conectarse a internet',
+              style: TextStyle(fontSize: 12),
+            ),
+            data: (summary) {
+              if (summary == null) {
+                return const Text(
+                  'Sin métricas remotas todavía',
+                  style: TextStyle(fontSize: 12),
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _MlMetricTile(
+                          isDark: isDark,
+                          label: 'Señales positivas',
+                          value: '${summary.totalPositiveEvents}',
+                          icon: Icons.thumb_up_alt_outlined,
+                          color: AppColors.marketGain,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _MlMetricTile(
+                          isDark: isDark,
+                          label: 'Señales negativas',
+                          value: '${summary.totalNegativeEvents}',
+                          icon: Icons.thumb_down_alt_outlined,
+                          color: AppColors.marketLoss,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (summary.topTopics.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      'Temas principales aprendidos',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.lightTextSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: summary.topTopics
+                          .map(
+                            (topic) => Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color:
+                                    AppColors.primaryBlue.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                topic,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primaryBlue,
+                                ),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ],
+                ],
               );
             },
           ),
-          const SizedBox(height: 48),
+        ),
+        const SizedBox(height: 14),
+        Material(
+          color: isDark ? AppColors.darkCard : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(
+              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            leading: const Icon(
+              Icons.history_toggle_off_rounded,
+              size: 20,
+              color: AppColors.primaryBlue,
+            ),
+            title: const Text(
+              'Restablecer noticias vistas',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            ),
+            subtitle: Text(
+              'Vuelve a mostrar arriba las noticias que ya leíste',
+              style: TextStyle(
+                fontSize: 12,
+                color:
+                    isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+              ),
+            ),
+            trailing: Icon(
+              Icons.chevron_right_rounded,
+              color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+            ),
+            onTap: () async {
+              await ref.read(seenArticlesServiceProvider).clear();
+              ref.invalidate(feedArticlesProvider);
+              _showFeedback('Historial de noticias vistas restablecido');
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // BottomSheets limpios para agregar Países, Empresas o elegir Idioma
+  // ---------------------------------------------------------------------------
+  void _openCountryPickerSheet(
+    BuildContext context,
+    UserPreferences preferences,
+  ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final controller = TextEditingController();
+    var query = '';
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: isDark ? AppColors.darkCard : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetCtx) {
+        return StatefulBuilder(
+          builder: (sheetCtx, setSheetState) {
+            final currentPrefs = ref.watch(preferencesProvider);
+            final results = query.trim().isEmpty
+                ? CountryFlagService.worldCountries
+                    .where(
+                      (c) => !currentPrefs.selectedCountryIds
+                          .contains(c.code.toLowerCase()),
+                    )
+                    .take(15)
+                    .toList()
+                : CountryFlagService.search(query).take(15).toList();
+
+            return Padding(
+              padding: EdgeInsets.fromLTRB(
+                16,
+                16,
+                16,
+                MediaQuery.of(sheetCtx).viewInsets.bottom + 16,
+              ),
+              child: SizedBox(
+                height: MediaQuery.of(sheetCtx).size.height * 0.6,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Agregar país de interés',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: controller,
+                      autofocus: true,
+                      onChanged: (val) => setSheetState(() => query = val),
+                      onSubmitted: (val) async {
+                        if (val.trim().isEmpty) return;
+                        Navigator.pop(sheetCtx);
+                        await _addCustomCountry(val);
+                      },
+                      decoration: InputDecoration(
+                        hintText: 'Buscar país (ej. Colombia, Japón, España...)',
+                        prefixIcon: const Icon(Icons.search, size: 18),
+                        isDense: true,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Expanded(
+                      child: results.isEmpty && query.trim().isNotEmpty
+                          ? Center(
+                              child: FilledButton.icon(
+                                onPressed: () async {
+                                  final q = query;
+                                  Navigator.pop(sheetCtx);
+                                  await _addCustomCountry(q);
+                                },
+                                icon: const Icon(Icons.add),
+                                label: Text('Agregar "$query"'),
+                              ),
+                            )
+                          : ListView.builder(
+                              itemCount: results.length,
+                              itemBuilder: (_, idx) {
+                                final country = results[idx];
+                                final alreadySelected = currentPrefs
+                                    .selectedCountryIds
+                                    .contains(country.code.toLowerCase());
+                                return ListTile(
+                                  dense: true,
+                                  leading: Text(
+                                    country.flag,
+                                    style: const TextStyle(fontSize: 22),
+                                  ),
+                                  title: Text(country.name),
+                                  subtitle: Text(country.code),
+                                  trailing: alreadySelected
+                                      ? const Icon(
+                                          Icons.check_circle,
+                                          color: AppColors.primaryBlue,
+                                        )
+                                      : const Icon(
+                                          Icons.add_circle_outline,
+                                          color: AppColors.primaryBlue,
+                                        ),
+                                  onTap: () async {
+                                    if (!alreadySelected) {
+                                      await _addCountryFromData(country);
+                                    }
+                                    if (sheetCtx.mounted) {
+                                      Navigator.pop(sheetCtx);
+                                    }
+                                  },
+                                );
+                              },
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    ).whenComplete(controller.dispose);
+  }
+
+  void _openCompanyPickerSheet(
+    BuildContext context,
+    UserPreferences preferences,
+  ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final controller = TextEditingController();
+    var query = '';
+    var isLoading = false;
+    Timer? debounce;
+    var suggestions = _companyLookupService.searchOffline('');
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: isDark ? AppColors.darkCard : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetCtx) {
+        return StatefulBuilder(
+          builder: (sheetCtx, setSheetState) {
+            final currentPrefs = ref.watch(preferencesProvider);
+            final displayList = query.trim().isEmpty
+                ? currentPrefs.allCompanies
+                    .where((c) => !currentPrefs.followedCompanyIds.contains(c.id))
+                    .map(
+                      (c) => CompanyLookupResult(
+                        symbol: c.symbol ?? c.id.toUpperCase(),
+                        name: c.name,
+                      ),
+                    )
+                    .toList()
+                : suggestions;
+
+            return Padding(
+              padding: EdgeInsets.fromLTRB(
+                16,
+                16,
+                16,
+                MediaQuery.of(sheetCtx).viewInsets.bottom + 16,
+              ),
+              child: SizedBox(
+                height: MediaQuery.of(sheetCtx).size.height * 0.6,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Expanded(
+                          child: Text(
+                            'Seguir empresa o ticker',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        if (isLoading)
+                          const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: controller,
+                      autofocus: true,
+                      onChanged: (val) {
+                        debounce?.cancel();
+                        final trimmed = val.trim();
+                        setSheetState(() {
+                          query = val;
+                          suggestions =
+                              _companyLookupService.searchOffline(trimmed);
+                          isLoading = trimmed.length >= 2;
+                        });
+                        if (trimmed.length >= 2) {
+                          debounce = Timer(
+                            const Duration(milliseconds: 350),
+                            () async {
+                              final live =
+                                  await _companyLookupService.searchLive(trimmed);
+                              if (!sheetCtx.mounted) return;
+                              setSheetState(() {
+                                suggestions = live;
+                                isLoading = false;
+                              });
+                            },
+                          );
+                        }
+                      },
+                      onSubmitted: (val) async {
+                        if (val.trim().isEmpty) return;
+                        Navigator.pop(sheetCtx);
+                        await _addCustomCompany(val);
+                      },
+                      decoration: InputDecoration(
+                        hintText: 'Nombre o ticker (ej. Ferrari, NVDA, TSMC...)',
+                        prefixIcon: const Icon(Icons.search, size: 18),
+                        isDense: true,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Expanded(
+                      child: displayList.isEmpty && query.trim().isNotEmpty
+                          ? Center(
+                              child: FilledButton.icon(
+                                onPressed: () async {
+                                  final q = query;
+                                  Navigator.pop(sheetCtx);
+                                  await _addCustomCompany(q);
+                                },
+                                icon: const Icon(Icons.add),
+                                label: Text('Seguir "$query"'),
+                              ),
+                            )
+                          : ListView.builder(
+                              itemCount: displayList.length,
+                              itemBuilder: (_, idx) {
+                                final company = displayList[idx];
+                                final alreadyFollowed = currentPrefs
+                                    .followedCompanyIds
+                                    .any(
+                                  (id) =>
+                                      id.toLowerCase() ==
+                                          company.symbol.toLowerCase() ||
+                                      id.toLowerCase() ==
+                                          company.toEntityTag().id,
+                                );
+                                return ListTile(
+                                  dense: true,
+                                  leading: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryBlue
+                                          .withValues(alpha: 0.12),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      company.symbol,
+                                      style: AppTypography.tickerStyle(
+                                        isDark: isDark,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primaryBlue,
+                                      ),
+                                    ),
+                                  ),
+                                  title: Text(
+                                    company.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  subtitle: company.exchange != null
+                                      ? Text(company.exchange!)
+                                      : null,
+                                  trailing: alreadyFollowed
+                                      ? const Icon(
+                                          Icons.check_circle,
+                                          color: AppColors.primaryBlue,
+                                        )
+                                      : const Icon(
+                                          Icons.add_circle_outline,
+                                          color: AppColors.primaryBlue,
+                                        ),
+                                  onTap: () async {
+                                    if (!alreadyFollowed) {
+                                      await _addCompanyFromResult(company);
+                                    }
+                                    if (sheetCtx.mounted) {
+                                      Navigator.pop(sheetCtx);
+                                    }
+                                  },
+                                );
+                              },
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    ).whenComplete(() {
+      debounce?.cancel();
+      controller.dispose();
+    });
+  }
+
+  void _openLanguagePickerSheet(
+    BuildContext context,
+    UserPreferences preferences,
+  ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: isDark ? AppColors.darkCard : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetCtx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    'Idioma de lectura preferido',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ...UserPreferences.supportedLanguages.entries.map((entry) {
+                  final selected = preferences.preferredLanguage == entry.key;
+                  return ListTile(
+                    title: Text(entry.value),
+                    trailing: selected
+                        ? const Icon(Icons.check, color: AppColors.primaryBlue)
+                        : null,
+                    onTap: () async {
+                      await ref
+                          .read(preferencesProvider.notifier)
+                          .setPreferredLanguage(entry.key);
+                      if (sheetCtx.mounted) Navigator.pop(sheetCtx);
+                    },
+                  );
+                }),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCompactFilterChip({
+    required String label,
+    required String iconText,
+    required bool isSelected,
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    return FilterChip(
+      selected: isSelected,
+      showCheckmark: false,
+      avatar: Text(iconText, style: const TextStyle(fontSize: 14)),
+      label: Text(label),
+      labelStyle: TextStyle(
+        fontSize: 12,
+        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+        color: isSelected
+            ? Colors.white
+            : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary),
+      ),
+      backgroundColor: isDark ? AppColors.darkSurface : const Color(0xFFF8FAFC),
+      selectedColor: AppColors.primaryBlue,
+      side: BorderSide(
+        color: isSelected
+            ? AppColors.primaryBlue
+            : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      onSelected: (_) => onTap(),
+    );
+  }
+
+  Widget _buildEmptyHint(String text, bool isDark) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 12,
+        color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+      ),
+    );
+  }
+}
+
+class _PreferenceSectionCard extends StatelessWidget {
+  final bool isDark;
+  final IconData icon;
+  final String title;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final Widget child;
+
+  const _PreferenceSectionCard({
+    required this.isDark,
+    required this.icon,
+    required this.title,
+    this.actionLabel,
+    this.onAction,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 18, color: AppColors.primaryBlue),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: isDark
+                        ? AppColors.darkTextPrimary
+                        : AppColors.lightTextPrimary,
+                  ),
+                ),
+              ),
+              if (actionLabel != null && onAction != null)
+                TextButton(
+                  onPressed: onAction,
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  child: Text(
+                    actionLabel!,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primaryBlue,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          child,
         ],
       ),
     );
   }
+}
 
-  Widget _buildSearchAndAddBar({
-    required TextEditingController controller,
-    required String hintText,
-    required ValueChanged<String> onChanged,
-    required VoidCallback onAdd,
-    required bool isDark,
-    bool isLoading = false,
-  }) {
-    return Row(
-      children: [
-        Expanded(
-          child: TextField(
-            controller: controller,
-            onChanged: onChanged,
-            onSubmitted: (_) => onAdd(),
-            decoration: InputDecoration(
-              hintText: hintText,
-              hintStyle: TextStyle(
-                fontSize: 12,
-                color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-              ),
-              prefixIcon: const Icon(Icons.search, size: 18),
-              suffixIcon: isLoading
-                  ? const Padding(
-                      padding: EdgeInsets.all(12.0),
-                      child: SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    )
-                  : (controller.text.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(Icons.clear, size: 16),
-                          onPressed: () {
-                            controller.clear();
-                            onChanged('');
-                          },
-                        )
-                      : null),
-              filled: true,
-              fillColor: isDark ? AppColors.darkSurface : const Color(0xFFF3F4F6),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                ),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
-                  color: AppColors.primaryBlue,
-                  width: 1.5,
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        SizedBox(
-          height: 44,
-          child: ElevatedButton.icon(
-            onPressed: onAdd,
-            icon: const Icon(Icons.add, size: 18),
-            label: const Text('Agregar'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryBlue,
-              foregroundColor: Colors.white,
-              elevation: 0,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+class _MlMetricTile extends StatelessWidget {
+  final bool isDark;
+  final String label;
+  final String value;
+  final IconData icon;
+  final Color color;
 
-  Widget _buildCountrySuggestionsCard(bool isDark, UserPreferences preferences) {
-    if (_countrySuggestions.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.darkCard : Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-              width: 0.8,
-            ),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.info_outline, size: 16, color: AppColors.primaryBlue),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'No se encontró "$_countrySearchQuery" en el catálogo. Pulsa "Agregar" para crearlo con bandera mundial.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
+  const _MlMetricTile({
+    required this.isDark,
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.color,
+  });
 
-    final displayList = _countrySuggestions.take(5).toList();
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Container(
-        decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard : Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
-              child: Row(
-                children: [
-                  const Icon(Icons.travel_explore, size: 14, color: AppColors.primaryBlue),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Coincidencias encontradas (${_countrySuggestions.length})',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(height: 1),
-            ...displayList.map((country) {
-              final isAlreadyAdded = preferences.allCountries.any(
-                (c) =>
-                    c.name.toLowerCase() == country.name.toLowerCase() ||
-                    c.id.toLowerCase() == country.code.toLowerCase(),
-              );
-              final isSelected = isAlreadyAdded &&
-                  preferences.selectedCountryIds.contains(country.code.toLowerCase());
-
-              return InkWell(
-                onTap: () => _onAddCountryFromData(country),
-                borderRadius: BorderRadius.circular(12),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  child: Row(
-                    children: [
-                      Text(
-                        country.flag,
-                        style: const TextStyle(fontSize: 22),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              country.name,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
-                              ),
-                            ),
-                            Text(
-                              'Código: ${country.code}',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (isSelected)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryBlue.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.check, size: 13, color: AppColors.primaryBlue),
-                              SizedBox(width: 4),
-                              Text(
-                                'En tu Feed',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.primaryBlue,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      else
-                        ElevatedButton(
-                          onPressed: () => _onAddCountryFromData(country),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryBlue,
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            minimumSize: const Size(0, 30),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                          ),
-                          child: const Text('Agregar', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
-                        ),
-                    ],
-                  ),
-                ),
-              );
-            }),
-          ],
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkSurface : const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
         ),
       ),
-    );
-  }
-
-  Widget _buildCompanySuggestionsCard(bool isDark, UserPreferences preferences) {
-    if (_companySuggestions.isEmpty && !_isLoadingCompanies) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.darkCard : Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-              width: 0.8,
-            ),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.info_outline, size: 16, color: AppColors.primaryBlue),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Sin coincidencias directas. Pulsa "Agregar" para seguir "$_companySearchQuery" de forma personalizada.',
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  value,
                   style: TextStyle(
-                    fontSize: 12,
-                    color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: isDark
+                        ? AppColors.darkTextPrimary
+                        : AppColors.lightTextPrimary,
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final displayList = _companySuggestions.take(5).toList();
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Container(
-        decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard : Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
-              child: Row(
-                children: [
-                  const Icon(Icons.insights, size: 14, color: AppColors.primaryBlue),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Empresas y Tickers (${_companySuggestions.length})',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
-                    ),
-                  ),
-                  if (_isLoadingCompanies) ...[
-                    const SizedBox(width: 8),
-                    const SizedBox(
-                      width: 12,
-                      height: 12,
-                      child: CircularProgressIndicator(strokeWidth: 1.8),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const Divider(height: 1),
-            ...displayList.map((company) {
-              final isAlreadyFollowed = preferences.allCompanies.any(
-                (c) =>
-                    (c.symbol != null && c.symbol!.toLowerCase() == company.symbol.toLowerCase()) ||
-                    c.id.toLowerCase() == company.symbol.toLowerCase() ||
-                    c.name.toLowerCase() == company.name.toLowerCase(),
-              );
-              final isSelected = isAlreadyFollowed &&
-                  preferences.followedCompanyIds.any(
-                    (id) =>
-                        id.toLowerCase() == company.symbol.toLowerCase() ||
-                        id.toLowerCase() == company.toEntityTag().id,
-                  );
-
-              return InkWell(
-                onTap: () => _onAddCompanyFromResult(company),
-                borderRadius: BorderRadius.circular(12),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryBlue.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(
-                            color: AppColors.primaryBlue.withValues(alpha: 0.3),
-                            width: 0.8,
-                          ),
-                        ),
-                        child: Text(
-                          company.symbol,
-                          style: AppTypography.tickerStyle(
-                            isDark: isDark,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primaryBlue,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              company.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
-                              ),
-                            ),
-                            if (company.exchange != null)
-                              Text(
-                                company.exchange!,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (isSelected)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryBlue.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.check, size: 13, color: AppColors.primaryBlue),
-                              SizedBox(width: 4),
-                              Text(
-                                'Siguiendo',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.primaryBlue,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      else
-                        ElevatedButton(
-                          onPressed: () => _onAddCompanyFromResult(company),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryBlue,
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            minimumSize: const Size(0, 30),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                          ),
-                          child: const Text('Seguir', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
-                        ),
-                    ],
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: isDark
+                        ? AppColors.darkTextMuted
+                        : AppColors.lightTextMuted,
                   ),
                 ),
-              );
-            }),
-          ],
-        ),
+              ],
+            ),
+          ),
+        ],
       ),
-    );
-  }
-
-  Widget _buildSectionHeader(
-    BuildContext context, {
-    required IconData icon,
-    required String title,
-    required String subtitle,
-  }) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(icon, size: 18, color: AppColors.primaryBlue),
-            const SizedBox(width: 8),
-            Text(
-              title,
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: TextStyle(
-            fontSize: 12,
-            color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-          ),
-        ),
-      ],
     );
   }
 }

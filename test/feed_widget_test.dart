@@ -10,6 +10,7 @@ import 'package:newsprovider/features/feed/presentation/providers/feed_providers
 import 'package:newsprovider/features/feed/data/repositories/mock_news_repository.dart';
 import 'package:newsprovider/features/feed/domain/models/article.dart';
 import 'package:newsprovider/features/article_detail/presentation/screens/article_detail_screen.dart';
+import 'package:newsprovider/features/preferences/presentation/screens/preferences_screen.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -118,5 +119,42 @@ void main() {
 
     expect(find.text('Live Search Only Headline'), findsOneWidget);
     expect(find.text('Noticia no encontrada'), findsNothing);
+  });
+
+  testWidgets('PreferencesScreen renders 3 clean tabs without overflow',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          mlProfileSummaryProvider.overrideWith((ref) async => null),
+        ],
+        child: const MaterialApp(
+          home: PreferencesScreen(),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Intereses'), findsOneWidget);
+    expect(find.text('Apariencia'), findsOneWidget);
+    expect(find.text('Motor ML'), findsOneWidget);
+
+    await tester.tap(find.text('Apariencia'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tema visual'), findsOneWidget);
+    expect(find.text('Idioma de lectura'), findsOneWidget);
+
+    await tester.tap(find.text('Motor ML'));
+    await tester.pumpAndSettle();
+    expect(find.text('Aprendizaje del Algoritmo'), findsOneWidget);
+    expect(find.text('Restablecer noticias vistas'), findsOneWidget);
   });
 }
