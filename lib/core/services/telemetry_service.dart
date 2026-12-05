@@ -23,8 +23,9 @@ class TelemetryService {
   }) : _apiClient = apiClient ?? ApiClient();
 
   String? get _effectiveWorkerSignalsUrl {
-    if (workerSignalsUrl != null && workerSignalsUrl!.trim().isNotEmpty) {
-      return workerSignalsUrl!.trim();
+    if (workerSignalsUrl != null) {
+      final trimmed = workerSignalsUrl!.trim();
+      return trimmed.isEmpty ? null : trimmed;
     }
     return BackendConfig.isWorkerConfigured ? BackendConfig.workerSignalsUrl : null;
   }

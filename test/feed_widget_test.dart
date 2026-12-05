@@ -10,6 +10,7 @@ import 'package:newsprovider/features/feed/presentation/providers/feed_providers
 import 'package:newsprovider/features/feed/data/repositories/mock_news_repository.dart';
 import 'package:newsprovider/features/feed/domain/models/article.dart';
 import 'package:newsprovider/features/article_detail/presentation/screens/article_detail_screen.dart';
+import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -99,6 +100,9 @@ void main() {
       ProviderScope(
         overrides: [
           articleDetailProvider('live-search-only-1').overrideWith((ref) async => null),
+          telemetryServiceProvider.overrideWithValue(
+            TelemetryService(workerSignalsUrl: ''),
+          ),
         ],
         child: MaterialApp(
           home: ArticleDetailScreen(
