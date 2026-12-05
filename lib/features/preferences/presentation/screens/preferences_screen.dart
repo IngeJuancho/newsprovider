@@ -1,10 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:newsprovider/core/network/company_lookup_service.dart';
 import 'package:newsprovider/core/services/seen_articles_service.dart';
-import 'package:newsprovider/core/services/telemetry_service.dart';
 import 'package:newsprovider/core/utils/country_flag_service.dart';
 import 'package:newsprovider/features/feed/domain/models/entity_tag.dart';
 import 'package:newsprovider/features/preferences/domain/models/user_preferences.dart';
@@ -23,8 +21,6 @@ class PreferencesScreen extends ConsumerStatefulWidget {
 class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
   final TextEditingController _countryController = TextEditingController();
   final TextEditingController _companyController = TextEditingController();
-  final TextEditingController _gistIdController = TextEditingController();
-  final TextEditingController _gistTokenController = TextEditingController();
 
   final CompanyLookupService _companyLookupService = CompanyLookupService();
 
@@ -37,25 +33,9 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
   Timer? _companyDebounce;
 
   @override
-  void initState() {
-    super.initState();
-    _loadGistSettings();
-  }
-
-  Future<void> _loadGistSettings() async {
-    final (gistId, token) =
-        await ref.read(telemetryServiceProvider).getGistCredentials();
-    if (!mounted) return;
-    _gistIdController.text = gistId;
-    _gistTokenController.text = token;
-  }
-
-  @override
   void dispose() {
     _countryController.dispose();
     _companyController.dispose();
-    _gistIdController.dispose();
-    _gistTokenController.dispose();
     _companyDebounce?.cancel();
     super.dispose();
   }
@@ -737,117 +717,6 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                 ),
               );
             },
-          ),
-          const SizedBox(height: 28),
-
-          // Section 8: Serverless ML Sync (Optional Gist)
-          _buildSectionHeader(
-            context,
-            icon: Icons.hub_outlined,
-            title: 'Sincronización Inteligente (GitHub Gist)',
-            subtitle:
-                'Opcional: conecta un Gist privado para enviar tus búsquedas y lectura al motor ML de GitHub Actions',
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.darkCard : Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-              ),
-            ),
-            child: Column(
-              children: [
-                TextField(
-                  controller: _gistIdController,
-                  decoration: const InputDecoration(
-                    labelText: 'Gist ID',
-                    hintText: 'ej. a1b2c3d4e5f6...',
-                    isDense: true,
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: _gistTokenController,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'GitHub Token (permiso gist)',
-                    hintText: 'ghp_...',
-                    isDense: true,
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () async {
-                      final telemetry = ref.read(telemetryServiceProvider);
-                      final token = _gistTokenController.text.trim();
-                      var gistId = _gistIdController.text.trim();
-
-                      // Auto-create private Gist if user only provided their GitHub Token
-                      if (gistId.isEmpty && token.isNotEmpty) {
-                        final createdId = await telemetry.createPrivateGist(
-                          token: token,
-                          preferences: preferences,
-                        );
-                        if (createdId != null) {
-                          gistId = createdId;
-                          _gistIdController.text = createdId;
-                          await Clipboard.setData(ClipboardData(text: createdId));
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  'Gist privado creado y copiado: $createdId. Agrégalo como Secret GIST_ID en tu repo.',
-                                ),
-                                duration: const Duration(seconds: 5),
-                                behavior: SnackBarBehavior.floating,
-                              ),
-                            );
-                          }
-                          return;
-                        }
-                      }
-
-                      await telemetry.saveGistCredentials(
-                        gistId: gistId,
-                        token: token,
-                      );
-                      final ok = await telemetry.syncToGistIfConfigured(
-                        preferences: preferences,
-                      );
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              ok
-                                  ? 'Señales sincronizadas correctamente con GitHub Gist'
-                                  : 'Credenciales guardadas localmente',
-                            ),
-                            behavior: SnackBarBehavior.floating,
-                          ),
-                        );
-                      }
-                    },
-                    icon: const Icon(Icons.sync, size: 18),
-                    label: const Text('Crear / Sincronizar Gist Privado'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryBlue,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ),
           const SizedBox(height: 48),
         ],
