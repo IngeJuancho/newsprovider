@@ -310,6 +310,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     );
                     final fb = feedbackMap[article.id];
                     return StandardArticleCard(
+                      key: ValueKey(article.id),
                       article: article,
                       isLiked: fb == 'like',
                       isDisliked: fb == 'dislike',

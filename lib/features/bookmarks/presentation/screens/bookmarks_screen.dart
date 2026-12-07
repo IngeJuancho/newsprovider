@@ -92,6 +92,7 @@ class BookmarksScreen extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final article = bookmarks[index];
                 return StandardArticleCard(
+                  key: ValueKey(article.id),
                   article: article,
                   onTap: () => context.push('/article/${article.id}', extra: article),
                   onBookmarkToggle: () async {

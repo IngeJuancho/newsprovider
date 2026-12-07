@@ -371,6 +371,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                                   ),
                                 ),
                                 HeroArticleCard(
+                                  key: ValueKey('hero-${hydratedHero.id}'),
                                   article: hydratedHero,
                                   isLiked: heroFb == 'like',
                                   isDisliked: heroFb == 'dislike',
@@ -446,6 +447,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                           final fb = feedbackMap[article.id];
 
                           return StandardArticleCard(
+                            key: ValueKey(article.id),
                             article: article,
                             isLiked: fb == 'like',
                             isDisliked: fb == 'dislike',
