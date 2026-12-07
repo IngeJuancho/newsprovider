@@ -23,19 +23,27 @@ class AppColors {
   static const Color vibrantCyan = Color(0xFF06B6D4);
 
   // Financial / Market / Alert Indicators
-  static const Color marketGain = Color(0xFF10B981); // Emerald Green
-  static const Color marketLoss = Color(0xFFEF4444); // Crimson Red
+  static const Color marketGain = Color(0xFF10B981); // Emerald Green (Dark mode)
+  static const Color marketGainLight = Color(0xFF047857); // High-contrast Emerald (Light mode)
+  static const Color marketLoss = Color(0xFFEF4444); // Crimson Red (Dark mode)
+  static const Color marketLossLight = Color(0xFFB91C1C); // High-contrast Red (Light mode)
   static const Color breakingAlert = Color(0xFFF59E0B); // Amber / Breaking news
+
+  // High-contrast adaptive helpers (WCAG AA >= 4.5:1)
+  static Color marketGainFor(bool isDark) => isDark ? marketGain : marketGainLight;
+  static Color marketLossFor(bool isDark) => isDark ? marketLoss : marketLossLight;
+  static Color accentFor(bool isDark) =>
+      isDark ? const Color(0xFF60A5FA) : const Color(0xFF1D4ED8);
 
   // Text Colors Dark
   static const Color darkTextPrimary = Color(0xFFF3F4F6);
   static const Color darkTextSecondary = Color(0xFF9CA3AF);
-  static const Color darkTextMuted = Color(0xFF6B7280);
+  static const Color darkTextMuted = Color(0xFF94A3B8);
 
   // Text Colors Light
   static const Color lightTextPrimary = Color(0xFF111827);
   static const Color lightTextSecondary = Color(0xFF4B5563);
-  static const Color lightTextMuted = Color(0xFF9CA3AF);
+  static const Color lightTextMuted = Color(0xFF5B6472);
 
   // Tag Category Colors
   static const Color tagCountryBg = Color(0xFF1E293B);

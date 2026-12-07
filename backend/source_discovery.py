@@ -24,7 +24,7 @@ from config import (
     SEED_SOURCES,
 )
 from image_cascade import extract_cover_image_cascade
-from models import ArticleItem, EntityTagDTO, UserSignals
+from models import ArticleItem, EntityTagDTO, UserProfileState, UserSignals
 
 logger = logging.getLogger(__name__)
 
@@ -96,9 +96,23 @@ def _extract_rss_image_hint(entry: dict) -> Optional[str]:
     return None
 
 
-def _build_dynamic_queries(signals: UserSignals, max_queries: int = 8) -> List[str]:
-    """Selects top user searches, liked topics & preferred entities for open discovery."""
+def _build_dynamic_queries(
+    signals: UserSignals,
+    profile: Optional[UserProfileState] = None,
+    max_queries: int = 10,
+) -> List[str]:
+    """Selects top user searches, evolved ML topics, liked topics & preferred entities."""
     ranked_terms: List[Tuple[str, float]] = []
+    if profile and profile.topicWeights:
+        for topic, weight in profile.topicWeights.items():
+            clean = topic.strip()
+            if clean and weight > 0:
+                ranked_terms.append((clean, float(weight)))
+    elif profile and profile.topTopics:
+        for idx, topic in enumerate(profile.topTopics):
+            if topic.strip():
+                ranked_terms.append((topic.strip(), max(1.0, 4.0 - 0.3 * idx)))
+
     for term, count in signals.searchCounts.items():
         clean = term.strip()
         if clean:
@@ -221,19 +235,53 @@ def _enrich_raw_article(raw: dict) -> ArticleItem:
 
 def discover_and_collect_articles(
     signals: UserSignals,
-    max_workers: int = 8,
+    profile: Optional[UserProfileState] = None,
+    max_workers: int = 12,
 ) -> List[ArticleItem]:
     """
-    Collects articles from seed channels + dynamic search-driven open aggregators
-    (Bing News RSS + Google News RSS), deduplicates them, and runs the 4-level
-    image extraction cascade concurrently.
+    Collects articles concurrently from expanded seed channels + dynamic search-driven
+    open aggregators (Bing News + Google News ES/EN), deduplicates them, and runs
+    the 4-level image extraction cascade concurrently.
     """
     raw_candidates: Dict[str, dict] = {}
 
-    with requests.Session() as session:
-        # 1. Seed channels
-        for src in SEED_SOURCES:
-            entries = _fetch_feed_entries(src.url, session, MAX_ARTICLES_PER_CHANNEL)
+    def _fetch_seed(src):
+        sess = _get_thread_session()
+        return src, _fetch_feed_entries(src.url, sess, MAX_ARTICLES_PER_CHANNEL)
+
+    def _fetch_discovery(task):
+        feed_url, fallback_source, query = task
+        sess = _get_thread_session()
+        return (
+            fallback_source,
+            query,
+            _fetch_feed_entries(feed_url, sess, MAX_ARTICLES_PER_DISCOVERY_QUERY),
+        )
+
+    queries = _build_dynamic_queries(signals, profile=profile)
+    discovery_tasks = []
+    for idx, query in enumerate(queries):
+        encoded = quote_plus(query)
+        discovery_tasks.append((
+            f"https://www.bing.com/news/search?q={encoded}&format=rss&mkt=es-MX",
+            "Bing News Discovery",
+            query,
+        ))
+        discovery_tasks.append((
+            f"https://news.google.com/rss/search?q={encoded}&hl=es-419&gl=MX&ceid=MX:es-419",
+            "Google News Discovery",
+            query,
+        ))
+        if idx < 3:
+            discovery_tasks.append((
+                f"https://www.bing.com/news/search?q={encoded}&format=rss&mkt=en-US",
+                "Bing Global Discovery",
+                query,
+            ))
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        seed_results = list(pool.map(_fetch_seed, SEED_SOURCES))
+        for src, entries in seed_results:
             for entry in entries:
                 title = _clean_html(str(entry.get("title", "")))
                 link = _unwrap_aggregator_url(str(entry.get("link", "")).strip())
@@ -253,63 +301,46 @@ def discover_and_collect_articles(
                     "discovered_by_query": None,
                 }
 
-        # 2. Dynamic search-guided open discovery (Bing News RSS + Google News RSS)
-        queries = _build_dynamic_queries(signals)
-        for query in queries:
-            encoded = quote_plus(query)
-            discovery_feeds = [
-                (
-                    f"https://www.bing.com/news/search?q={encoded}&format=rss&mkt=es-MX",
-                    "Bing News Discovery",
-                ),
-                (
-                    f"https://news.google.com/rss/search?q={encoded}&hl=es-419&gl=MX&ceid=MX:es-419",
-                    "Google News Discovery",
-                ),
-            ]
-            for feed_url, fallback_source in discovery_feeds:
-                entries = _fetch_feed_entries(
-                    feed_url, session, MAX_ARTICLES_PER_DISCOVERY_QUERY
+        disc_results = list(pool.map(_fetch_discovery, discovery_tasks))
+        for fallback_source, query, entries in disc_results:
+            for entry in entries:
+                raw_title = _clean_html(str(entry.get("title", "")))
+                link = _unwrap_aggregator_url(str(entry.get("link", "")).strip())
+                if not raw_title or not link or link in raw_candidates:
+                    continue
+
+                source_name = fallback_source
+                if " - " in raw_title:
+                    idx = raw_title.rfind(" - ")
+                    source_name = raw_title[idx + 3 :].strip() or fallback_source
+                    raw_title = raw_title[:idx].strip()
+                elif isinstance(entry.get("source"), dict) and entry["source"].get("title"):
+                    source_name = str(entry["source"]["title"])
+
+                summary = _clean_html(
+                    str(entry.get("summary") or entry.get("description") or raw_title)
                 )
-                for entry in entries:
-                    raw_title = _clean_html(str(entry.get("title", "")))
-                    link = _unwrap_aggregator_url(str(entry.get("link", "")).strip())
-                    if not raw_title or not link or link in raw_candidates:
-                        continue
-
-                    source_name = fallback_source
-                    if " - " in raw_title:
-                        idx = raw_title.rfind(" - ")
-                        source_name = raw_title[idx + 3 :].strip() or fallback_source
-                        raw_title = raw_title[:idx].strip()
-                    elif isinstance(entry.get("source"), dict) and entry["source"].get("title"):
-                        source_name = str(entry["source"]["title"])
-
-                    summary = _clean_html(
-                        str(entry.get("summary") or entry.get("description") or raw_title)
-                    )
-                    raw_candidates[link] = {
-                        "title": raw_title,
-                        "summary": summary or raw_title,
-                        "url": link,
-                        "published_at": _parse_published_iso(entry),
-                        "source_name": source_name,
-                        "rss_image_hint": _extract_rss_image_hint(entry),
-                        "default_category": "economy",
-                        "discovered_by_query": query,
-                    }
+                raw_candidates[link] = {
+                    "title": raw_title,
+                    "summary": summary or raw_title,
+                    "url": link,
+                    "published_at": _parse_published_iso(entry),
+                    "source_name": source_name,
+                    "rss_image_hint": _extract_rss_image_hint(entry),
+                    "default_category": "economy",
+                    "discovered_by_query": query,
+                }
 
         # 3. Enrich all deduplicated candidates concurrently with thread-local sessions
         articles: List[ArticleItem] = []
-        with ThreadPoolExecutor(max_workers=max_workers) as pool:
-            futures = [
-                pool.submit(_enrich_raw_article, raw)
-                for raw in raw_candidates.values()
-            ]
-            for fut in as_completed(futures):
-                try:
-                    articles.append(fut.result())
-                except Exception as exc:
-                    logger.debug("Error enriching article: %s", exc)
+        futures = [
+            pool.submit(_enrich_raw_article, raw)
+            for raw in raw_candidates.values()
+        ]
+        for fut in as_completed(futures):
+            try:
+                articles.append(fut.result())
+            except Exception as exc:
+                logger.debug("Error enriching article: %s", exc)
 
     return articles

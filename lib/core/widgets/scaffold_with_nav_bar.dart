@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/feed/presentation/providers/feed_providers.dart';
@@ -39,6 +40,7 @@ class ScaffoldWithNavBar extends ConsumerWidget {
           selectedIndex: navigationShell.currentIndex,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           onDestinationSelected: (index) {
+            HapticFeedback.selectionClick();
             if (index == 0 && navigationShell.currentIndex == 0) {
               ref.read(feedScrollToTopTriggerProvider.notifier).trigger();
             }

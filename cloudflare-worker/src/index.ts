@@ -178,8 +178,8 @@ function mapArticleRowToJson(row: ArticleRow) {
 async function handleGetFeed(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const categoryParam = (url.searchParams.get('category') || '').trim().toLowerCase();
-  const limitRaw = Number.parseInt(url.searchParams.get('limit') || '60', 10);
-  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 200) : 60;
+  const limitRaw = Number.parseInt(url.searchParams.get('limit') || '100', 10);
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 200) : 100;
 
   const hasCategoryFilter = categoryParam.length > 0 && categoryParam !== 'all';
 

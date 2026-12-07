@@ -87,29 +87,44 @@ def update_user_profile_and_model(
     embedder: SemanticEmbedder,
 ) -> Tuple[UserProfileState, SGDClassifier]:
     """
-    Updates the EMA user interest vector and incrementally trains SGDClassifier
-    on new positive/negative interaction events + frequent search keywords.
+    Updates the EMA user interest vector, decayed topic weights, and incrementally
+    trains SGDClassifier on weighted interaction events + search keywords.
     """
-    processed_set = set(profile.processedEventIds)
+    processed_list = list(profile.processedEventIds)
+    processed_set = set(processed_list)
     current_vec = (
         np.asarray(profile.interestVector, dtype=np.float32)
         if len(profile.interestVector) == EMBEDDING_DIM
         else np.zeros(EMBEDDING_DIM, dtype=np.float32)
     )
 
+    # Apply gentle exponential decay to historical topic weights so newer interests dominate
+    decayed_topics: Dict[str, float] = {}
+    for topic, weight in profile.topicWeights.items():
+        w = weight * 0.94
+        if abs(w) >= 0.15:
+            decayed_topics[topic] = round(w, 4)
+
+    for term, count in signals.searchCounts.items():
+        clean = term.strip()
+        if clean and count > 0:
+            decayed_topics[clean] = round(
+                max(decayed_topics.get(clean, 0.0), float(min(count, 12)) * 1.1), 4
+            )
+
     # 1. Seed / refresh profile anchor when search terms or preferred entities change
     seed_texts: List[str] = []
     seed_weights: List[float] = []
-    for term, count in sorted(signals.searchCounts.items()):
-        if term.strip():
+    for term, weight in sorted(decayed_topics.items()):
+        if term.strip() and weight > 0:
             seed_texts.append(term.strip())
-            seed_weights.append(min(float(count), 10.0))
+            seed_weights.append(min(float(weight), 12.0))
     for item in sorted(signals.preferredCountries) + sorted(signals.preferredCompanies):
         if item.strip():
             seed_texts.append(item.strip())
             seed_weights.append(2.5)
 
-    seed_signature = "|".join(f"{t}:{w}" for t, w in zip(seed_texts, seed_weights))
+    seed_signature = "|".join(f"{t}:{round(w, 1)}" for t, w in zip(seed_texts, seed_weights))
     if seed_texts and (
         float(np.linalg.norm(current_vec)) <= 1e-8
         or seed_signature != profile.seedSignature
@@ -133,6 +148,7 @@ def update_user_profile_and_model(
 
     X_train: List[np.ndarray] = []
     y_train: List[int] = []
+    sample_weights: List[float] = []
 
     if new_events:
         texts = [f"{ev.title}. {ev.summary}".strip() for ev in new_events]
@@ -141,6 +157,7 @@ def update_user_profile_and_model(
         for ev, vec in zip(new_events, ev_vecs):
             is_like = ev.eventType == "like"
             is_dislike = ev.eventType == "dislike"
+            is_bookmark = ev.eventType == "bookmark"
             is_positive = (
                 is_like
                 or ev.eventType in ("bookmark", "read")
@@ -162,30 +179,65 @@ def update_user_profile_and_model(
                     )
                 X_train.append(vec)
                 y_train.append(1)
+                sample_weights.append(2.0 if is_like else (1.6 if is_bookmark else 1.2))
                 profile.totalPositiveEvents += 1
+
+                delta = 3.0 if is_like else (2.5 if is_bookmark else 1.5)
+                for tag in ev.tags:
+                    clean_tag = tag.strip()
+                    if clean_tag:
+                        decayed_topics[clean_tag] = round(
+                            decayed_topics.get(clean_tag, 0.0) + delta, 4
+                        )
             elif is_negative:
                 neg_step = EMA_DECAY_ALPHA * (0.60 if is_dislike else 0.25)
                 if float(np.linalg.norm(current_vec)) > 1e-8:
                     current_vec = _normalize_vec(current_vec - neg_step * vec)
                 X_train.append(vec)
                 y_train.append(0)
+                sample_weights.append(2.0 if is_dislike else 0.6)
                 profile.totalNegativeEvents += 1
 
-            processed_set.add(f"{ev.articleId}:{ev.eventType}")
+                delta = -2.5 if is_dislike else -0.5
+                for tag in ev.tags:
+                    clean_tag = tag.strip()
+                    if clean_tag:
+                        decayed_topics[clean_tag] = round(
+                            decayed_topics.get(clean_tag, 0.0) + delta, 4
+                        )
 
-    # 3. Incremental partial_fit on SGDClassifier
+            ev_key = f"{ev.articleId}:{ev.eventType}"
+            if ev_key not in processed_set:
+                processed_set.add(ev_key)
+                processed_list.append(ev_key)
+
+    # 3. Incremental partial_fit on SGDClassifier with event strength weighting
     if X_train:
         X_arr = np.vstack(X_train)
         y_arr = np.asarray(y_train, dtype=np.int32)
-        clf.partial_fit(X_arr, y_arr, classes=np.array([0, 1], dtype=np.int32))
+        w_arr = np.asarray(sample_weights, dtype=np.float32)
+        clf.partial_fit(
+            X_arr,
+            y_arr,
+            classes=np.array([0, 1], dtype=np.int32),
+            sample_weight=w_arr,
+        )
 
-    # Keep bounded history of processed IDs
+    # 4. Evolve topTopics from decayed multi-signal topic weights + search counts
     sorted_topics = sorted(
-        signals.searchCounts.items(), key=lambda kv: kv[1], reverse=True
+        ((k, v) for k, v in decayed_topics.items() if v > 0),
+        key=lambda kv: kv[1],
+        reverse=True,
     )
+    if not sorted_topics and signals.searchCounts:
+        sorted_topics = sorted(
+            signals.searchCounts.items(), key=lambda kv: kv[1], reverse=True
+        )
+
     profile.interestVector = [round(float(v), 6) for v in current_vec.tolist()]
-    profile.processedEventIds = list(processed_set)[-500:]
-    profile.topTopics = [k for k, _ in sorted_topics[:10]]
+    profile.processedEventIds = processed_list[-500:]
+    profile.topicWeights = decayed_topics
+    profile.topTopics = [k for k, _ in sorted_topics[:12]]
     profile.updatedAt = datetime.now(timezone.utc).isoformat()
 
     return profile, clf
@@ -202,8 +254,17 @@ def _compute_age_penalty(published_iso: str, now_utc: datetime) -> float:
         return 0.1
 
 
-def _compute_search_freq_boost(article: ArticleItem, signals: UserSignals) -> float:
+def _compute_search_freq_boost(
+    article: ArticleItem,
+    signals: UserSignals,
+    profile: Optional[UserProfileState] = None,
+) -> float:
     term_weights: Dict[str, float] = {}
+    if profile and profile.topicWeights:
+        for term, weight in profile.topicWeights.items():
+            clean = term.strip().lower()
+            if clean and weight > 0:
+                term_weights[clean] = max(term_weights.get(clean, 0.0), float(weight))
     for term, count in signals.searchCounts.items():
         clean = term.strip().lower()
         if clean:
@@ -224,6 +285,59 @@ def _compute_search_freq_boost(article: ArticleItem, signals: UserSignals) -> fl
     return best_boost
 
 
+def _title_tokens(title: str) -> set[str]:
+    return {w for w in title.lower().split() if len(w) >= 4}
+
+
+def _apply_diversity_selection(
+    sorted_articles: List[ArticleItem],
+    max_items: int,
+) -> List[ArticleItem]:
+    """
+    Greedy diversity re-ranking so the top slots don't get flooded by 6+
+    near-identical headlines on the exact same event or from a single source.
+    """
+    remaining = list(sorted_articles)
+    selected: List[ArticleItem] = []
+    source_counts: Dict[str, int] = {}
+    recent_token_sets: List[set[str]] = []
+
+    while remaining and len(selected) < max_items:
+        best_idx = 0
+        best_effective = -1e9
+        scan_limit = min(len(remaining), 25)
+
+        for idx in range(scan_limit):
+            cand = remaining[idx]
+            penalty = 0.0
+
+            src_key = cand.sourceName.strip().lower()
+            prior_src = source_counts.get(src_key, 0)
+            if prior_src >= 2:
+                penalty += 0.06 * (prior_src - 1)
+
+            cand_tokens = _title_tokens(cand.title)
+            if cand_tokens:
+                for prev_tokens in recent_token_sets[-12:]:
+                    union = len(cand_tokens | prev_tokens)
+                    if union > 0 and (len(cand_tokens & prev_tokens) / union) >= 0.45:
+                        penalty += 0.14
+                        break
+
+            effective = cand.recommendationScore - penalty
+            if effective > best_effective:
+                best_effective = effective
+                best_idx = idx
+
+        chosen = remaining.pop(best_idx)
+        selected.append(chosen)
+        src_key = chosen.sourceName.strip().lower()
+        source_counts[src_key] = source_counts.get(src_key, 0) + 1
+        recent_token_sets.append(_title_tokens(chosen.title))
+
+    return selected
+
+
 def rank_feed_articles(
     articles: List[ArticleItem],
     profile: UserProfileState,
@@ -233,9 +347,9 @@ def rank_feed_articles(
     max_items: int = MAX_FINAL_FEED_SIZE,
 ) -> List[ArticleItem]:
     """
-    Scores all candidate articles using semantic similarity, SGDClassifier probability,
-    topic search frequency, age decay, and visual quality; then applies the 80/20
-    exploitation/exploration split.
+    Scores all candidate articles using semantic similarity, mature SGDClassifier
+    probability, evolved topic weights, age decay, and visual quality; applies
+    source/cluster diversity and the 80/20 exploitation/exploration split.
     """
     if not articles:
         return []
@@ -250,6 +364,12 @@ def rank_feed_articles(
     )
     has_user_vec = float(np.linalg.norm(user_vec)) > 1e-8
     has_trained_clf = hasattr(clf, "coef_") and len(getattr(clf, "classes_", [])) == 2
+
+    # Gradually shift trust from cold-start similarity to SGDClassifier as events accumulate
+    total_events = profile.totalPositiveEvents + profile.totalNegativeEvents
+    maturity = min(1.0, total_events / 40.0) if has_trained_clf else 0.0
+    sgd_weight = WEIGHT_SGD_PROB + 0.12 * maturity
+    sim_weight = max(0.28, WEIGHT_SEMANTIC_SIM - 0.12 * maturity)
 
     now_utc = datetime.now(timezone.utc)
 
@@ -266,12 +386,12 @@ def rank_feed_articles(
         else:
             proba = sim_norm
 
-        freq_boost = _compute_search_freq_boost(article, signals)
+        freq_boost = _compute_search_freq_boost(article, signals, profile)
         age_penalty = _compute_age_penalty(article.publishedAt, now_utc)
 
         score = (
-            WEIGHT_SEMANTIC_SIM * sim_norm
-            + WEIGHT_SGD_PROB * proba
+            sim_weight * sim_norm
+            + sgd_weight * proba
             + WEIGHT_SEARCH_FREQ * freq_boost
             + WEIGHT_VISUAL_QUALITY * article.visualQuality
             - age_penalty
@@ -284,21 +404,21 @@ def rank_feed_articles(
         articles, key=lambda a: a.recommendationScore, reverse=True
     )
 
-    capped = sorted_by_score[:max_items]
-    total = len(capped)
+    total = min(len(sorted_by_score), max_items)
     exploit_target = max(1, int(round(total * EXPLOITATION_RATIO)))
 
-    exploitation_pool = capped[:exploit_target]
+    exploitation_pool = _apply_diversity_selection(sorted_by_score, exploit_target)
+    selected_ids = {a.id for a in exploitation_pool}
     for a in exploitation_pool:
         a.feedBucket = "exploitation"
 
     # Exploration pool: pick from remaining articles, preferring fresh & visually rich items
-    remaining = sorted_by_score[exploit_target:]
+    remaining = [a for a in sorted_by_score if a.id not in selected_ids]
     exploration_pool = sorted(
         remaining,
         key=lambda a: (a.hasValidImage, a.visualQuality, a.publishedAt),
         reverse=True,
-    )[: max(0, total - exploit_target)]
+    )[: max(0, total - len(exploitation_pool))]
 
     for a in exploration_pool:
         a.feedBucket = "exploration"

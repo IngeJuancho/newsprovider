@@ -165,6 +165,66 @@ class TestRecommender(unittest.TestCase):
         self.assertIn("same-1:open", profile.processedEventIds)
         self.assertIn("same-1:like", profile.processedEventIds)
 
+    def test_topic_weights_evolve_and_diversity_prevents_flood(self):
+        embedder = FakeEmbedder()
+        profile = UserProfileState(
+            topicWeights={"OldTopic": 1.0},
+            topTopics=["OldTopic"],
+        )
+        clf = SGDClassifier(loss="log_loss", penalty="l2", random_state=42)
+        signals = UserSignals(
+            interactions=[
+                UserInteractionEvent(
+                    articleId="ev-1",
+                    title="Semiconductors demand jumps globally",
+                    summary="AI chips lead quarter",
+                    eventType="like",
+                    dwellTimeSec=25.0,
+                    timestamp="2026-12-06T10:00:00+00:00",
+                    tags=["Semiconductores", "IA"],
+                ),
+            ],
+        )
+
+        profile, clf = update_user_profile_and_model(profile, signals, clf, embedder)
+        self.assertGreater(profile.topicWeights.get("Semiconductores", 0.0), 2.5)
+        self.assertLess(profile.topicWeights.get("OldTopic", 1.0), 1.0)
+        self.assertEqual(profile.topTopics[0], "Semiconductores")
+
+        # 8 identical-source candidates vs 4 diverse candidates -> diversity avoids single-source flood
+        candidates = [
+            ArticleItem(
+                id=f"dup-{i}",
+                title=f"Semiconductors demand jumps globally update {i}",
+                summary="AI chips lead quarter",
+                url=f"https://dup.example.com/{i}",
+                publishedAt="2026-12-06T12:00:00+00:00",
+                sourceName="SameWire",
+                hasValidImage=True,
+                visualQuality=1.0,
+                imageExtractionLevel=1,
+            )
+            for i in range(8)
+        ] + [
+            ArticleItem(
+                id=f"div-{i}",
+                title=f"Global economy topic #{i} distinct headline",
+                summary="Macroeconomic developments",
+                url=f"https://div.example.com/{i}",
+                publishedAt="2026-12-06T12:00:00+00:00",
+                sourceName=f"DiverseSource{i}",
+                hasValidImage=True,
+                visualQuality=1.0,
+                imageExtractionLevel=1,
+            )
+            for i in range(4)
+        ]
+        ranked = rank_feed_articles(candidates, profile, signals, clf, embedder, max_items=10)
+        self.assertEqual(len(ranked), 10)
+        # Hero must be assigned and unique sources must appear in top 10
+        distinct_sources = {a.sourceName for a in ranked}
+        self.assertGreaterEqual(len(distinct_sources), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

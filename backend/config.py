@@ -15,9 +15,9 @@ EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12
 EMBEDDING_DIM = 384
 
 REQUEST_TIMEOUT_SEC = 8
-MAX_ARTICLES_PER_CHANNEL = 12
-MAX_ARTICLES_PER_DISCOVERY_QUERY = 10
-MAX_FINAL_FEED_SIZE = 60
+MAX_ARTICLES_PER_CHANNEL = 15
+MAX_ARTICLES_PER_DISCOVERY_QUERY = 12
+MAX_FINAL_FEED_SIZE = 100
 
 # Image cascade constraints
 MIN_IMAGE_WIDTH = 400
@@ -95,5 +95,107 @@ SEED_SOURCES = [
         name="Yahoo Finance",
         url="https://feeds.finance.yahoo.com/rss/2.0/headline?s=^GSPC,NVDA,AAPL,TSLA,MSFT&region=US&lang=en-US",
         default_category="markets",
+    ),
+    SeedFeedSource(
+        id="yahoo_tech_tickers",
+        name="Yahoo Finance Tech",
+        url="https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA,AMD,GOOGL,AMZN,META,TSM&region=US&lang=en-US",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="cnbc_markets",
+        name="CNBC Markets",
+        url="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        default_category="markets",
+    ),
+    SeedFeedSource(
+        id="cnbc_tech",
+        name="CNBC Tech",
+        url="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="investing_es",
+        name="Investing.com Español",
+        url="https://es.investing.com/rss/news.rss",
+        default_category="markets",
+    ),
+    SeedFeedSource(
+        id="expansion_mx",
+        name="Expansión Economía",
+        url="https://expansion.mx/rss/economia",
+        default_category="economy",
+    ),
+    SeedFeedSource(
+        id="nyt_business",
+        name="NYT Business",
+        url="https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+        default_category="economy",
+    ),
+    SeedFeedSource(
+        id="nyt_tech",
+        name="NYT Technology",
+        url="https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="techcrunch",
+        name="TechCrunch",
+        url="https://techcrunch.com/feed/",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="theverge",
+        name="The Verge",
+        url="https://www.theverge.com/rss/index.xml",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="arstechnica",
+        name="Ars Technica",
+        url="https://feeds.arstechnica.com/arstechnica/index",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="wired",
+        name="Wired",
+        url="https://www.wired.com/feed/rss",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="mit_tech",
+        name="MIT Technology Review",
+        url="https://www.technologyreview.com/feed/",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="xataka",
+        name="Xataka",
+        url="https://www.xataka.com/feedburner.xml",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="elpais_tech",
+        name="El País Tecnología",
+        url="https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="bbc_tech",
+        name="BBC Technology",
+        url="https://feeds.bbci.co.uk/news/technology/rss.xml",
+        default_category="tech",
+    ),
+    SeedFeedSource(
+        id="bbc_world",
+        name="BBC World",
+        url="https://feeds.bbci.co.uk/news/world/rss.xml",
+        default_category="geopolitics",
+    ),
+    SeedFeedSource(
+        id="oilprice",
+        name="OilPrice Energy",
+        url="https://oilprice.com/rss/main",
+        default_category="energy",
     ),
 ]

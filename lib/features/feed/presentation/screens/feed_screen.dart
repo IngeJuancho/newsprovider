@@ -175,6 +175,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   forceRefresh: true,
                 );
                 ref.invalidate(feedArticlesProvider);
+                ref.invalidate(liveTickerQuotesProvider);
+                ref.invalidate(mlProfileSummaryProvider);
               },
               child: feedAsync.when(
                 loading: () => const Center(
@@ -289,9 +291,25 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
 
                   if (visibleArticles.isEmpty) {
                     return Center(
-                      child: Text(
-                        'Has ocultado todas las noticias de este filtro.',
-                        style: theme.textTheme.bodyMedium,
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Has ocultado todas las noticias de este filtro.',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                            const SizedBox(height: 12),
+                            OutlinedButton(
+                              onPressed: () => ref
+                                  .read(selectedCategoryFilterProvider.notifier)
+                                  .setCategory('all'),
+                              child: const Text('Ver todo el feed'),
+                            ),
+                          ],
+                        ),
                       ),
                     );
                   }
@@ -304,74 +322,120 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                       .toList();
 
                   final bookmarkedIds = ref.watch(bookmarksProvider).map((b) => b.id).toSet();
+                  final hydratedHero = heroArticle.copyWith(
+                    isBookmarked: bookmarkedIds.contains(heroArticle.id),
+                  );
 
-                  return Stack(
-                    children: [
-                      ListView.builder(
-                        controller: _scrollController,
+                  return FocusTraversalGroup(
+                    policy: OrderedTraversalPolicy(),
+                    child: Stack(
+                      children: [
+                        FocusTraversalOrder(
+                          order: const NumericFocusOrder(1),
+                          child: ListView.builder(
+                            controller: _scrollController,
                         physics: const AlwaysScrollableScrollPhysics(
                           parent: BouncingScrollPhysics(),
                         ),
-                        padding: const EdgeInsets.only(top: 8, bottom: 40),
+                        padding: const EdgeInsets.only(top: 6, bottom: 40),
                         itemCount: 1 + otherArticles.length,
                         itemBuilder: (context, index) {
                           if (index == 0) {
-                            final heroFb = feedbackMap[heroArticle.id];
-                            return HeroArticleCard(
-                              article: heroArticle.copyWith(
-                                isBookmarked:
-                                    bookmarkedIds.contains(heroArticle.id),
-                              ),
-                              isLiked: heroFb == 'like',
-                              isDisliked: heroFb == 'dislike',
-                              onLikeToggle: () async {
-                                final next = await ref
-                                    .read(articleFeedbackProvider.notifier)
-                                    .toggleFeedback(heroArticle, 'like');
-                                if (context.mounted && next == 'like') {
-                                  ScaffoldMessenger.of(context)
-                                      .hideCurrentSnackBar();
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                          '❤️ Me gusta guardado — el motor priorizará temas similares'),
-                                      duration: Duration(seconds: 2),
-                                      behavior: SnackBarBehavior.floating,
-                                    ),
-                                  );
-                                }
-                              },
-                              onDislikeToggle: () async {
-                                await ref
-                                    .read(articleFeedbackProvider.notifier)
-                                    .toggleFeedback(heroArticle, 'dislike');
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context)
-                                      .hideCurrentSnackBar();
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: const Text(
-                                          '👎 Mostraremos menos noticias como esta'),
-                                      action: SnackBarAction(
-                                        label: 'Deshacer',
-                                        onPressed: () {
-                                          ref
-                                              .read(articleFeedbackProvider
-                                                  .notifier)
-                                              .toggleFeedback(
-                                                  heroArticle, 'dislike');
-                                        },
+                            final heroFb = feedbackMap[hydratedHero.id];
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(18, 2, 18, 4),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.auto_awesome,
+                                        size: 13,
+                                        color: isDark
+                                            ? AppColors.vibrantCyan
+                                            : AppColors.primaryBlue,
                                       ),
-                                      duration: const Duration(seconds: 3),
-                                      behavior: SnackBarBehavior.floating,
-                                    ),
-                                  );
-                                }
-                              },
-                              onTap: () => context.push(
-                                '/article/${heroArticle.id}',
-                                extra: heroArticle,
-                              ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        '${visibleArticles.length} noticias seleccionadas para ti',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                          color: isDark
+                                              ? AppColors.darkTextMuted
+                                              : AppColors.lightTextMuted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                HeroArticleCard(
+                                  article: hydratedHero,
+                                  isLiked: heroFb == 'like',
+                                  isDisliked: heroFb == 'dislike',
+                                  onBookmarkToggle: () async {
+                                    await ref
+                                        .read(bookmarksProvider.notifier)
+                                        .toggleBookmark(hydratedHero);
+                                  },
+                                  onShare: () {
+                                    ShareHelper.shareArticle(
+                                      context,
+                                      title: hydratedHero.title,
+                                      url: hydratedHero.url,
+                                    );
+                                  },
+                                  onLikeToggle: () async {
+                                    final next = await ref
+                                        .read(articleFeedbackProvider.notifier)
+                                        .toggleFeedback(hydratedHero, 'like');
+                                    if (context.mounted && next == 'like') {
+                                      ScaffoldMessenger.of(context)
+                                          .hideCurrentSnackBar();
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                              '❤️ Me gusta guardado — el motor priorizará temas similares'),
+                                          duration: Duration(seconds: 2),
+                                          behavior: SnackBarBehavior.floating,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  onDislikeToggle: () async {
+                                    await ref
+                                        .read(articleFeedbackProvider.notifier)
+                                        .toggleFeedback(hydratedHero, 'dislike');
+                                    if (context.mounted) {
+                                      ScaffoldMessenger.of(context)
+                                          .hideCurrentSnackBar();
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: const Text(
+                                              '👎 Mostraremos menos noticias como esta'),
+                                          action: SnackBarAction(
+                                            label: 'Deshacer',
+                                            onPressed: () {
+                                              ref
+                                                  .read(articleFeedbackProvider
+                                                      .notifier)
+                                                  .toggleFeedback(
+                                                      hydratedHero, 'dislike');
+                                            },
+                                          ),
+                                          duration: const Duration(seconds: 3),
+                                          behavior: SnackBarBehavior.floating,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  onTap: () => context.push(
+                                    '/article/${hydratedHero.id}',
+                                    extra: hydratedHero,
+                                  ),
+                                ),
+                              ],
                             );
                           }
 
@@ -447,53 +511,77 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                           );
                         },
                       ),
+                        ),
 
                       // Floating Top-Right "Subir" pill when scrolled down
                       Positioned(
                         top: 10,
                         right: 14,
-                        child: AnimatedSlide(
-                          offset: _showScrollToTop
-                              ? Offset.zero
-                              : const Offset(0, -1.5),
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeOut,
-                          child: AnimatedOpacity(
-                            opacity: _showScrollToTop ? 1.0 : 0.0,
-                            duration: const Duration(milliseconds: 200),
-                            child: IgnorePointer(
-                              ignoring: !_showScrollToTop,
-                              child: Material(
-                                elevation: 4,
-                                shadowColor: Colors.black.withValues(alpha: 0.25),
-                                borderRadius: BorderRadius.circular(24),
-                                color: AppColors.primaryBlue,
-                                child: InkWell(
-                                  onTap: _scrollToTop,
-                                  borderRadius: BorderRadius.circular(24),
-                                  child: const Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          Icons.arrow_upward_rounded,
-                                          size: 15,
-                                          color: Colors.white,
-                                        ),
-                                        SizedBox(width: 4),
-                                        Text(
-                                          'Subir',
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w700,
+                        child: FocusTraversalOrder(
+                          order: const NumericFocusOrder(0),
+                          child: ExcludeFocus(
+                            excluding: !_showScrollToTop,
+                            child: ExcludeSemantics(
+                              excluding: !_showScrollToTop,
+                              child: AnimatedSlide(
+                                offset: _showScrollToTop
+                                    ? Offset.zero
+                                    : const Offset(0, -1.5),
+                                duration: const Duration(milliseconds: 220),
+                                curve: Curves.easeOut,
+                                child: AnimatedOpacity(
+                                  opacity: _showScrollToTop ? 1.0 : 0.0,
+                                  duration: const Duration(milliseconds: 200),
+                                  child: IgnorePointer(
+                                    ignoring: !_showScrollToTop,
+                                    child: Semantics(
+                                      button: true,
+                                      label: 'Subir al inicio de la lista',
+                                      excludeSemantics: true,
+                                      child: Material(
+                                        elevation: 4,
+                                        shadowColor:
+                                            Colors.black.withValues(alpha: 0.25),
+                                        borderRadius: BorderRadius.circular(24),
+                                        color: AppColors.primaryBlue,
+                                        child: InkWell(
+                                          onTap: _scrollToTop,
+                                          borderRadius:
+                                              BorderRadius.circular(24),
+                                          child: ConstrainedBox(
+                                            constraints: const BoxConstraints(
+                                              minWidth: 48,
+                                              minHeight: 48,
+                                            ),
+                                            child: const Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 14,
+                                                vertical: 10,
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(
+                                                    Icons.arrow_upward_rounded,
+                                                    size: 16,
+                                                    color: Colors.white,
+                                                  ),
+                                                  SizedBox(width: 4),
+                                                  Text(
+                                                    'Subir',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
                                           ),
                                         ),
-                                      ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -502,7 +590,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                           ),
                         ),
                       ),
-                    ],
+                      ],
+                    ),
                   );
                 },
               ),

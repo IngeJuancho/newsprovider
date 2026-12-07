@@ -9,6 +9,9 @@ import 'package:newsprovider/features/feed/presentation/widgets/feed_category_ch
 import 'package:newsprovider/features/feed/presentation/providers/feed_providers.dart';
 import 'package:newsprovider/features/feed/data/repositories/mock_news_repository.dart';
 import 'package:newsprovider/features/feed/domain/models/article.dart';
+import 'package:newsprovider/features/feed/domain/models/entity_tag.dart';
+import 'package:newsprovider/features/feed/presentation/widgets/hero_article_card.dart';
+import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
 import 'package:newsprovider/features/article_detail/presentation/screens/article_detail_screen.dart';
 import 'package:newsprovider/features/preferences/presentation/screens/preferences_screen.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
@@ -156,5 +159,102 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Aprendizaje del Algoritmo'), findsOneWidget);
     expect(find.text('Restablecer noticias vistas'), findsOneWidget);
+  });
+
+  testWidgets('HeroArticleCard and StandardArticleCard fit narrow 320px width without overflow',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(640, 1600);
+    tester.view.devicePixelRatio = 2.0; // 320dp logical width
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final sampleArticle = Article(
+      id: 'narrow-1',
+      title: 'Nvidia y mercados globales reaccionan ante nuevos datos macroeconómicos',
+      summary: 'Resumen de prueba en pantalla compacta de 320dp.',
+      url: 'https://news.google.com/rss/articles/narrow-1',
+      publishedAt: DateTime(2026, 12, 6, 12, 0),
+      sourceName: 'Fuente Editorial Muy Larga Internacional',
+      hasValidImage: false,
+      imageExtractionLevel: 4,
+      tags: const [
+        EntityTag(
+          id: 'nvda',
+          name: 'Nvidia Corp Semiconductor',
+          type: EntityType.company,
+          symbol: 'NVDA',
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ListView(
+            children: [
+              HeroArticleCard(
+                article: sampleArticle,
+                onTap: () {},
+                onShare: () {},
+                onBookmarkToggle: () {},
+                onLikeToggle: () {},
+                onDislikeToggle: () {},
+              ),
+              StandardArticleCard(
+                article: sampleArticle,
+                onTap: () {},
+                onShare: () {},
+                onBookmarkToggle: () {},
+                onLikeToggle: () {},
+                onDislikeToggle: () {},
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.byIcon(Icons.share_outlined), findsNWidgets(2));
+    expect(find.byIcon(Icons.bookmark_border), findsNWidgets(2));
+  });
+
+  testWidgets('FeedScreen satisfies automated accessibility guidelines',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final handle = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            newsRepositoryProvider.overrideWithValue(MockNewsRepository()),
+            liveTickerQuotesProvider.overrideWith(
+              (ref) async => const {'NVDA': 3.42, 'AAPL': -0.68},
+            ),
+          ],
+          child: const GlobalPulseApp(),
+        ),
+      );
+
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    } finally {
+      handle.dispose();
+    }
   });
 }

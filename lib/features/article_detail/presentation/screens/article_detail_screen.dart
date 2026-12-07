@@ -323,13 +323,12 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                                 ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.close, size: 16),
+                          icon: const Icon(Icons.close, size: 18),
                           tooltip: 'Mantener original',
                           constraints: const BoxConstraints(
-                            minWidth: 32,
-                            minHeight: 32,
+                            minWidth: 48,
+                            minHeight: 48,
                           ),
-                          padding: EdgeInsets.zero,
                           onPressed: () {
                             setState(
                               () => _translationPromptDismissed = true,
@@ -345,22 +344,20 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Source, time and reading estimate
-                      Row(
+                      // Source, time and reading estimate (Wrap prevents overflow on large font scales)
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 4,
                         children: [
-                          Flexible(
-                            child: Text(
-                              article.sourceName,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: isDark ? AppColors.vibrantCyan : AppColors.primaryBlue,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                          Text(
+                            article.sourceName,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? AppColors.vibrantCyan : AppColors.primaryBlue,
                             ),
                           ),
-                          const SizedBox(width: 8),
                           Text(
                             '•  ${DateFormatter.timeAgo(article.publishedAt)}',
                             style: TextStyle(
@@ -368,7 +365,6 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                               color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
                             ),
                           ),
-                          const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
@@ -422,9 +418,11 @@ class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
                       const SizedBox(height: 36),
 
                       // In-App Web Viewer Button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 52,
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minWidth: double.infinity,
+                          minHeight: 52,
+                        ),
                         child: ElevatedButton.icon(
                           onPressed: () {
                             final encodedUrl = Uri.encodeComponent(article.url);

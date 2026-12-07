@@ -52,7 +52,7 @@ class ServerlessFeedDataSource {
   Future<List<Article>> fetchRankedFeed({
     bool bypassCache = false,
     String? category,
-    int limit = 60,
+    int limit = 100,
   }) async {
     // 1. Primary path: Cloudflare Worker + D1 live API (`GET /api/feed`)
     if (workerFeedUrl != null && workerFeedUrl!.isNotEmpty) {

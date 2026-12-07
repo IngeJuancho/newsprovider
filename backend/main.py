@@ -46,7 +46,7 @@ def run_pipeline(dry_run: bool = False) -> int:
     profile, clf = update_user_profile_and_model(profile, signals, clf, embedder)
 
     logger.info("3. Discovering & collecting articles with 4-level image cascade...")
-    candidates = discover_and_collect_articles(signals)
+    candidates = discover_and_collect_articles(signals, profile=profile)
     logger.info("Collected %d unique candidate articles.", len(candidates))
 
     if not candidates:

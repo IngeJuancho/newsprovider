@@ -36,23 +36,20 @@ class StandardArticleCard extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final isCompact = _shouldRenderCompactTypographic;
 
-    return Semantics(
-      button: true,
-      label:
-          '${article.title}. De ${article.sourceName}, ${DateFormatter.timeAgo(article.publishedAt)}',
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.darkCard : AppColors.lightCard,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-              width: 1,
-            ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Material(
+        color: isDark ? AppColors.darkCard : AppColors.lightCard,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            width: 1,
           ),
-          clipBehavior: Clip.antiAlias,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -126,12 +123,12 @@ class StandardArticleCard extends StatelessWidget {
                               color: AppColors.primaryBlue.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Text(
+                            child: Text(
                               '✨ Descubrir',
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primaryBlue,
+                                color: AppColors.accentFor(isDark),
                               ),
                             ),
                           ),
@@ -166,35 +163,35 @@ class StandardArticleCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
 
-                    // Bottom Action & Tag Bar
+                    // Bottom Action & Tag Bar (48x48 accessible touch targets + overflow-safe)
                     Row(
                       children: [
-                        if (article.primaryCompany != null) ...[
-                          Flexible(child: EntityBadge(tag: article.primaryCompany!)),
-                          const SizedBox(width: 6),
-                        ] else if (article.primaryCategory != null) ...[
-                          Flexible(child: EntityBadge(tag: article.primaryCategory!)),
-                          const SizedBox(width: 6),
-                        ],
-
-                        const Spacer(),
-
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: article.primaryCompany != null
+                                ? EntityBadge(tag: article.primaryCompany!)
+                                : (article.primaryCategory != null
+                                    ? EntityBadge(tag: article.primaryCategory!)
+                                    : const SizedBox.shrink()),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
                         IconButton(
                           icon: Icon(
                             isLiked ? Icons.favorite : Icons.favorite_border,
                             size: 20,
                             color: isLiked
-                                ? Colors.redAccent
+                                ? AppColors.marketLossFor(isDark)
                                 : (isDark
                                     ? AppColors.darkTextMuted
                                     : AppColors.lightTextMuted),
                           ),
                           tooltip: isLiked ? 'Quitar me gusta' : 'Me gusta',
                           constraints:
-                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                              const BoxConstraints(minWidth: 48, minHeight: 48),
                           onPressed: onLikeToggle,
                         ),
-
                         IconButton(
                           icon: Icon(
                             isDisliked
@@ -209,18 +206,16 @@ class StandardArticleCard extends StatelessWidget {
                           ),
                           tooltip: 'Menos noticias como esta',
                           constraints:
-                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                              const BoxConstraints(minWidth: 48, minHeight: 48),
                           onPressed: onDislikeToggle,
                         ),
-
                         IconButton(
                           icon: const Icon(Icons.share_outlined, size: 19),
                           tooltip: 'Compartir noticia',
                           constraints:
-                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                              const BoxConstraints(minWidth: 48, minHeight: 48),
                           onPressed: onShare,
                         ),
-
                         IconButton(
                           icon: Icon(
                             article.isBookmarked
@@ -228,7 +223,7 @@ class StandardArticleCard extends StatelessWidget {
                                 : Icons.bookmark_border,
                             size: 20,
                             color: article.isBookmarked
-                                ? AppColors.primaryBlue
+                                ? AppColors.accentFor(isDark)
                                 : (isDark
                                     ? AppColors.darkTextMuted
                                     : AppColors.lightTextMuted),
@@ -237,7 +232,7 @@ class StandardArticleCard extends StatelessWidget {
                               ? 'Eliminar de guardados'
                               : 'Guardar noticia',
                           constraints:
-                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                              const BoxConstraints(minWidth: 48, minHeight: 48),
                           onPressed: onBookmarkToggle,
                         ),
                       ],

@@ -49,7 +49,8 @@ class EntityBadge extends StatelessWidget {
   Widget _buildCompanyBadge(BuildContext context, bool isDark) {
     final hasChange = tag.hasMarketChange;
     final isPos = tag.isPositiveChange;
-    final changeColor = isPos ? AppColors.marketGain : AppColors.marketLoss;
+    final changeColor =
+        isPos ? AppColors.marketGainFor(isDark) : AppColors.marketLossFor(isDark);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -64,12 +65,16 @@ class EntityBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            tag.symbol ?? tag.name,
-            style: AppTypography.tickerStyle(
-              isDark: isDark,
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              tag.symbol ?? tag.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.tickerStyle(
+                isDark: isDark,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
           if (hasChange) ...[
@@ -114,12 +119,16 @@ class EntityBadge extends StatelessWidget {
             Text(tag.icon!, style: const TextStyle(fontSize: 12)),
             const SizedBox(width: 4),
           ],
-          Text(
-            tag.name,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: isDark ? const Color(0xFF93C5FD) : AppColors.primaryBlue,
+          Flexible(
+            child: Text(
+              tag.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: isDark ? const Color(0xFF93C5FD) : AppColors.primaryBlue,
+              ),
             ),
           ),
         ],
@@ -145,12 +154,16 @@ class EntityBadge extends StatelessWidget {
             Text(tag.icon!, style: const TextStyle(fontSize: 11)),
             const SizedBox(width: 4),
           ],
-          Text(
-            tag.name,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: isDark ? const Color(0xFFD8B4FE) : const Color(0xFF7E22CE),
+          Flexible(
+            child: Text(
+              tag.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: isDark ? const Color(0xFFD8B4FE) : const Color(0xFF7E22CE),
+              ),
             ),
           ),
         ],
@@ -171,6 +184,8 @@ class EntityBadge extends StatelessWidget {
       ),
       child: Text(
         tag.name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w500,

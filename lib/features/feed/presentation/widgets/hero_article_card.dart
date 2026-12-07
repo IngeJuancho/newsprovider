@@ -8,6 +8,8 @@ import 'article_image_banner.dart';
 class HeroArticleCard extends StatelessWidget {
   final Article article;
   final VoidCallback onTap;
+  final VoidCallback? onBookmarkToggle;
+  final VoidCallback? onShare;
   final bool isLiked;
   final bool isDisliked;
   final VoidCallback? onLikeToggle;
@@ -17,6 +19,8 @@ class HeroArticleCard extends StatelessWidget {
     super.key,
     required this.article,
     required this.onTap,
+    this.onBookmarkToggle,
+    this.onShare,
     this.isLiked = false,
     this.isDisliked = false,
     this.onLikeToggle,
@@ -28,29 +32,30 @@ class HeroArticleCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return Semantics(
-      button: true,
-      label: 'Noticia principal: ${article.title}. Fuente: ${article.sourceName}',
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.darkCard : AppColors.lightCard,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-              width: 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.06),
-                blurRadius: 16,
-                offset: const Offset(0, 4),
-              ),
-            ],
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
           ),
-          clipBehavior: Clip.antiAlias,
+        ],
+      ),
+      child: Material(
+        color: isDark ? AppColors.darkCard : AppColors.lightCard,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            width: 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -88,7 +93,7 @@ class HeroArticleCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppColors.marketLoss,
+                              color: AppColors.marketLossLight,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: const Row(
@@ -170,34 +175,42 @@ class HeroArticleCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
 
-                    // Contextual Tags & Feedback Row
+                    // Contextual Tags & Feedback Row (48x48 accessible touch targets)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Expanded(
-                          child: article.tags.isNotEmpty
-                              ? Wrap(
-                                  spacing: 8,
-                                  runSpacing: 6,
-                                  children: article.tags
-                                      .map((tag) => EntityBadge(tag: tag))
-                                      .toList(),
-                                )
-                              : const SizedBox.shrink(),
-                        ),
+                        if (article.tags.isNotEmpty)
+                          Expanded(
+                            child: Wrap(
+                              spacing: 8,
+                              runSpacing: 6,
+                              children: article.tags
+                                  .take(2)
+                                  .map((tag) => EntityBadge(tag: tag))
+                                  .toList(),
+                            ),
+                          )
+                        else
+                          const Spacer(),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
                         IconButton(
                           icon: Icon(
                             isLiked ? Icons.favorite : Icons.favorite_border,
                             size: 20,
                             color: isLiked
-                                ? Colors.redAccent
+                                ? AppColors.marketLossFor(isDark)
                                 : (isDark
                                     ? AppColors.darkTextMuted
                                     : AppColors.lightTextMuted),
                           ),
                           tooltip: isLiked ? 'Quitar me gusta' : 'Me gusta',
                           constraints:
-                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                              const BoxConstraints(minWidth: 48, minHeight: 48),
                           onPressed: onLikeToggle,
                         ),
                         IconButton(
@@ -214,9 +227,37 @@ class HeroArticleCard extends StatelessWidget {
                           ),
                           tooltip: 'Menos noticias como esta',
                           constraints:
-                              const BoxConstraints(minWidth: 44, minHeight: 44),
+                              const BoxConstraints(minWidth: 48, minHeight: 48),
                           onPressed: onDislikeToggle,
                         ),
+                        if (onShare != null)
+                          IconButton(
+                            icon: const Icon(Icons.share_outlined, size: 19),
+                            tooltip: 'Compartir noticia',
+                            constraints:
+                                const BoxConstraints(minWidth: 48, minHeight: 48),
+                            onPressed: onShare,
+                          ),
+                        if (onBookmarkToggle != null)
+                          IconButton(
+                            icon: Icon(
+                              article.isBookmarked
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                              size: 20,
+                              color: article.isBookmarked
+                                  ? AppColors.accentFor(isDark)
+                                  : (isDark
+                                      ? AppColors.darkTextMuted
+                                      : AppColors.lightTextMuted),
+                            ),
+                            tooltip: article.isBookmarked
+                                ? 'Eliminar de guardados'
+                                : 'Guardar noticia',
+                            constraints:
+                                const BoxConstraints(minWidth: 48, minHeight: 48),
+                            onPressed: onBookmarkToggle,
+                          ),
                       ],
                     ),
                   ],
