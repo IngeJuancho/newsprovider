@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +7,9 @@ import 'package:newsprovider/features/preferences/presentation/providers/prefere
 import 'package:newsprovider/features/bookmarks/presentation/providers/bookmarks_provider.dart';
 import 'package:newsprovider/features/search/presentation/providers/search_provider.dart';
 import '../../../../core/services/seen_articles_service.dart';
+import '../../../../core/services/telemetry_service.dart';
 import '../../../../core/utils/share_helper.dart';
+import '../../data/repositories/live_news_repository.dart';
 import '../../domain/models/article.dart';
 import '../providers/feed_providers.dart';
 import '../providers/article_feedback_provider.dart';
@@ -33,6 +36,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    Future.microtask(
+      () => unawaited(ref.read(telemetryServiceProvider).flushPendingSignals()),
+    );
   }
 
   void _onScroll() {
@@ -174,6 +180,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   categoryFilter: cat,
                   forceRefresh: true,
                 );
+                unawaited(ref.read(telemetryServiceProvider).flushPendingSignals());
                 ref.invalidate(feedArticlesProvider);
                 ref.invalidate(liveTickerQuotesProvider);
                 ref.invalidate(mlProfileSummaryProvider);
@@ -325,6 +332,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   final hydratedHero = heroArticle.copyWith(
                     isBookmarked: bookmarkedIds.contains(heroArticle.id),
                   );
+                  final repo = ref.read(newsRepositoryProvider);
+                  final isOfflineCache =
+                      repo is LiveNewsRepository && repo.isUsingOfflineCache;
 
                   return FocusTraversalGroup(
                     policy: OrderedTraversalPolicy(),
@@ -345,6 +355,69 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                             return Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                if (isOfflineCache)
+                                  Container(
+                                    margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 6,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isDark
+                                          ? AppColors.darkSurface
+                                          : const Color(0xFFEFF6FF),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: AppColors.accentFor(isDark)
+                                            .withValues(alpha: 0.4),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.cloud_off_rounded,
+                                          size: 16,
+                                          color: AppColors.accentFor(isDark),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Expanded(
+                                          child: Semantics(
+                                            container: true,
+                                            liveRegion: true,
+                                            child: Text(
+                                              'Modo sin conexión • Mostrando caché guardado',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                                color: isDark
+                                                    ? AppColors.darkTextPrimary
+                                                    : AppColors.lightTextPrimary,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        TextButton(
+                                          onPressed: () {
+                                            ref.invalidate(feedArticlesProvider);
+                                          },
+                                          style: TextButton.styleFrom(
+                                            minimumSize: const Size(48, 48),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            'Reintentar',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.accentFor(isDark),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 Padding(
                                   padding: const EdgeInsets.fromLTRB(18, 2, 18, 4),
                                   child: Row(

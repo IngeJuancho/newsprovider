@@ -14,7 +14,9 @@ import 'package:newsprovider/features/feed/presentation/widgets/hero_article_car
 import 'package:newsprovider/features/feed/presentation/widgets/standard_article_card.dart';
 import 'package:newsprovider/features/article_detail/presentation/screens/article_detail_screen.dart';
 import 'package:newsprovider/features/preferences/presentation/screens/preferences_screen.dart';
+import 'package:newsprovider/features/feed/data/datasources/serverless_feed_datasource.dart';
 import 'package:newsprovider/core/services/telemetry_service.dart';
+import 'package:newsprovider/core/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -251,6 +253,54 @@ void main() {
 
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    } finally {
+      handle.dispose();
+    }
+  });
+
+  testWidgets('PreferencesScreen satisfies automated accessibility guidelines across tabs (dark mode)',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final handle = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            mlProfileSummaryProvider.overrideWith(
+              (ref) async => const MlProfileSummary(
+                totalPositiveEvents: 12,
+                totalNegativeEvents: 3,
+                topTopics: ['Nvidia', 'México'],
+                updatedAt: '2026-12-07T00:00:00Z',
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: ThemeMode.dark,
+            home: const PreferencesScreen(),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+      await tester.tap(find.text('Motor ML'));
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(textContrastGuideline));
     } finally {

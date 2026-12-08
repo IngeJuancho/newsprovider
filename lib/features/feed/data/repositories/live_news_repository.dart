@@ -18,8 +18,11 @@ class LiveNewsRepository implements NewsRepository {
   final Map<String, bool> _bookmarks = {};
   List<Article> _cachedArticles = [];
   bool _loadedFromServerlessMl = false;
+  bool _usingOfflineCache = false;
   DateTime? _lastFetchTime;
   String _lastPreferencesSignature = '';
+
+  bool get isUsingOfflineCache => _usingOfflineCache;
 
   LiveNewsRepository({
     required this.rssDataSource,
@@ -126,18 +129,22 @@ class LiveNewsRepository implements NewsRepository {
         if (uniqueArticles.isNotEmpty) {
           _cachedArticles = uniqueArticles.values.toList();
           _loadedFromServerlessMl = usedServerless;
+          _usingOfflineCache =
+              usedServerless && (serverlessDataSource?.lastFetchUsedOfflineCache ?? false);
           _lastFetchTime = DateTime.now();
           _lastPreferencesSignature = currentSignature;
         } else if (_cachedArticles.isEmpty) {
           _cachedArticles =
               await mockRepository.getFeedArticles(preferences: preferences);
           _loadedFromServerlessMl = false;
+          _usingOfflineCache = true;
         }
       } catch (_) {
         if (_cachedArticles.isEmpty) {
           _cachedArticles =
               await mockRepository.getFeedArticles(preferences: preferences);
           _loadedFromServerlessMl = false;
+          _usingOfflineCache = true;
         }
       }
     }

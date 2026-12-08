@@ -110,19 +110,19 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
         appBar: AppBar(
           title: const Text('Preferencias'),
           bottom: TabBar(
-            labelColor: AppColors.primaryBlue,
+            labelColor: AppColors.accentFor(isDark),
             unselectedLabelColor:
                 isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-            indicatorColor: AppColors.primaryBlue,
+            indicatorColor: AppColors.accentFor(isDark),
             indicatorWeight: 2.5,
             labelStyle:
                 const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
             unselectedLabelStyle:
                 const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
             tabs: const [
-              Tab(text: 'Intereses'),
-              Tab(text: 'Apariencia'),
-              Tab(text: 'Motor ML'),
+              Tab(height: 48, text: 'Intereses'),
+              Tab(height: 48, text: 'Apariencia'),
+              Tab(height: 48, text: 'Motor ML'),
             ],
           ),
         ),
@@ -161,6 +161,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
           icon: Icons.public_rounded,
           title: 'Países (${activeCountries.length})',
           actionLabel: '+ Agregar',
+          actionSemanticLabel: 'Agregar país de interés',
           onAction: () => _openCountryPickerSheet(context, preferences),
           child: activeCountries.isEmpty
               ? _buildEmptyHint(
@@ -195,7 +196,9 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      deleteIcon: const Icon(Icons.close, size: 15),
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      deleteIcon: const Icon(Icons.close, size: 18),
+                      deleteButtonTooltipMessage: 'Eliminar ${country.name}',
                       onDeleted: () async {
                         if (isCustom) {
                           await notifier.removeCustomCountry(country.id);
@@ -214,6 +217,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
           icon: Icons.trending_up_rounded,
           title: 'Empresas y Tickers (${activeCompanies.length})',
           actionLabel: '+ Agregar',
+          actionSemanticLabel: 'Seguir empresa o ticker',
           onAction: () => _openCompanyPickerSheet(context, preferences),
           child: activeCompanies.isEmpty
               ? _buildEmptyHint(
@@ -237,7 +241,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                                 isDark: isDark,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primaryBlue,
+                                color: AppColors.accentFor(isDark),
                               ),
                             ),
                             const SizedBox(width: 6),
@@ -263,7 +267,9 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      deleteIcon: const Icon(Icons.close, size: 15),
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      deleteIcon: const Icon(Icons.close, size: 18),
+                      deleteButtonTooltipMessage: 'Dejar de seguir ${company.name}',
                       onDeleted: () async {
                         if (isCustom) {
                           await notifier.removeCustomCompany(company.id);
@@ -445,10 +451,10 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                   children: [
                     Text(
                       currentLangLabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primaryBlue,
+                        color: AppColors.accentFor(isDark),
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -512,7 +518,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                           label: 'Señales positivas',
                           value: '${summary.totalPositiveEvents}',
                           icon: Icons.thumb_up_alt_outlined,
-                          color: AppColors.marketGain,
+                          color: AppColors.marketGainFor(isDark),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -522,7 +528,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                           label: 'Señales negativas',
                           value: '${summary.totalNegativeEvents}',
                           icon: Icons.thumb_down_alt_outlined,
-                          color: AppColors.marketLoss,
+                          color: AppColors.marketLossFor(isDark),
                         ),
                       ),
                     ],
@@ -557,10 +563,10 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                               ),
                               child: Text(
                                 topic,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.primaryBlue,
+                                  color: AppColors.accentFor(isDark),
                                 ),
                               ),
                             ),
@@ -614,6 +620,60 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
             },
           ),
         ),
+        const SizedBox(height: 14),
+        Material(
+          color: isDark ? AppColors.darkCard : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(
+              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            leading: Icon(
+              Icons.cleaning_services_outlined,
+              size: 20,
+              color: AppColors.accentFor(isDark),
+            ),
+            title: const Text(
+              'Limpiar caché local',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            ),
+            subtitle: Text(
+              'Libera memoria de imágenes y recarga el feed desde la nube',
+              style: TextStyle(
+                fontSize: 12,
+                color:
+                    isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+              ),
+            ),
+            trailing: Icon(
+              Icons.chevron_right_rounded,
+              color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+            ),
+            onTap: () async {
+              PaintingBinding.instance.imageCache.clear();
+              PaintingBinding.instance.imageCache.clearLiveImages();
+              await ref.read(serverlessFeedDataSourceProvider).clearOfflineCache();
+              ref.invalidate(feedArticlesProvider);
+              _showFeedback('Caché local limpiado');
+            },
+          ),
+        ),
+        const SizedBox(height: 24),
+        Center(
+          child: Text(
+            'GlobalPulse / NewsProvider • v1.0.0',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -655,11 +715,17 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                 16,
                 16,
                 16,
-                MediaQuery.of(sheetCtx).viewInsets.bottom + 16,
+                MediaQuery.viewInsetsOf(sheetCtx).bottom + 16,
               ),
-              child: SizedBox(
-                height: MediaQuery.of(sheetCtx).size.height * 0.6,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: ((MediaQuery.sizeOf(sheetCtx).height -
+                              MediaQuery.viewInsetsOf(sheetCtx).bottom) *
+                          0.82)
+                      .clamp(220.0, 520.0),
+                ),
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
@@ -678,16 +744,16 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                         await _addCustomCountry(val);
                       },
                       decoration: InputDecoration(
-                        hintText: 'Buscar país (ej. Colombia, Japón, España...)',
+                        labelText: 'País o código ISO',
+                        hintText: 'ej. Colombia, Japón, España...',
                         prefixIcon: const Icon(Icons.search, size: 18),
-                        isDense: true,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
                     const SizedBox(height: 10),
-                    Expanded(
+                    Flexible(
                       child: results.isEmpty && query.trim().isNotEmpty
                           ? Center(
                               child: FilledButton.icon(
@@ -701,6 +767,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                               ),
                             )
                           : ListView.builder(
+                              shrinkWrap: true,
                               itemCount: results.length,
                               itemBuilder: (_, idx) {
                                 final country = results[idx];
@@ -708,22 +775,19 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                                     .selectedCountryIds
                                     .contains(country.code.toLowerCase());
                                 return ListTile(
-                                  dense: true,
+                                  selected: alreadySelected,
                                   leading: Text(
                                     country.flag,
                                     style: const TextStyle(fontSize: 22),
                                   ),
                                   title: Text(country.name),
                                   subtitle: Text(country.code),
-                                  trailing: alreadySelected
-                                      ? const Icon(
-                                          Icons.check_circle,
-                                          color: AppColors.primaryBlue,
-                                        )
-                                      : const Icon(
-                                          Icons.add_circle_outline,
-                                          color: AppColors.primaryBlue,
-                                        ),
+                                  trailing: Icon(
+                                    alreadySelected
+                                        ? Icons.check_circle
+                                        : Icons.add_circle_outline,
+                                    color: AppColors.accentFor(isDark),
+                                  ),
                                   onTap: () async {
                                     if (!alreadySelected) {
                                       await _addCountryFromData(country);
@@ -785,11 +849,17 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                 16,
                 16,
                 16,
-                MediaQuery.of(sheetCtx).viewInsets.bottom + 16,
+                MediaQuery.viewInsetsOf(sheetCtx).bottom + 16,
               ),
-              child: SizedBox(
-                height: MediaQuery.of(sheetCtx).size.height * 0.6,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: ((MediaQuery.sizeOf(sheetCtx).height -
+                              MediaQuery.viewInsetsOf(sheetCtx).bottom) *
+                          0.82)
+                      .clamp(220.0, 520.0),
+                ),
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
@@ -845,16 +915,16 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                         await _addCustomCompany(val);
                       },
                       decoration: InputDecoration(
-                        hintText: 'Nombre o ticker (ej. Ferrari, NVDA, TSMC...)',
+                        labelText: 'Empresa o ticker',
+                        hintText: 'ej. Ferrari, NVDA, TSMC...',
                         prefixIcon: const Icon(Icons.search, size: 18),
-                        isDense: true,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
                     const SizedBox(height: 10),
-                    Expanded(
+                    Flexible(
                       child: displayList.isEmpty && query.trim().isNotEmpty
                           ? Center(
                               child: FilledButton.icon(
@@ -868,6 +938,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                               ),
                             )
                           : ListView.builder(
+                              shrinkWrap: true,
                               itemCount: displayList.length,
                               itemBuilder: (_, idx) {
                                 final company = displayList[idx];
@@ -881,7 +952,7 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                                           company.toEntityTag().id,
                                 );
                                 return ListTile(
-                                  dense: true,
+                                  selected: alreadyFollowed,
                                   leading: Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 8,
@@ -898,27 +969,20 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                                         isDark: isDark,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
-                                        color: AppColors.primaryBlue,
+                                        color: AppColors.accentFor(isDark),
                                       ),
                                     ),
                                   ),
-                                  title: Text(
-                                    company.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
+                                  title: Text(company.name),
                                   subtitle: company.exchange != null
                                       ? Text(company.exchange!)
                                       : null,
-                                  trailing: alreadyFollowed
-                                      ? const Icon(
-                                          Icons.check_circle,
-                                          color: AppColors.primaryBlue,
-                                        )
-                                      : const Icon(
-                                          Icons.add_circle_outline,
-                                          color: AppColors.primaryBlue,
-                                        ),
+                                  trailing: Icon(
+                                    alreadyFollowed
+                                        ? Icons.check_circle
+                                        : Icons.add_circle_outline,
+                                    color: AppColors.accentFor(isDark),
+                                  ),
                                   onTap: () async {
                                     if (!alreadyFollowed) {
                                       await _addCompanyFromResult(company);
@@ -974,9 +1038,10 @@ class _PreferencesScreenState extends ConsumerState<PreferencesScreen> {
                 ...UserPreferences.supportedLanguages.entries.map((entry) {
                   final selected = preferences.preferredLanguage == entry.key;
                   return ListTile(
+                    selected: selected,
                     title: Text(entry.value),
                     trailing: selected
-                        ? const Icon(Icons.check, color: AppColors.primaryBlue)
+                        ? Icon(Icons.check, color: AppColors.accentFor(isDark))
                         : null,
                     onTap: () async {
                       await ref
@@ -1041,6 +1106,7 @@ class _PreferenceSectionCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String? actionLabel;
+  final String? actionSemanticLabel;
   final VoidCallback? onAction;
   final Widget child;
 
@@ -1049,6 +1115,7 @@ class _PreferenceSectionCard extends StatelessWidget {
     required this.icon,
     required this.title,
     this.actionLabel,
+    this.actionSemanticLabel,
     this.onAction,
     required this.child,
   });
@@ -1069,7 +1136,7 @@ class _PreferenceSectionCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 18, color: AppColors.primaryBlue),
+              Icon(icon, size: 18, color: AppColors.accentFor(isDark)),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -1084,18 +1151,23 @@ class _PreferenceSectionCard extends StatelessWidget {
                 ),
               ),
               if (actionLabel != null && onAction != null)
-                TextButton(
-                  onPressed: onAction,
-                  style: TextButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                  ),
-                  child: Text(
-                    actionLabel!,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryBlue,
+                Semantics(
+                  button: true,
+                  label: actionSemanticLabel ?? actionLabel,
+                  excludeSemantics: true,
+                  child: TextButton(
+                    onPressed: onAction,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                    ),
+                    child: Text(
+                      actionLabel!,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.accentFor(isDark),
+                      ),
                     ),
                   ),
                 ),

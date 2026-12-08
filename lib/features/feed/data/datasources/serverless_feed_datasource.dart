@@ -38,6 +38,7 @@ class ServerlessFeedDataSource {
   final String feedUrl;
   final String? workerFeedUrl;
   final String? workerProfileUrl;
+  bool lastFetchUsedOfflineCache = false;
 
   ServerlessFeedDataSource({
     required this.apiClient,
@@ -66,6 +67,7 @@ class ServerlessFeedDataSource {
         bypassCache: bypassCache,
       );
       if (workerArticles.isNotEmpty) {
+        lastFetchUsedOfflineCache = false;
         return workerArticles;
       }
     }
@@ -79,11 +81,21 @@ class ServerlessFeedDataSource {
       bypassCache: bypassCache,
     );
     if (githubArticles.isNotEmpty) {
+      lastFetchUsedOfflineCache = false;
       return githubArticles;
     }
 
     // 3. Offline local cache fallback
-    return _readOfflineCache();
+    final cached = await _readOfflineCache();
+    lastFetchUsedOfflineCache = cached.isNotEmpty;
+    return cached;
+  }
+
+  Future<void> clearOfflineCache() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_offlineFeedCacheKey);
+    } catch (_) {}
   }
 
   String _buildWorkerFeedUri(

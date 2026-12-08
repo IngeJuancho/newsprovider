@@ -418,6 +418,64 @@ void main() {
       expect(postedBody!['eventType'], equals('like'));
       expect(postedBody!['dwellTimeSec'], equals(12.3));
     });
+
+    test('TelemetryService queues offline signals and flushes batch when back online',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final client = ApiClient();
+      var online = false;
+      List<dynamic>? flushedBatch;
+
+      client.dio.httpClientAdapter = _FakeHttpAdapter((options) async {
+        if (!online) {
+          throw DioException.connectionError(
+            requestOptions: options,
+            reason: 'Offline',
+          );
+        }
+        final decoded = options.data is List
+            ? options.data as List<dynamic>
+            : jsonDecode(options.data.toString()) as List<dynamic>;
+        flushedBatch = decoded;
+        return ResponseBody.fromString(
+          '{"ok":true,"inserted":1}',
+          201,
+          headers: {
+            Headers.contentTypeHeader: [Headers.jsonContentType],
+          },
+        );
+      });
+
+      final telemetry = TelemetryService(
+        apiClient: client,
+        workerSignalsUrl: 'https://worker.example.dev/api/signals',
+      );
+
+      final article = Article(
+        id: 'offline-sig-1',
+        title: 'Offline like headline',
+        summary: 'Summary',
+        url: 'https://example.com/off',
+        publishedAt: DateTime.now(),
+        sourceName: 'Wire',
+      );
+
+      await telemetry.recordInteraction(
+        article: article,
+        eventType: 'like',
+        dwellTimeSec: 18.0,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      expect(await telemetry.getPendingSignalCount(), equals(1));
+
+      online = true;
+      final flushed = await telemetry.flushPendingSignals();
+      expect(flushed, equals(1));
+      expect(await telemetry.getPendingSignalCount(), equals(0));
+      expect(flushedBatch, isNotNull);
+      expect(flushedBatch!.length, equals(1));
+    });
   });
 }
 

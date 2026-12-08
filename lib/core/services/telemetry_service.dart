@@ -11,11 +11,13 @@ import '../network/api_client.dart';
 class TelemetryService {
   static const _keySearchCounts = 'telemetry_search_counts_v1';
   static const _keyInteractions = 'telemetry_interactions_v1';
+  static const _keyPendingWorkerSignals = 'pending_worker_signals_v1';
   static const _keyGistId = 'telemetry_gist_id_v1';
   static const _keyGistToken = 'telemetry_gist_token_v1';
 
   final ApiClient _apiClient;
   final String? workerSignalsUrl;
+  bool _isFlushingPending = false;
 
   TelemetryService({
     ApiClient? apiClient,
@@ -30,11 +32,68 @@ class TelemetryService {
     return BackendConfig.isWorkerConfigured ? BackendConfig.workerSignalsUrl : null;
   }
 
+  Future<int> getPendingSignalCount() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return (prefs.getStringList(_keyPendingWorkerSignals) ?? []).length;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  Future<void> _enqueuePendingSignal(Map<String, dynamic> payload) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final pending = prefs.getStringList(_keyPendingWorkerSignals) ?? [];
+      pending.add(jsonEncode(payload));
+      final trimmed =
+          pending.length > 100 ? pending.sublist(pending.length - 100) : pending;
+      await prefs.setStringList(_keyPendingWorkerSignals, trimmed);
+    } catch (_) {}
+  }
+
+  /// Flushes queued offline telemetry signals to `POST /api/signals` in a single batch.
+  Future<int> flushPendingSignals() async {
+    final url = _effectiveWorkerSignalsUrl;
+    if (url == null || _isFlushingPending) return 0;
+    _isFlushingPending = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final rawList = prefs.getStringList(_keyPendingWorkerSignals) ?? [];
+      if (rawList.isEmpty) return 0;
+
+      final events = rawList
+          .map((item) => jsonDecode(item) as Map<String, dynamic>)
+          .toList();
+
+      final resp = await _apiClient.dio.post<dynamic>(
+        url,
+        data: events,
+        options: Options(
+          headers: const {'Content-Type': 'application/json'},
+          sendTimeout: const Duration(seconds: 6),
+          receiveTimeout: const Duration(seconds: 6),
+        ),
+      );
+      if (resp.statusCode != null &&
+          resp.statusCode! >= 200 &&
+          resp.statusCode! < 300) {
+        await prefs.remove(_keyPendingWorkerSignals);
+        return events.length;
+      }
+      return 0;
+    } catch (_) {
+      return 0;
+    } finally {
+      _isFlushingPending = false;
+    }
+  }
+
   Future<void> _sendSignalToWorker(Map<String, dynamic> payload) async {
     final url = _effectiveWorkerSignalsUrl;
     if (url == null) return;
     try {
-      await _apiClient.dio.post<dynamic>(
+      final resp = await _apiClient.dio.post<dynamic>(
         url,
         data: payload,
         options: Options(
@@ -43,8 +102,15 @@ class TelemetryService {
           receiveTimeout: const Duration(seconds: 5),
         ),
       );
+      if (resp.statusCode != null &&
+          resp.statusCode! >= 200 &&
+          resp.statusCode! < 300) {
+        unawaited(flushPendingSignals());
+        return;
+      }
+      await _enqueuePendingSignal(payload);
     } catch (_) {
-      // Non-blocking best-effort telemetry; local SharedPreferences still holds history
+      await _enqueuePendingSignal(payload);
     }
   }
 
