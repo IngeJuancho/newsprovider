@@ -1,0 +1,1398 @@
+{
+  "searchCounts": {
+    "Nvidia": 4,
+    "México": 3,
+    "Reserva Federal": 2,
+    "Inteligencia Artificial": 3,
+    "Agricultura": 1
+  },
+  "preferredCountries": [
+    "Estados Unidos",
+    "México",
+    "Alemania",
+    "Japón",
+    "China",
+    "Corea del Sur",
+    "Rusia"
+  ],
+  "preferredCompanies": [
+    "Nvidia Corp.",
+    "Apple Inc.",
+    "Tesla Inc.",
+    "Microsoft Corp.",
+    "Amazon.com",
+    "Alphabet Google",
+    "Applied Materials, Inc.",
+    "Jabil Inc.",
+    "Anthropic, PBC"
+  ],
+  "interactions": [
+    {
+      "articleId": "search-712772101",
+      "title": "Can Celestica's Advanced AI Data Center Solutions Drive Future Growth?",
+      "summary": "Can Celestica's Advanced AI Data Center Solutions Drive Future Growth?  TradingView",
+      "eventType": "read",
+      "dwellTimeSec": 34.39,
+      "timestamp": "2026-12-05T02:15:37.577802Z",
+      "tags": [
+        "JABIL INC",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-88fc872a06d14ef6",
+      "title": "Musk Says Taxi Life Is Hard. That's Exactly Why Cybercab Might Work.",
+      "summary": "Tesla's two-seat robotaxi is built for punishing work. The question is, what each car earns after the cleanups and rescues?",
+      "eventType": "open",
+      "dwellTimeSec": 10.03,
+      "timestamp": "2026-12-05T02:16:43.876023Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "search-541963716",
+      "title": "Applied Materials, Inc. : Morgan Stanley mantiene su recomendación de compra",
+      "summary": "Applied Materials, Inc. : Morgan Stanley mantiene su recomendación de compra  MarketScreener España",
+      "eventType": "open",
+      "dwellTimeSec": 4.43,
+      "timestamp": "2026-12-05T02:17:20.597373Z",
+      "tags": [
+        "Applied Materials, Inc.",
+        "España",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-c0298fc46897cf05",
+      "title": "Prevé BofA mayor crecimiento económico y dinamismo financiero para México en 2027",
+      "summary": "Prevé BofA mayor crecimiento económico y dinamismo financiero para México en 2027 El Comentario",
+      "eventType": "read",
+      "dwellTimeSec": 30.67,
+      "timestamp": "2026-12-05T02:18:19.904128Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 10.66,
+      "timestamp": "2026-12-05T02:31:47.746325Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "skip",
+      "dwellTimeSec": 0.94,
+      "timestamp": "2026-12-05T02:31:50.174605Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:31:52.211634Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 8.6,
+      "timestamp": "2026-12-05T02:31:59.427870Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 6.97,
+      "timestamp": "2026-12-05T02:32:18.159149Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "skip",
+      "dwellTimeSec": 2.64,
+      "timestamp": "2026-12-05T02:39:00.845415Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:39:02.305148Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 12.13,
+      "timestamp": "2026-12-05T02:39:13.674054Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-a7a3561936cfb99f",
+      "title": "Con la ayuda de la inteligencia artificial, China habría hackeado varias agencias estadounidenses",
+      "summary": "Con la ayuda de la inteligencia artificial, China habría hackeado varias agencias estadounidenses Infobae",
+      "eventType": "open",
+      "dwellTimeSec": 3.47,
+      "timestamp": "2026-12-05T02:40:55.774608Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-a3aaa801fe1bc290",
+      "title": "Cae presidente de Tim Hortons México por presunto fraude",
+      "summary": "Cae presidente de Tim Hortons México por presunto fraude El Norte",
+      "eventType": "skip",
+      "dwellTimeSec": 2.67,
+      "timestamp": "2026-12-05T02:41:11.938547Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-c96fff21536a9fbc",
+      "title": "Una avioneta sobrevuela La Habana y lanza panfletos contra el gobierno cubano, que lo califica como \"una clara provocación contrarrevolucionaria\"",
+      "summary": "Los panfletos pedían elecciones libres y libertad de expresión en el país. De momento se desconoce quién organizó el vuelo.",
+      "eventType": "open",
+      "dwellTimeSec": 5.82,
+      "timestamp": "2026-12-05T02:42:35.930332Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-031f051033508e92",
+      "title": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q Filing",
+      "summary": "The major indexes essentially erased weekly stock market gains as Nvidia and OpenAI slammed AI stocks on Friday.",
+      "eventType": "open",
+      "dwellTimeSec": 4.68,
+      "timestamp": "2026-12-05T02:49:04.957033Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "skip",
+      "dwellTimeSec": 2.17,
+      "timestamp": "2026-12-05T02:50:10.133849Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "skip",
+      "dwellTimeSec": 0.88,
+      "timestamp": "2026-12-05T02:50:13.091220Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:50:21.276487Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3201150ce7ea8a7e",
+      "title": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial",
+      "summary": "NVIDIA, OpenAI y Anthropic: Pizu explica tres alertas de la industria tecnológica relacionadas con la inteligencia artificial UnoTV",
+      "eventType": "open",
+      "dwellTimeSec": 5.6,
+      "timestamp": "2026-12-05T02:50:22.541953Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-905735509",
+      "title": "¿Puede la IA decidir el rumbo político de México?",
+      "summary": "¿Puede la IA decidir el rumbo político de México?  Central Electoral INE",
+      "eventType": "read",
+      "dwellTimeSec": 28.39,
+      "timestamp": "2026-12-05T02:51:51.296056Z",
+      "tags": [
+        "México",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-694253219",
+      "title": "Ford abandona Alemania 100 años después: \"Es el país más caro del mundo para fabricar un coche\"",
+      "summary": "Ford abandona Alemania 100 años después: \"Es el país más caro del mundo para fabricar un coche\"  Xataka",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:52:08.741400Z",
+      "tags": [
+        "Alemania",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-1014816118",
+      "title": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución",
+      "summary": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución  DW.com",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T02:52:58.025035Z",
+      "tags": [
+        "Japón",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-1014816118",
+      "title": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución",
+      "summary": "Japón quiere desarrollar submarinos de propulsión nuclear, a pesar de la Constitución  DW.com",
+      "eventType": "open",
+      "dwellTimeSec": 3.03,
+      "timestamp": "2026-12-05T02:52:59.583938Z",
+      "tags": [
+        "Japón",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-451724781",
+      "title": "Dos jóvenes argentinos auxiliaron a un anciano en Japón y la esposa le escribió a la embajada para agradecerles",
+      "summary": "Dos jóvenes argentinos auxiliaron a un anciano en Japón y la esposa le escribió a la embajada para agradecerles  Clarin.com",
+      "eventType": "skip",
+      "dwellTimeSec": 2.34,
+      "timestamp": "2026-12-05T02:54:05.554992Z",
+      "tags": [
+        "Japón",
+        "Argentina",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-7b18b04b49205096",
+      "title": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana - Investing.com México",
+      "summary": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana Investing.com México - Finanzas, Bolsa y Forex",
+      "eventType": "skip",
+      "dwellTimeSec": 1.91,
+      "timestamp": "2026-12-05T02:55:26.488051Z",
+      "tags": [
+        "Nvidia",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-7b18b04b49205096",
+      "title": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana - Investing.com México",
+      "summary": "La rotación tecnológica y el escándalo de Nvidia le dan alas a la Bolsa Mexicana Investing.com México - Finanzas, Bolsa y Forex",
+      "eventType": "open",
+      "dwellTimeSec": 4.71,
+      "timestamp": "2026-12-05T02:55:32.574269Z",
+      "tags": [
+        "Nvidia",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6c74fbf27972b387",
+      "title": "CEO de Cloudflare advierte que la inteligencia artificial, y no la computación cuántica, es la mayor amenaza para la seguridad",
+      "summary": "El director ejecutivo de Cloudflare, Matthew Prince, advirtió que la inteligencia artificial está en camino de romper algunos de los mecanismos matemáticos que sostienen la seguridad de internet, y ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:02:41.644039Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6c74fbf27972b387",
+      "title": "CEO de Cloudflare advierte que la inteligencia artificial, y no la computación cuántica, es la mayor amenaza para la seguridad",
+      "summary": "El director ejecutivo de Cloudflare, Matthew Prince, advirtió que la inteligencia artificial está en camino de romper algunos de los mecanismos matemáticos que sostienen la seguridad de internet, y ...",
+      "eventType": "open",
+      "dwellTimeSec": 8.64,
+      "timestamp": "2026-12-05T03:02:42.187098Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6c74fbf27972b387",
+      "title": "CEO de Cloudflare advierte que la inteligencia artificial, y no la computación cuántica, es la mayor amenaza para la seguridad",
+      "summary": "El director ejecutivo de Cloudflare, Matthew Prince, advirtió que la inteligencia artificial está en camino de romper algunos de los mecanismos matemáticos que sostienen la seguridad de internet, y ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:02:43.897441Z",
+      "tags": [
+        "Intel Corporation",
+        "Tecnología e IA",
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-aa88590774934ad5",
+      "title": "Alibaba (BABA) Shifts From Nvidia Chips And Signs Vehicle AI Deal",
+      "summary": "Alibaba Group Holding (NYSE:BABA) is shifting some AI hardware budgets from Nvidia chips to domestic suppliers after fresh US export controls. Chinese cloud and internet firms are reportedly reallocating orders toward local GPU makers as access to advanced US chips tightens. Alibaba Cloud has signed an AI framework deal with Desay SV to co-develop edge cloud AI systems for intelligent vehicles in China. The move away from Nvidia hardware and the new Desay SV auto AI agreement both feed into...",
+      "eventType": "read",
+      "dwellTimeSec": 40.13,
+      "timestamp": "2026-12-05T03:04:01.965704Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-743e8f8a182a8d0e",
+      "title": "Cheniere Energy (LNG) Joins The S&P 500 Index",
+      "summary": "Cheniere Energy (NYSE:LNG) is set to join the S&P 500 index, triggering benchmark rebalancing by large index-tracking funds. The index change is expected to prompt billions of US dollars in passive flows as funds align holdings with the new S&P 500 composition. Inclusion in the S&P 500 typically increases trading activity and visibility for a stock as it enters the universe of large institutional portfolios. Cheniere Energy's upcoming move into the S&P 500 index comes against a backdrop of...",
+      "eventType": "read",
+      "dwellTimeSec": 35.4,
+      "timestamp": "2026-12-05T03:05:24.640201Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-743e8f8a182a8d0e",
+      "title": "Cheniere Energy (LNG) Joins The S&P 500 Index",
+      "summary": "Cheniere Energy (NYSE:LNG) is set to join the S&P 500 index, triggering benchmark rebalancing by large index-tracking funds. The index change is expected to prompt billions of US dollars in passive flows as funds align holdings with the new S&P 500 composition. Inclusion in the S&P 500 typically increases trading activity and visibility for a stock as it enters the universe of large institutional portfolios. Cheniere Energy's upcoming move into the S&P 500 index comes against a backdrop of...",
+      "eventType": "skip",
+      "dwellTimeSec": 0.98,
+      "timestamp": "2026-12-05T03:05:26.959501Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-30d78dc3c1204ff9",
+      "title": "Google, Nvidia, OpenAI y Anthropic acordaron con el rey Carlos III diez principios para el desarrollo de la IA",
+      "summary": "El documento establece que las compañías deberán rendir cuentas si desarrollan capacidades peligrosas sin salvaguardas, y que el control final debe ser humano",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:05:38.936644Z",
+      "tags": [
+        "Nvidia Corp.",
+        "Alphabet Google",
+        "Tecnología e IA",
+        "Nvidia",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-0334fea8bce78887",
+      "title": "Rincón de Romos tendrá la Segunda Feria Comunitaria del Maíz; habrá talleres, música, gastronomía y actividades culturales - El Sol del Centro",
+      "summary": "Rincón de Romos tendrá la Segunda Feria Comunitaria del Maíz; habrá talleres, música, gastronomía y actividades culturales - El Sol del Centro El Sol de México",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T03:07:50.869051Z",
+      "tags": [
+        "México",
+        "Tecnología e IA",
+        "Maíz",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-191919297",
+      "title": "Guanajuato otorgará apoyos para comercialización de maíz blanco a productores: conoce las fechas y requisitos",
+      "summary": "Guanajuato otorgará apoyos para comercialización de maíz blanco a productores: conoce las fechas y requisitos  MILENIO",
+      "eventType": "skip",
+      "dwellTimeSec": 1.21,
+      "timestamp": "2026-12-05T07:49:35.039024Z",
+      "tags": [
+        "Maiz",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-277205699",
+      "title": "Expone Secretario de Agricultura apoyos al maíz y trigo durante comparecencia ante el Congreso",
+      "summary": "Expone Secretario de Agricultura apoyos al maíz y trigo durante comparecencia ante el Congreso  www.noroeste.com.mx",
+      "eventType": "read",
+      "dwellTimeSec": 33.3,
+      "timestamp": "2026-12-05T07:50:32.194256Z",
+      "tags": [
+        "Maiz",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-548321128",
+      "title": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados",
+      "summary": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados  Gob MX",
+      "eventType": "bookmark",
+      "dwellTimeSec": 31.97,
+      "timestamp": "2026-12-05T07:51:16.167396Z",
+      "tags": [
+        "Maiz",
+        "Apple Inc.",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-548321128",
+      "title": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados",
+      "summary": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados  Gob MX",
+      "eventType": "read",
+      "dwellTimeSec": 104.41,
+      "timestamp": "2026-12-05T07:52:28.609223Z",
+      "tags": [
+        "Maiz",
+        "Apple Inc.",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-548321128",
+      "title": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados",
+      "summary": "AGRICULTURA abre ventanilla anticipada de pago para maíz blanco en seis estados  Gob MX",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T07:52:30.667878Z",
+      "tags": [
+        "Maíz",
+        "Apple Inc.",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-445680852",
+      "title": "En el programa de semillas de temporaleros, las mujeres también son parte esencial para el gobierno: Secretario de Agricultura",
+      "summary": "En el programa de semillas de temporaleros, las mujeres también son parte esencial para el gobierno: Secretario de Agricultura  Gobierno del Estado de Sinaloa",
+      "eventType": "open",
+      "dwellTimeSec": 6.59,
+      "timestamp": "2026-12-05T07:54:30.437991Z",
+      "tags": [
+        "Agricultura",
+        "Geopolítica y Gobierno",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "skip",
+      "dwellTimeSec": 1.71,
+      "timestamp": "2026-12-05T13:46:47.355517Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "read",
+      "dwellTimeSec": 472.37,
+      "timestamp": "2026-12-05T16:42:50.636651Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-8cd70a23ff165039",
+      "title": "Is Nvidia Stock a Buy Below $140?",
+      "summary": "Nvidia's CEO saga has crushed the stock, but its business and valuation tell a different story.",
+      "eventType": "open",
+      "dwellTimeSec": 5.91,
+      "timestamp": "2026-12-05T16:43:02.764548Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-5ec0147585cd9673",
+      "title": "3 Australian Undervalued Tech Stocks For December 2026",
+      "summary": "Recent probes into Nvidia’s internal controls have reminded investors that headline tech stocks can come with messy governance questions and rich price tags. Australian technology shares that look overlooked on valuation grounds give you a different angle. You are not paying up for hype, you are paying for businesses the market is currently discounting. This article highlights three stocks from an undervalued local tech screen that may deserve a closer look. The three undervalued tech stocks...",
+      "eventType": "open",
+      "dwellTimeSec": 3.09,
+      "timestamp": "2026-12-05T16:43:22.639577Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-c5c68acfecb4c28a",
+      "title": "No rompan el crecimiento económico",
+      "summary": "Si el PIB español no continúa aumentando por encima del 2%, como lo ha hecho en la última legislatura, no será posible mejorar el poder adquisivo ni el Estado de bienestar",
+      "eventType": "read",
+      "dwellTimeSec": 21.09,
+      "timestamp": "2026-12-05T16:44:45.598135Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-0f5e52ee3076f46e",
+      "title": "Qué hay detrás del auge de los restaurantes de carnes a la parrilla en Corea del Norte de los que se regodea el hermético régimen",
+      "summary": "La proliferación de nuevos restaurantes de parrillada evidencia el auge de la clase consumidora en Corea del Norte. Pero, ¿de dónde viene esa prosperidad?",
+      "eventType": "open",
+      "dwellTimeSec": 5.03,
+      "timestamp": "2026-12-05T16:47:30.485887Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-f2a93e29dd8a7ed7",
+      "title": "El gráfico del miedo a la IA: cuanto más inteligencia artificial usa un país, más le teme",
+      "summary": "Aunque nos estamos encontrando la inteligencia artificial hasta en la sopa, la realidad es que su adopción va por barrios y paradójicamente, la IA no ...",
+      "eventType": "read",
+      "dwellTimeSec": 19.45,
+      "timestamp": "2026-12-05T16:48:14.854005Z",
+      "tags": [
+        "Tecnología e IA",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-036c8887816a1923",
+      "title": "La deriva agéntica: el riesgo oculto que degrada el rendimiento de los agentes de IA",
+      "summary": "La deriva agéntica: el riesgo oculto que degrada el rendimiento de los agentes de IA IBM",
+      "eventType": "open",
+      "dwellTimeSec": 4.83,
+      "timestamp": "2026-12-05T16:49:36.231161Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-036c8887816a1923",
+      "title": "La deriva agéntica: el riesgo oculto que degrada el rendimiento de los agentes de IA",
+      "summary": "La deriva agéntica: el riesgo oculto que degrada el rendimiento de los agentes de IA IBM",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-05T16:49:37.088100Z",
+      "tags": [
+        "Tecnología e IA",
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-1d567427f8e50aa6",
+      "title": "Nvidia: el apoyo total de Trump al CEO del gigante tecnológico, Jensen Huang, conlleva un riesgo políticoc onsiderable",
+      "summary": "Nvidia: el apoyo total de Trump al CEO del gigante tecnológico, Jensen Huang, conlleva un riesgo políticoc onsiderable BBC",
+      "eventType": "open",
+      "dwellTimeSec": 4.8,
+      "timestamp": "2026-12-05T22:52:32.422462Z",
+      "tags": [
+        "Nvidia",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6bc99a2f3c217df0",
+      "title": "Los inmigrantes no roban empleos, pero la falta de regulación de la inteligencia artificial sí es una amenaza",
+      "summary": "Los inmigrantes no roban empleos, pero la falta de regulación de la inteligencia artificial sí es una amenaza Telemundo",
+      "eventType": "skip",
+      "dwellTimeSec": 0.64,
+      "timestamp": "2026-12-05T22:53:59.229801Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-7883ccddb08268a2",
+      "title": "Jefa de los servicios de inteligencia británicos advierte de los “riesgos catastróficos” de la inteligencia artificial",
+      "summary": "En un discurso pronunciado en el Foro de Doha, el director de la agencia de inteligencia exterior del Reino Unido, Blaise Metreweli, afirmó que la inteligencia artificial se está utilizando “para ...",
+      "eventType": "skip",
+      "dwellTimeSec": 1.69,
+      "timestamp": "2026-12-05T22:54:06.076260Z",
+      "tags": [
+        "Inteligencia Artificial",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-34d933aef1329668",
+      "title": "Is OpenAI's Pain Anthropic's Gain?",
+      "summary": "AI stocks plunged on Friday on downbeat news from OpenAI, but Anthropic was a winner.",
+      "eventType": "open",
+      "dwellTimeSec": 5.3,
+      "timestamp": "2026-12-05T22:54:19.039902Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-fdcb9b20cf42fd00",
+      "title": "MU, SNDK Valuations Sink As Analysts Bet On Memory Bust — Beth Kindig Explains Why Wall Street Could Be Wrong",
+      "summary": "Kindig believes investors could be underestimating the next phase of the artificial intelligence-driven memory boom.",
+      "eventType": "open",
+      "dwellTimeSec": 4.08,
+      "timestamp": "2026-12-06T17:20:37.982510Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-dc725bb62da4c592",
+      "title": "Zscaler (ZS) Unveils AI Guard To Inspect Live Audio Threats In Enterprise AI",
+      "summary": "Zscaler (NasdaqGS: ZS) introduced AI Guard, a real-time audio inspection tool for enterprise AI security. The product uses NVIDIA Nemotron 3.5 ASR to transcribe and inspect audio streams directly on Zscaler's platform. AI Guard targets emerging threats that use audio files and voice inputs as a path into corporate AI workflows. The launch of AI Guard with NVIDIA Nemotron 3.5 ASR is only one part of the broader Zscaler story for investors. We have also spotted 1 warning sign worth knowing...",
+      "eventType": "open",
+      "dwellTimeSec": 6.38,
+      "timestamp": "2026-12-07T04:03:53.638151Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-0f2ce939c6615498",
+      "title": "Dow Jones Futures Rise With Nvidia In Focus. 23-Hour Trading Begins Tonight.",
+      "summary": "Futures opened with Nvidia accounting adding to stock market concerns. 23-hour trading starting Sunday night.",
+      "eventType": "open",
+      "dwellTimeSec": 8.31,
+      "timestamp": "2026-12-07T04:04:05.810420Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-0f2ce939c6615498",
+      "title": "Dow Jones Futures Rise With Nvidia In Focus. 23-Hour Trading Begins Tonight.",
+      "summary": "Futures opened with Nvidia accounting adding to stock market concerns. 23-hour trading starting Sunday night.",
+      "eventType": "open",
+      "dwellTimeSec": 7.19,
+      "timestamp": "2026-12-07T04:04:15.785964Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-1a4cc6e43c9a3d9b",
+      "title": "Stock Futures Edge Higher Ahead of Historic 23-Hour Trading Launch and Fed Week",
+      "summary": "Futures are staying, 23-hour trading starts for five exchanges, the Fed meets, and Nvidia’s CEO Jensen Huang heads back to Capitol Hill.",
+      "eventType": "open",
+      "dwellTimeSec": 5.66,
+      "timestamp": "2026-12-07T04:04:25.527511Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-d58d7ab3bd18ad7c",
+      "title": "Prediction: Here's Where I Expect the Stock Market to Finish 2027",
+      "summary": "My forecast starts by assuming analysts are too upbeat about 2027.",
+      "eventType": "open",
+      "dwellTimeSec": 5.73,
+      "timestamp": "2026-12-07T04:04:56.293278Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-eecff1819ae07876",
+      "title": "Eisenkot anuncia que formará un \"gobierno de emergencia\" en minoría",
+      "summary": "El exjefe militar que busca desplazar al primer ministro Benjamin Netanyahu informó al presidente que formó un gobierno, lo que se espera enfrente un voto de confianza en los próximos días en el Parlamento.",
+      "eventType": "open",
+      "dwellTimeSec": 3.41,
+      "timestamp": "2026-12-07T04:05:06.865965Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-eecff1819ae07876",
+      "title": "Eisenkot anuncia que formará un \"gobierno de emergencia\" en minoría",
+      "summary": "El exjefe militar que busca desplazar al primer ministro Benjamin Netanyahu informó al presidente que formó un gobierno, lo que se espera enfrente un voto de confianza en los próximos días en el Parlamento.",
+      "eventType": "skip",
+      "dwellTimeSec": 1.25,
+      "timestamp": "2026-12-07T04:05:08.887903Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-f6151bbd7556de55",
+      "title": "Francia, Italia y España podrían reformar la UE, afirma Marine Le Pen",
+      "summary": "\"El renacimiento de Europa que queremos ya ha comenzado en Italia y, esperamos, llegará pronto a Francia\", aseguró la líder francesa, quien encabeza los sondeos de opinión para las elecciones presidenciales de abril.",
+      "eventType": "skip",
+      "dwellTimeSec": 2.17,
+      "timestamp": "2026-12-07T04:12:30.974993Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-fdd70a65a6a56b33",
+      "title": "Creció el déficit comercial de EU con México; con China es mayor",
+      "summary": "Creció el déficit comercial de EU con México; con China es mayor La Jornada",
+      "eventType": "read",
+      "dwellTimeSec": 147.79,
+      "timestamp": "2026-12-07T04:15:04.834286Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-fdd70a65a6a56b33",
+      "title": "Creció el déficit comercial de EU con México; con China es mayor",
+      "summary": "Creció el déficit comercial de EU con México; con China es mayor La Jornada",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-07T04:15:07.423206Z",
+      "tags": [
+        "México",
+        "China",
+        "Tecnología e IA",
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-8b5376bf79ed4c20",
+      "title": "Macro Hedge Funds Just Couldn’t Resist the AI Stock Boom",
+      "summary": "Macro funds that normally offer investors returns that aren’t correlated with equity markets are increasingly exposed to tech stocks.",
+      "eventType": "open",
+      "dwellTimeSec": 8.3,
+      "timestamp": "2026-12-07T04:15:51.529736Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-6bea1d0d0491bcd6",
+      "title": "México y Canadá: alianza estratégica en el nuevo orden económico",
+      "summary": "En un entorno global marcado por la reconfiguración de las cadenas de suministro, la competencia por atraer inversión y la necesidad de crecimiento sostenible, México y Canadá tienen ante sí una ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-07T04:42:37.664024Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6bea1d0d0491bcd6",
+      "title": "México y Canadá: alianza estratégica en el nuevo orden económico",
+      "summary": "En un entorno global marcado por la reconfiguración de las cadenas de suministro, la competencia por atraer inversión y la necesidad de crecimiento sostenible, México y Canadá tienen ante sí una ...",
+      "eventType": "open",
+      "dwellTimeSec": 3.8,
+      "timestamp": "2026-12-07T04:42:38.681214Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6bea1d0d0491bcd6",
+      "title": "México y Canadá: alianza estratégica en el nuevo orden económico",
+      "summary": "En un entorno global marcado por la reconfiguración de las cadenas de suministro, la competencia por atraer inversión y la necesidad de crecimiento sostenible, México y Canadá tienen ante sí una ...",
+      "eventType": "read",
+      "dwellTimeSec": 636.23,
+      "timestamp": "2026-12-07T04:53:16.232823Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-4e2dbcaad05a810e",
+      "title": "IA o ferrocarriles: ¿cuál fue la tecnología que más pesó en los mercados de su época?",
+      "summary": "La inteligencia artificial (IA) ya concentra cerca del 30% del valor de mercado de las 100 mayores empresas estadounidenses, una proporción que solo fue superada por los trenes en el siglo XIX.",
+      "eventType": "skip",
+      "dwellTimeSec": 0.85,
+      "timestamp": "2026-12-07T04:53:25.587139Z",
+      "tags": [
+        "Tecnología e IA",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-4e2dbcaad05a810e",
+      "title": "IA o ferrocarriles: ¿cuál fue la tecnología que más pesó en los mercados de su época?",
+      "summary": "La inteligencia artificial (IA) ya concentra cerca del 30% del valor de mercado de las 100 mayores empresas estadounidenses, una proporción que solo fue superada por los trenes en el siglo XIX.",
+      "eventType": "open",
+      "dwellTimeSec": 10.47,
+      "timestamp": "2026-12-07T04:53:38.148186Z",
+      "tags": [
+        "Tecnología e IA",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-167864045",
+      "title": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal",
+      "summary": "Cerca de 10 mil productores de maíz siguen sin recibir los 400 pesos del apoyo estatal  El Sol de México",
+      "eventType": "open",
+      "dwellTimeSec": 9.4,
+      "timestamp": "2026-12-07T04:54:28.560195Z",
+      "tags": [
+        "Maíz",
+        "México",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-7d01e056f3d72fdd",
+      "title": "Microsoft And 2 Top Undervalued Stocks To Watch",
+      "summary": "With the Federal Reserve expected to lift interest rates again to tackle stubborn inflation, investors are being paid to care about cash flows. Expensive borrowing and higher discount rates can put pressure on richly priced stories, while companies that generate solid cash today yet trade below intrinsic value start to look more interesting. This article walks through three such stocks and how this cash focused lens can help. The three stocks highlighted below are just a sample set. The full...",
+      "eventType": "read",
+      "dwellTimeSec": 1293.32,
+      "timestamp": "2026-12-07T11:39:43.127549Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-cd30c533fdc844ba",
+      "title": "Cramer Says Jensen Huang Needs a Trump Pardon to Keep Running Nvidia",
+      "summary": "Jim Cramer says Huang needs a Trump pardon after Senate testimony, and he is steering investors toward AMD over Nvidia.",
+      "eventType": "open",
+      "dwellTimeSec": 7.38,
+      "timestamp": "2026-12-07T11:40:02.209039Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-19f167d94b4cf858",
+      "title": "Feijóo se declara favorable a una coalición con la extrema derecha",
+      "summary": "El líder del PP defendió \"una coalición bien fundada, bien fundamentada\" con Vox que dé \"estabilidad\" a España.",
+      "eventType": "skip",
+      "dwellTimeSec": 2.15,
+      "timestamp": "2026-12-07T11:40:40.119348Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-d1d96964c1e7439e",
+      "title": "Inflación ‘sorprende’ a diciembre: Se desacelera a 4.21%, la más baja desde 2021",
+      "summary": "La inflación en México despidió el 2024 con un notable enfriamiento hasta ubicarse en 4.21 por ciento anual en diciembre, desde el 4.55 por ciento anual reportado en noviembre, y ante su desempeño, ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-07T11:40:49.843636Z",
+      "tags": [
+        "México",
+        "Macroeconomía e Inflación",
+        "Tecnología e IA",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-d1d96964c1e7439e",
+      "title": "Inflación ‘sorprende’ a diciembre: Se desacelera a 4.21%, la más baja desde 2021",
+      "summary": "La inflación en México despidió el 2024 con un notable enfriamiento hasta ubicarse en 4.21 por ciento anual en diciembre, desde el 4.55 por ciento anual reportado en noviembre, y ante su desempeño, ...",
+      "eventType": "open",
+      "dwellTimeSec": 13.58,
+      "timestamp": "2026-12-07T11:41:08.847983Z",
+      "tags": [
+        "Macroeconomía e Inflación",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-a9001b083dc10c82",
+      "title": "Manifestantes opositores exigen a Sheinbaum una renovación del INE para las elecciones de 2027",
+      "summary": "Miles de manifestantes opositores al Gobierno de Claudia Sheinbaum salieron a las calles de Ciudad de México y otras ciudades del país, para exigir un organismo electoral independiente de cara a las elecciones federales de 2027. El Instituto Nacional Electoral (INE) atraviesa una crisis tras la renuncia de Guadalupe Taddei Zavala a la presidencia de la institución por presuntos actos de corrupción.",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-07T13:34:14.039408Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-a9001b083dc10c82",
+      "title": "Manifestantes opositores exigen a Sheinbaum una renovación del INE para las elecciones de 2027",
+      "summary": "Miles de manifestantes opositores al Gobierno de Claudia Sheinbaum salieron a las calles de Ciudad de México y otras ciudades del país, para exigir un organismo electoral independiente de cara a las elecciones federales de 2027. El Instituto Nacional Electoral (INE) atraviesa una crisis tras la renuncia de Guadalupe Taddei Zavala a la presidencia de la institución por presuntos actos de corrupción.",
+      "eventType": "open",
+      "dwellTimeSec": 5.05,
+      "timestamp": "2026-12-07T13:34:14.433868Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-967d41d517ad9ae8",
+      "title": "Un ciberataque paraliza la red mundial de fábricas de LG que suministran baterías a Tesla, GM y Hyundai",
+      "summary": "Cuando pensamos en una fábrica de coches, es fácil que nos vengan a la cabeza enormes instalaciones en las que cientos de robots trabajan de manera coordinada. Pero detrás de cada vehículo hay también una red de proveedores repartidos por distintos países y una infraestructura informática que permite organizar buena parte de esa actividad. En la industria del coche eléctrico, donde las baterías son uno de los componentes fundamentales, esta interdependencia adquiere especial relevancia. Y nos deja ante una situación en la que un problema informático puede acabar teniendo consecuencias a miles de kilómetros de distancia. El último ejemplo de esta vulnerabilidad lo encontramos en LG Energy Solution, uno de los grandes fabricantes de baterías del mundo. La compañía surcoreana ha comunicado este lunes que suspendió la producción en todas sus plantas tras detectar un ciberataque externo durante la madrugada del domingo 6 de diciembre. Según recoge Reuters , la empresa decidió desconectar preventivamente sus sistemas de red para evitar que el incidente ocasionara más daños. La interrupción de la actividad industrial fue, por tanto, consecuencia de una medida de seguridad adoptada por la propia compañía. Para hacernos una idea de la dimensión del incidente, LG Energy Solution cuenta con centros de producción en países como Estados Unidos, Canadá, Corea del Sur, China, Polonia e Indonesia . Según informa la agencia surcoreana Yonhap , a las 15:00 de este lunes, hora de Corea del Sur, siete de sus 15 instalaciones habían retomado la actividad. La empresa asegura haber desplegado una solución para hacer frente al ataque y está trabajando en la reanudación progresiva de las operaciones, previa comprobación de la seguridad de cada fábrica. Por ahora, no ha anunciado cuándo espera completar ese proceso. Otro ciberataque que ha cruzado fronteras Estamos hablando de una compañía que ocupa una posición destacada en el mercado de las baterías para vehículos electrificados, especialmente fuera de China. Los últimos datos de SNE Research , correspondientes a los diez primeros meses de 2026, sitúan a LG Energy Solution como el tercer mayor proveedor mundial, con una cuota del 7,8% medida en función de la capacidad de las baterías instaladas en los vehículos matriculados durante ese periodo. Cuando la consultora excluye el mercado chino , donde los fabricantes locales tienen un peso considerable, la firma surcoreana asciende a la segunda posición y alcanza una cuota del 15,7%. Entre sus clientes encontramos a Tesla, General Motors, Hyundai y Volkswagen , aunque la relación con algunos de ellos va más allá del suministro de baterías. La compañía mantiene empresas conjuntas con General Motors y Hyundai para fabricar estos componentes. Por ahora, no se han confirmado interrupciones en las cadenas de montaje de estas marcas como consecuencia del ataque. Reuters Cho Hyun-ryul , analista de Samsung Securities, explica que las existencias de baterías para automóviles pueden ayudar a amortiguar el impacto de la paralización. Pero las baterías de LG Energy Solution no solo acaban en vehículos. La compañía también fabrica baterías para sistemas de almacenamiento energético (ESS, por sus siglas en inglés), que permiten almacenar energía eléctrica para utilizarla cuando sea necesario y tienen aplicaciones en instalaciones de energías renovables y centros de datos . Es precisamente en este negocio donde Cho anticipa un impacto económico más inmediato debido al reducido nivel de existencias. El analista estima que la interrupción de la producción puede reducir los ingresos de este segmento en unos 33 millones de dólares diarios. En Xataka Bill Gates advierte: rehacer el software de bancos y hospitales en la era de la IA llevará \"cinco años de trabajo\" Las alertas de seguridad también han llegado a otras empresas del grupo. LG CNS, su proveedor de servicios informáticos, ha detectado indicios de intrusión en los sistemas de escritorio en la nube que gestiona para varias filiales, aunque no se han confirmado filtraciones de información personal o de clientes . Por su parte, LG Electronics ha trasladado temporalmente el trabajo a entornos informáticos locales mientras realiza comprobaciones de seguridad, sin confirmar que haya sido víctima de un ciberataque. Todavía no sabemos si existe una relación entre estos incidentes ni si el fabricante de baterías ha sufrido un ataque de ransomware . Lo sucedido se enmarca en un escenario global en el que los ciberataques están afectando a empresas, entidades financieras y organismos públicos de distintos países. A ello se suma el creciente uso de herramientas de inteligencia artificial en operaciones maliciosas, que permiten a los atacantes acelerar y automatizar distintas fases de su actividad. Aunque no hay evidencias públicas de que se haya utilizado IA en el ataque contra LG, el incidente nos recuerda que las consecuencias de estas amenazas pueden ir mucho más allá del robo de información. Imágenes | LG Energy Solutions En Xataka | La carrera secreta de la NSA para frenar a la IA: \"No hay forma de mantener un monopolio sobre las matemáticas\" - La noticia Un ciberataque paraliza la red mundial de fábricas de LG que suministran baterías a Tesla, GM y Hyundai fue publicada originalmente en Xataka por Javier Marquez .",
+      "eventType": "read",
+      "dwellTimeSec": 17.18,
+      "timestamp": "2026-12-07T20:53:12.182945Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-37dbff1a073e32d4",
+      "title": "Satya Nadella, CEO de Microsoft: \"Las empresas que ganen no serán las que usen más IA\"",
+      "summary": "Satya Nadella, consejero delegado de Microsoft, ha publicado uno de sus habituales ensayos en su perfil de X titulado \"Las dos fronteras de la inteligencia\". En él hace un interesante análisis sobre la importancia de separar la carrera por construir modelos más capaces de la carrera por aprovecharlos en la economía real, asegurando que la segunda es tan importante como la primera ya que decide si una empresa rentabiliza o no esa tecnología. Su tesis se resume en una pregunta: ¿cuánta inteligencia vale una tarea concreta? Dado que Microsoft vende el acceso a esos modelos , el mensaje de su CEO es más llamativo porque en este asunto es juez y parte a la vez. Dos fronteras, dos debates . Nadella considera que la primera frontera es la de construir nueva IA. Es decir, modelos más capaces y potentes. Reconoce que su ritmo está en discusión porque aún no se sabe escalarlos garantizando que sean seguros , sobre todo en terrenos como la ciberseguridad o la biología. Ese debate le parece legítimo, pero su ensayo se centra en la segunda frontera: qué se consigue con esa inteligencia y a qué coste. En Xataka Satya Nadella, CEO de Microsoft: \"Si todo el valor se concentra en unos pocos modelos IA, la economía política no lo tolerará\" A esa segunda frontera la llama \"la frontera del coste al resultado\" y determina cuánto cuesta lograr un resultado concreto con IA. \"La inteligencia es un insumo del crecimiento económico, no una medida de este\". Por eso exige que cada sistema produzca un resultado verificable. Sin un camino claro hacia esos resultados, el uso de la IA se convierte en un coste y no en un activo, así que las pruebas que evalúan el sistema deben medir si la IA que se está usando es la adecuada o está sobredimensionada para la tarea. Cuánta inteligencia vale una tarea. Para argumentar su teoría, Nadella recurre a George Stigler, un economista de Chicago que publicó en 1961 un estudio sobre la economía de la información. Stigler explicó que buscar información cuesta y que cada búsqueda aporta menos que la anterior, de modo que compensa buscar más cuando los precios varían mucho. Nadella propone aplicar el mismo principio a la IA, de forma que la pregunta pasa a ser: ¿cuánta inteligencia vale cada tarea? Usar un modelo puntero para una reclamación rutinaria es como enviar un camión articulado a repartir una carta. Llega, sí, pero se paga el sobrecoste de un camión para repartir algo que cabe en un bolsillo, y una moto bastaría para el reparto diario. Nadella sostiene que la IA ya tiene potencia de sobra \"para buena parte de nuestro trabajo de oficina diario, los modelos ya son más que capaces\". Para esos casos propone el uso de los motores de decisión ( decision engines ), clasificadores que eligen en milisegundos entre una serie de opciones definidas y por una fracción del coste de un LLM. En definitiva, lo que viene siendo no matar moscas a cañonazos. El caso de Unilever y Copilot Fusion . En su publicación, Nadella pone el ejemplo concreto de Unilever, que montó con Microsoft un sistema para procesar reclamaciones comerciales. Empezó con un modelo de frontera con el que creó un banco de pruebas y recopiló registros de cómo se resolvía cada caso. Con esos registros ajustó modelos de pesos abiertos, que cualquiera puede descargar y ejecutar en su propia infraestructura. El resultado fue comparable al del modelo de frontera, pero a una fracción de su coste, y Unilever conservó todo el valor de su propiedad intelectual. El segundo ejemplo, el que coloca a Microsoft como parte interesada, es GitHub Copilot Fusion, un modo del asistente de programación de Microsoft que decide si una tarea la resuelve un modelo en solitario o varios combinados. Nadella afirma que lidera el índice de agentes de código de Artificial Analysis . En su evaluación de octubre , Fusion sacó 60 puntos frente a los 62 de Claude Code con Opus 5.5 Max y costó la mitad por tarea. El detalle que no menciona Nadella, sin embargo, es que GitHub financió esa evaluación , por lo que conviene tomar el dato con pinzas. Richard Socher, CEO de Recursive y experto automejora recursiva: \"No hay un camino para que la IA termine con la humanidad\" Dónde está la ventaja . Con estos casos, Nadella propone cinco pasos. Aunque parezca ilógico, lo primero que hay que poner sobre la mesa es el resultado; después escribir las valoraciones de negocio; buscar el modelo adecuado, aunque no sea el último o el más potente; enrutar por dificultad y repetir el ciclo. Nadella asegura que él mismo aplica ese método: \"La última vez que elegí un modelo fue nunca\". Ahora solo escoge el nivel de esfuerzo. Y si el coste por resultado baja, afirma: \"La eficiencia se convierte en crecimiento\", porque se abordan tareas que antes no compensaban. Es la paradoja de Jevons , que en 1865 observó que, al hacerse más eficiente el uso del carbón, su consumo total subió. La conclusión de Nadella es que, si todas las empresas usan los mismos modelos del mismo modo, llegarán a las mismas respuestas y la ventaja saldrá de sus registros, su contexto y su feedback. Es una idea que ya planteó con el capital de tokens, y que se resume en que los proveedores venden modelos de IA, pero la ventaja real la construye cada empresa implantándola de la forma más adecuada a los resultados que quiera obtener. La paradoja está en que, quien lo dice, da la casualidad de que también vende esa IA. En Xataka | Llevamos años preguntándonos cuántos empleos destruirá la IA. Satya Nadella tiene otra teoría: estamos haciendo mal la pregunta Imagen | Microsoft - La noticia Satya Nadella, CEO de Microsoft: \"Las empresas que ganen no serán las que usen más IA\" fue publicada originalmente en Xataka por Rubén Andrés .",
+      "eventType": "read",
+      "dwellTimeSec": 68.52,
+      "timestamp": "2026-12-07T20:55:33.117095Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-42103a1fc293d029",
+      "title": "EEUU suspende temporalmente inspecciones de aguacate en el occidente de México debido a protestas",
+      "summary": "EEUU suspende temporalmente inspecciones de aguacate en el occidente de México debido a protestas Yahoo",
+      "eventType": "skip",
+      "dwellTimeSec": 1.41,
+      "timestamp": "2026-12-08T00:34:49.577501Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-98a3a67d5b5c0504",
+      "title": "Récords y una final histórica marcan el paso de México en el Campeonato Mundial de Natación en piscina corta 2026",
+      "summary": "Récords y una final histórica marcan el paso de México en el Campeonato Mundial de Natación en piscina corta 2026 Gob MX",
+      "eventType": "open",
+      "dwellTimeSec": 3.58,
+      "timestamp": "2026-12-08T00:34:57.742163Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "search-7037008",
+      "title": "Ratio deuda/activos de Jabil Inc. – VIE:JBLI",
+      "summary": "Ratio deuda/activos de Jabil Inc. – VIE:JBLI  TradingView",
+      "eventType": "open",
+      "dwellTimeSec": 4.66,
+      "timestamp": "2026-12-08T20:23:13.640760Z",
+      "tags": [
+        "Jabil Inc.",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "search-787987837",
+      "title": "¿Por qué cae hoy la acción de Jabil? - Investing.com México",
+      "summary": "¿Por qué cae hoy la acción de Jabil?  Investing.com México - Finanzas, Bolsa y Forex",
+      "eventType": "skip",
+      "dwellTimeSec": 0.85,
+      "timestamp": "2026-12-08T20:23:21.441603Z",
+      "tags": [
+        "Jabil Inc.",
+        "México",
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "search-787987837",
+      "title": "¿Por qué cae hoy la acción de Jabil? - Investing.com México",
+      "summary": "¿Por qué cae hoy la acción de Jabil?  Investing.com México - Finanzas, Bolsa y Forex",
+      "eventType": "skip",
+      "dwellTimeSec": 1.11,
+      "timestamp": "2026-12-08T20:23:28.924319Z",
+      "tags": [
+        "Jabil Inc.",
+        "México",
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "search-787987837",
+      "title": "¿Por qué cae hoy la acción de Jabil? - Investing.com México",
+      "summary": "¿Por qué cae hoy la acción de Jabil?  Investing.com México - Finanzas, Bolsa y Forex",
+      "eventType": "read",
+      "dwellTimeSec": 89.01,
+      "timestamp": "2026-12-08T20:25:00.255930Z",
+      "tags": [
+        "Jabil Inc.",
+        "México",
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-9ef9294021dff832",
+      "title": "Qué consecuencias puede tener para la humanidad la carrera armamentística que se está desarrollando en el espacio",
+      "summary": "EE.UU., China, Rusia e India han completado pruebas cinéticas antisatélite destructivas en órbita. Otros nueve países también están desarrollando sistemas similares de \"contramedidas espaciales\".",
+      "eventType": "skip",
+      "dwellTimeSec": 2.52,
+      "timestamp": "2026-12-08T20:25:15.704360Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-ff3d15a34cf87dca",
+      "title": "Francia ha decidido pasar de Windows a Linux: cuánto ahorraría España si abrazara el software libre en la administración",
+      "summary": "En un movimiento de soberanía (o chovinismo), el Gobierno de Francia anunció esta primavera que la DINUM , su dirección interministerial de lo digital, abandonará Windows y pasará sus ordenadores a Linux , y que todos los ministerios deben presentar antes del otoño un plan para reducir \" su dependencia extraeuropea \". La DINUM apenas tiene unos 250 puestos de trabajo, pero el plan va mucho más allá del sistema operativo: alcanza también a las herramientas colaborativas, los antivirus, la IA, las bases de datos o la virtualización. \"El Gobierno ya no puede limitarse a reconocer su dependencia; debe liberarse de ella. Debemos reducir nuestra dependencia de las herramientas estadounidenses y recuperar el control de nuestro futuro digital. Ya no podemos aceptar que nuestros datos, nuestras infraestructuras y nuestras decisiones estratégicas dependan de soluciones sobre las que no tenemos ningún control, ya sea en materia de normas, tarifas, desarrollos o riesgos\", declaró el ministro de Acción y Cuentas Públicas, David Amiel. En Xataka Para \"independizarse\" tecnológicamente de EEUU, la Unión Europea ya tiene plan: cuatro medidas desesperadas Esta apuesta por la soberanía oculta también un ahorro de gasto en licencias de software privado frente a la gratuidad del software libre. Ya existen alternativas, como LliureX , la distribución GNU/Linux valenciana destinada a la docencia educativa. Los más viejos del lugar recordarán Guadalinex , otra distribución Linux educativa promovida por la Junta de Andalucía en 2004 y descontinuada en 2018, que el que escribe estas líneas usó en sus años de instituto en Almería, y Linex , la primera distribución española de GNU/Linux, impulsada por la Junta de Extremadura en 2001 y también liquidada. Su caso es aleccionador : funcionó razonablemente en educación y sanidad, pero nunca llegó a penetrar del todo en la administración general de la comunidad; en 2011, cuando el proyecto pasó a una fundación por recortes presupuestarios, solo el 1% de los puestos lo usaba, y en 2024 la Junta eliminó formalmente la obligatoriedad de usarlo. Las cuentas para España ¿Cuánto gasta España en software privativo con alternativas libres y gratuitas? Es difícil saberlo . \"No tenemos estimaciones. Sería interesante hacerlas, pero es un trabajo de bucear en los oscuros secretos de nuestras administraciones\", responde a Xataka Xnet , el instituto para la digitalización democrática. Desde la Free Software Foundation Europe , su jefe de programas, Johannes Näder, explica a Xataka que \"la soberanía tecnológica requiere software que cualquier persona pueda utilizar, estudiar, compartir y mejorar. El software libre permite a las administraciones públicas españolas controlar la tecnología sobre la que los servicios públicos e infraestructura pública dependen. España debe dar prioridad al software libre en la contratación pública y garantizar que todo el software desarrollado con dinero público se publique como software libre\". Pero ellos tampoco saben estimar cuánto gasta España u otros países en software con licencia. En Xataka A medida que la desconfianza hacia Palantir se extiende por Europa, una empresa francesa quiere ser la alternativa \"Migrar al software libre y su mantenimiento a largo plazo requiere inversión, pero esa inversión crea capacidades públicas longevas. Se suele pasar por alto que seguir dependiendo de ecosistemas propietarios también conlleva costes, como subidas de precios futuras y migraciones costosas. Las comparaciones de costes deben tener todo esto en cuenta\", añaden desde la Free Software Foundation Europe. En 2025 la inversión pública en tecnologías de la información y la comunicación en España alcanzó los 6.018 millones de euros, de los que los servicios supusieron alrededor de un 45% (unos 2.687 millones) y el software, un 18% (unos 1.102 millones), según Tenderstool . Entre los grandes beneficiarios figuran Telefónica, Indra, Inetum, Orange y Accenture. En Cataluña, 320 millones de euros (más IVA) se ha llevado recientemente la empresa francesa Inetum por el acuerdo marco para suministrar a la Generalitat catalana las licencias y productos de Microsoft durante los próximos cuatro años. A nivel de la Universidad de Salamanca, su profesor asociado en la Facultad de Ciencias, Rodrigo Santamaría , ha calculado en cerca de un millón y medio de euros el gasto ejecutado en licencias solo en 2025, de las cuales el 46%, unos 650.000 euros , iría para Google y Microsoft. Aunque no hemos sido capaces de calcular cuánto ahorraría España de migrar al software libre, sí sabemos que el ahorro no sería ni inmediato ni automático. Múnich, que llegó a pasar sus puestos de trabajo a su propia distribución, LiMux, decidió en 2017 devolver sus 29.000 ordenadores a Windows en una operación de cerca de 50 millones de euros. Y en Dinamarca, el intento de sustituir Microsoft Office por una alternativa abierta también ha empezado a torcerse . Lo que sí ganaría España es soberanía: más control sobre la tecnología que usa, sobre lo que paga por ella y sobre quién gestiona sus datos. Imagen | Becomes Co , Safar Safarov En Xataka | Independizarse del buscador de Google parece imposible. El Parlamento Europeo acaba de demostrar que no lo es En Xataka | Europa está pasando de las palabras a la acción en su \"independencia\" de Microsoft y Google. Primer paso: los datos críticos En Xataka | Europa prepara 50.000 millones de euros para sus empresas de tecnología. La pregunta es si es suficiente para competir con EEUU y China - La noticia Francia ha decidido pasar de Windows a Linux: cuánto ahorraría España si abrazara el software libre en la administración fue publicada originalmente en Xataka por Fermín Grodira .",
+      "eventType": "skip",
+      "dwellTimeSec": 1.48,
+      "timestamp": "2026-12-08T20:26:05.774132Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-cdae65e70e487144",
+      "title": "10 años de ventas de coches, en un solo gráfico que explica por qué Europa mira de reojo a China",
+      "summary": "Una conversación bastante recurrente que tengo con mi padre es la cantidad de coches de marcas \"nuevas\" que está viendo últimamente por la calle y quien dice \"nuevas\", dice chinas. Más allá de la subjetiva percepción, hay una realidad detrás a la que responde este gráfico: quién vendía más coches hace diez años y quién lo hace hoy . Resumido en una línea: arriba hay estabilidad, en el centro hay erosión y abajo una auténtica revolución china. El gráfico es obra de Visual Capitalist y para su elaboración ha empleado datos de F&I Tools , BYD , OICA y Focus2Move , esto es, no hay un organismo oficial que cuantifique ventas y las ordene y además son ventas, no producción ni matriculaciones. En cualquier caso, sirve como canario en la mina del sector, porque se está moviendo y mucho. Esta década de evolución de ventas de coches es un espejo de un reordenación industrial que habla alto y claro: hay tres fabricantes chinos que entran en el top mundial de ventas apoyados por una base industrial enorme. De hecho, China ha producido 34,5 millones de vehículos y lleva 17 años consecutivos como el mayor mercado automovilístico mundial, como recoge Car News China . Eso sí, vender más no implica necesariamente ganar más y lo vemos con un ejemplo: Volkswagen vendió 8,98 millones de vehículos frente a 7,27 millones de Hyundai-Kia, pero el resultado operativo de VW fue de unos 10.400 millones de dólares (8.900 millones de euros) frente a los 13.950 millones de dólares de Hyundai y Kia, según el Korea Herald . Dicho esto, la \"competición\" está adulterada por la regulación: las normativas y aranceles deciden qué coches se pueden vender y a qué coste. Un par de ejemplos aplicados para la UE: Europa obliga a cada fabricante a reducir sus emisiones medias de CO2 y multa el exceso , lo que empuja a vender eléctricos. Hoy la norma vigente exige un 100% de reducción en 2035, pero se está revisando a la baja y aún no hay cifra definitiva. Además, también la UE grava los eléctricos e híbridos chinos , lo que se traduce en tratar de frenar su entrada en Europa. En Xataka La ITV alemana ya tiene claro cuáles son los coches más y menos fiables: Mazda y Tesla son las dos caras de la moneda Así han cambiado las ventas de coches a escala mundial en una década En el gráfico, cada empresa es una cinta que va de 2015 a 2025 engordando o adelgazando en función del volumen: el orden del eje vertical indica el puesto en el ranking y el color sirve para identificar el país de origen. Verás que hay cintas que desaparecen o aparecen con el tiempo: son fabricantes que salen de ese top 15 o entran en él. Algunas anotaciones a considerar: las ventas de Hyundai en 2025 incluyen a Kia y Fiat Chrysler y PSA se fusionaron como Stellantis en 2021. Para empezar, los líderes absolutos siguen siéndolo diez años después: Toyota y Volkswagen se reparten el oro y la plata, aunque hace una década la diferencia era tremendamente ajustada, pero ahora hay una brecha de más de dos millones de coches. De hecho, Volkswagen es la primera de las tres empresas alemanas (el histórico motor, en todos los sentidos, de Europa) del gráfico y también a la que peor le va si consideramos la tendencia: BMW y Mercedes aparecen en los últimos puestos del ranking y aunque sus cifras apenas han variado, al menos han crecido ligeramente. El tercer y cuarto puesto sigue siendo para Hyundai-Kia y General Motors, si bien a lo largo de esta década han llegado a intercambiar puestos. Así, la primera empezó en 2015 con 8 millones de coches vendidos y en 2025 estaba en 7,3 y GM ha pasado de 7,5 a 6,2 millones. Pero donde verdaderamente hay más agitación es en la zona media baja del ranking: Ford baja de 6,4 a 4,7 millones, Nissan de 5,2 a unos 3,2 millones y Honda de 4,5 a 3,5 millones. Renault también cae de 3 a 2,3 millones. Ni siquiera Stellantis, que suma fuerzas de Fiat (4,9) y PSA (3), aguanta el devenir de la década: ahora juntos venden 5,6 millones. De la lista desaparecen Mazda y SAIC, algo llamativo lo de esta última habida cuenta de la fuerza con la que China está irrumpiendo . A juzgar por la velocidad de su ascenso, los recién llegados apuntan a revolucionar zonas más nobles: BYD ha entrado y ya vende 4,6 millones de coches y Geely y Changan rondan los tres millones. En Xataka | La industria automovilística de turismos de Europa, en un revelador mapa que deja claro quién es el verdadero \"motor\" de la UE En Xataka | Todas las plantas de automóviles de Europa (incluidas las pocas de baterías eléctricas), en un mapa Portada | Visual Capitalist - La noticia 10 años de ventas de coches, en un solo gráfico que explica por qué Europa mira de reojo a China fue publicada originalmente en Xataka por Eva R. de Luis .",
+      "eventType": "open",
+      "dwellTimeSec": 11.93,
+      "timestamp": "2026-12-08T20:26:39.421862Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-b8a3d12e60384853",
+      "title": "EU vuelve a batir su récord de compras de bienes a México en octubre con 67,044 mdd",
+      "summary": "Las importaciones estadounidenses de mercancías mexicanas crecieron 38.3% anual en octubre. En diez meses, EU ya compró a México más que en todo 2025.",
+      "eventType": "read",
+      "dwellTimeSec": 15.4,
+      "timestamp": "2026-12-09T02:56:46.336140Z",
+      "tags": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3a10f35c4bd72d8e",
+      "title": "Alemania: preocupación tras la histórica victoria de la AfD",
+      "summary": "Ulrich Siegmund, del partido ultraderechista Alternativa para Alemania (AfD), es el nuevo jefe de Gobierno de Sajonia-Anhalt. Por primera vez desde 1945, la ultraderecha gobierna un estado federado alemán. Reacciones.",
+      "eventType": "open",
+      "dwellTimeSec": 11.36,
+      "timestamp": "2026-12-09T03:11:00.307918Z",
+      "tags": [
+        "Geopolítica"
+      ]
+    },
+    {
+      "articleId": "np-2ea09ca7611876ef",
+      "title": "El riesgo silencioso de la financiación de las rentas bajas",
+      "summary": "Los préstamos personales y al consumo, tarjetas y descubiertos avanzan con fuerza en la población con menos recursos",
+      "eventType": "skip",
+      "dwellTimeSec": 0.83,
+      "timestamp": "2026-12-09T20:37:08.540720Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-292eced3cd1ab95e",
+      "title": "Se ‘prenden las alarmas’ para México: PIB se contrae a tasa trimestral por primera vez desde 2021",
+      "summary": "Y justo en plena incertidumbre por los aranceles de Donald Trump: La economía de México se contrajo 0.6 por ciento en el último trimestre de 2024, según la Estimación Oportuna del Instituto Nacional ...",
+      "eventType": "open",
+      "dwellTimeSec": 12.47,
+      "timestamp": "2026-12-09T20:37:48.419420Z",
+      "tags": [
+        "México",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-d1ec22d6c1d2e074",
+      "title": "CDMX y Edomex son los estados que más aportan al PIB en México, según el Inegi",
+      "summary": "CDMX y Edomex son los estados que más aportan al PIB en México, según el Inegi LatinUS",
+      "eventType": "skip",
+      "dwellTimeSec": 1.11,
+      "timestamp": "2026-12-09T20:39:27.115021Z",
+      "tags": [
+        "Macroeconomía",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-408904a493305b22",
+      "title": "La macroeconomía y su impacto en el agro",
+      "summary": "El saldo negativo del programa, y el riesgo a futuro, fue la fuerte apreciación del tipo de cambio registrada principalmente en los primeros meses donde el dólar corría al 2% mensual y la inflación ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-09T20:40:19.256795Z",
+      "tags": [
+        "Estados Unidos",
+        "Macroeconomía e Inflación",
+        "Tecnología e IA",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-408904a493305b22",
+      "title": "La macroeconomía y su impacto en el agro",
+      "summary": "El saldo negativo del programa, y el riesgo a futuro, fue la fuerte apreciación del tipo de cambio registrada principalmente en los primeros meses donde el dólar corría al 2% mensual y la inflación ...",
+      "eventType": "read",
+      "dwellTimeSec": 15.49,
+      "timestamp": "2026-12-09T20:40:35.898906Z",
+      "tags": [
+        "Macroeconomía",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-701dd8a32012f095",
+      "title": "Analistas sector privado suben pronóstico inflación de México en 2026; mejoran crecimiento PIB: encuesta Banxico",
+      "summary": "Analistas privados elevan pronóstico de inflación a 4% para 2026. Conoce las expectativas de crecimiento del PIB y tipo de cambio según Banxico.",
+      "eventType": "open",
+      "dwellTimeSec": 3.75,
+      "timestamp": "2026-12-09T20:40:44.544821Z",
+      "tags": [
+        "Macroeconomía e Inflación",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-6540a972289e4ef7",
+      "title": "The Fed's rate hike puts AI's debt-fueled boom under pressure",
+      "summary": "The AI boom is getting more expensive. The Federal Reserve's latest quarter-point rate hike adds pressure to an industry increasingly reliant on borrowed money to fund its massive data center build-out. As credit costs rise and lenders grow more cautious, pressure is mounting on neocloud companies like Nscale, with potential consequences for Nvidia (NVDA) and AI leaders such as Anthropic (ANT). Deirdre Bosa breaks down why the cost of money could become one of the biggest challenges facing the AI trade.",
+      "eventType": "skip",
+      "dwellTimeSec": 1.42,
+      "timestamp": "2026-12-10T02:23:36.013239Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-3a92413a8ac321df",
+      "title": "November Home Sales Plunge to Lowest Point Since 2010 Amid Inflation and High Mortgage Rates",
+      "summary": "Buyers sat on the sidelines as elevated inflation and high mortgage rates ate away at their purchasing power.",
+      "eventType": "open",
+      "dwellTimeSec": 14.08,
+      "timestamp": "2026-12-10T02:23:56.705952Z",
+      "tags": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-3a92413a8ac321df",
+      "title": "November Home Sales Plunge to Lowest Point Since 2010 Amid Inflation and High Mortgage Rates",
+      "summary": "Buyers sat on the sidelines as elevated inflation and high mortgage rates ate away at their purchasing power.",
+      "eventType": "skip",
+      "dwellTimeSec": 2.31,
+      "timestamp": "2026-12-10T02:24:01.164739Z",
+      "tags": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-485fd5a32eea9957",
+      "title": "Europa se ha asomado esta semana a un \"apagón\". La pregunta es si debemos culpar a las nucleares o a las renovables",
+      "summary": "A principios de esta semana, el desajuste entre la demanda eléctrica prevista y la caída en la generación renovable debido a la niebla desató el pánico eléctrico en los mercados europeos, como indica El Economista : primero en los de Francia, luego en los de Alemania y, posteriormente, en parte del resto del continente. Lo curioso de estos dos países es que cada uno tiene una postura diferente sobre su abastecimiento energético que se enfrenta a la otra. Por un lado, Alemania cerró sus tres últimos reactores nucleares en 2023 y sigue decidida con la energía limpia . Por otro, Francia acaba de confirmar los planes para la construcción de ocho nuevos reactores nucleares más a los que ya tenía previstos. Y, por supuesto, entre una y otra, hay quien ve en este enfrentamiento, precisamente, la explicación a la última crisis eléctrica de Europa. ¿Qué ha pasado? Un error importante en las previsiones meteorológicas y de demanda en Francia, sumado a varios días de baja producción renovable en Alemania, provocó una situación de enorme tensión en los mercados eléctricos europeos. La niebla redujo la producción fotovoltaica francesa en unos 4.000 MW respecto a lo previsto, mientras que el consumo superó en más de 7.000 MW las estimaciones del operador. Por un lado, Alemania puso a trabajar el gas y el carbón al máximo. Por otro, aunque el parque nuclear de Francia funcionaba óptimamente produciendo 49,4 GW, el país tenía un déficit de generación fotovoltaica de unos 4.000 MW. Ambos tuvieron que solicitar además importaciones a sus vecinos. En el caso de Francia, fueron 3.050 MW de energía de emergencia. En Xataka Europa revive el fantasma del apagón: 27 minutos de tensión en la red por falta de viento y sol Dos modelos energéticos frente a una misma crisis . Lo ocurrido el pasado 7 de diciembre sugiere dos interpretaciones que contraponen al sistema alemán contra el francés. Por un lado, hay quienes sostienen que las centrales nucleares francesas no tienen suficiente flexibilidad para adaptarse a variaciones de la demanda como esta. Para otros, sin embargo, el episodio refuerza precisamente la necesidad de contar con una fuente de generación firme como la nuclear, a la que Alemania renunció en 2023, ya que aporta inercia síncrona y reservas de regulación suficientes para garantizar la estabilidad de la red. La nuclear francesa no bastó. Está claro que Alemania, como explica El Periódico de la Energía , ha construido un sistema que se apoya en algo tan intermitente como el viento y que, cuando eso falta, tiene que echar mano de recursos tan volátiles hoy en día como el gas, con las reservas en mínimos, los precios bien altos y el veto ruso a la vuelta de la esquina. Frente a esto, las nucleares francesas han respondido como se esperaba, ni más ni menos: con una generación de 49,4 GW. Francia es desde hace tiempo el referente mundial en seguimiento de carga ( load following ), lo que le permite modificar progresivamente su potencia de generación para adaptarse a las necesidades del sistema eléctrico . Sin embargo, esto no significa que puedan responder instantáneamente a cualquier desequilibrio. Cuando la demanda sube por encima de la prevista y no hay energía renovable, como es el caso del lunes, la primera respuesta depende de la inercia de los generadores conectados y de las reservas de regulación disponibles. Las centrales nucleares pueden contribuir a ambas funciones, pero su capacidad para incrementar rápidamente la producción tiene límites. Por eso es que al final Francia ha tenido que tirar igual que Alemania de gas y otras tecnologías, así como de importaciones de emergencia, para poder superar este reto. La frecuencia eléctrica no espera . Además de lo anterior, hay que tener en cuenta el tiempo de respuesta de las diferentes tecnologías. Una perturbación en la frecuencia de red no puede esperar a que arranque de cero una central, sea del tipo que sea y aunque tarde solo unas horas, sino que la respuesta debe ser inmediata. Por eso, aquellas centrales nucleares, térmicas e hidroeléctricas con generadores síncronos pueden contribuir a la estabilización de la frecuencia, gracias a su inercia rotacional. De entre ellas, la hidráulica, además, es capaz de ofrecer una regulación especialmente valiosa, ya que puede modificar su producción con gran velocidad. Los ciclos combinados, por su parte, también son una buena solución, aunque su capacidad de respuesta depende en gran parte de si ya estaban funcionando (y, por supuesto, de las reservas disponibles), al igual que la nuclear . ¿Y entonces? No se puede afirmar que las centrales nucleares francesas provocaran la crisis eléctrica de esta semana por su incapacidad para adaptarse a la demanda, del mismo modo que no se puede decir que Alemania está pagando haber cerrado sus reactores. Un sistema eléctrico interconectado como el nuestro necesita producir electricidad cuando se consume, pero también necesita mantener la frecuencia, disponer de reservas, responder a contingencias y garantizar que existe generación suficiente incluso cuando las condiciones meteorológicas son desfavorables. Por eso, aunque la energía solar y la eólica son dos tecnologías imprescindibles para el futuro y para una economía descarbonizada, también hay que abordar lo esencial que es disponer de generación firme, inercia síncrona y capacidad de regulación suficiente para tener una red de seguridad. Y en eso, para muchos, la nuclear es un salvavidas. Imagen | Jakub Żerdzicki En Xataka | España está construyendo gigantes que no producen electricidad. Su misión es evitar que la red vuelva a colapsar - La noticia Europa se ha asomado esta semana a un \"apagón\". La pregunta es si debemos culpar a las nucleares o a las renovables fue publicada originalmente en Xataka por Alexandra Ramírez .",
+      "eventType": "skip",
+      "dwellTimeSec": 2.35,
+      "timestamp": "2026-12-10T02:27:51.484695Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-485fd5a32eea9957",
+      "title": "Europa se ha asomado esta semana a un \"apagón\". La pregunta es si debemos culpar a las nucleares o a las renovables",
+      "summary": "A principios de esta semana, el desajuste entre la demanda eléctrica prevista y la caída en la generación renovable debido a la niebla desató el pánico eléctrico en los mercados europeos, como indica El Economista : primero en los de Francia, luego en los de Alemania y, posteriormente, en parte del resto del continente. Lo curioso de estos dos países es que cada uno tiene una postura diferente sobre su abastecimiento energético que se enfrenta a la otra. Por un lado, Alemania cerró sus tres últimos reactores nucleares en 2023 y sigue decidida con la energía limpia . Por otro, Francia acaba de confirmar los planes para la construcción de ocho nuevos reactores nucleares más a los que ya tenía previstos. Y, por supuesto, entre una y otra, hay quien ve en este enfrentamiento, precisamente, la explicación a la última crisis eléctrica de Europa. ¿Qué ha pasado? Un error importante en las previsiones meteorológicas y de demanda en Francia, sumado a varios días de baja producción renovable en Alemania, provocó una situación de enorme tensión en los mercados eléctricos europeos. La niebla redujo la producción fotovoltaica francesa en unos 4.000 MW respecto a lo previsto, mientras que el consumo superó en más de 7.000 MW las estimaciones del operador. Por un lado, Alemania puso a trabajar el gas y el carbón al máximo. Por otro, aunque el parque nuclear de Francia funcionaba óptimamente produciendo 49,4 GW, el país tenía un déficit de generación fotovoltaica de unos 4.000 MW. Ambos tuvieron que solicitar además importaciones a sus vecinos. En el caso de Francia, fueron 3.050 MW de energía de emergencia. En Xataka Europa revive el fantasma del apagón: 27 minutos de tensión en la red por falta de viento y sol Dos modelos energéticos frente a una misma crisis . Lo ocurrido el pasado 7 de diciembre sugiere dos interpretaciones que contraponen al sistema alemán contra el francés. Por un lado, hay quienes sostienen que las centrales nucleares francesas no tienen suficiente flexibilidad para adaptarse a variaciones de la demanda como esta. Para otros, sin embargo, el episodio refuerza precisamente la necesidad de contar con una fuente de generación firme como la nuclear, a la que Alemania renunció en 2023, ya que aporta inercia síncrona y reservas de regulación suficientes para garantizar la estabilidad de la red. La nuclear francesa no bastó. Está claro que Alemania, como explica El Periódico de la Energía , ha construido un sistema que se apoya en algo tan intermitente como el viento y que, cuando eso falta, tiene que echar mano de recursos tan volátiles hoy en día como el gas, con las reservas en mínimos, los precios bien altos y el veto ruso a la vuelta de la esquina. Frente a esto, las nucleares francesas han respondido como se esperaba, ni más ni menos: con una generación de 49,4 GW. Francia es desde hace tiempo el referente mundial en seguimiento de carga ( load following ), lo que le permite modificar progresivamente su potencia de generación para adaptarse a las necesidades del sistema eléctrico . Sin embargo, esto no significa que puedan responder instantáneamente a cualquier desequilibrio. Cuando la demanda sube por encima de la prevista y no hay energía renovable, como es el caso del lunes, la primera respuesta depende de la inercia de los generadores conectados y de las reservas de regulación disponibles. Las centrales nucleares pueden contribuir a ambas funciones, pero su capacidad para incrementar rápidamente la producción tiene límites. Por eso es que al final Francia ha tenido que tirar igual que Alemania de gas y otras tecnologías, así como de importaciones de emergencia, para poder superar este reto. La frecuencia eléctrica no espera . Además de lo anterior, hay que tener en cuenta el tiempo de respuesta de las diferentes tecnologías. Una perturbación en la frecuencia de red no puede esperar a que arranque de cero una central, sea del tipo que sea y aunque tarde solo unas horas, sino que la respuesta debe ser inmediata. Por eso, aquellas centrales nucleares, térmicas e hidroeléctricas con generadores síncronos pueden contribuir a la estabilización de la frecuencia, gracias a su inercia rotacional. De entre ellas, la hidráulica, además, es capaz de ofrecer una regulación especialmente valiosa, ya que puede modificar su producción con gran velocidad. Los ciclos combinados, por su parte, también son una buena solución, aunque su capacidad de respuesta depende en gran parte de si ya estaban funcionando (y, por supuesto, de las reservas disponibles), al igual que la nuclear . ¿Y entonces? No se puede afirmar que las centrales nucleares francesas provocaran la crisis eléctrica de esta semana por su incapacidad para adaptarse a la demanda, del mismo modo que no se puede decir que Alemania está pagando haber cerrado sus reactores. Un sistema eléctrico interconectado como el nuestro necesita producir electricidad cuando se consume, pero también necesita mantener la frecuencia, disponer de reservas, responder a contingencias y garantizar que existe generación suficiente incluso cuando las condiciones meteorológicas son desfavorables. Por eso, aunque la energía solar y la eólica son dos tecnologías imprescindibles para el futuro y para una economía descarbonizada, también hay que abordar lo esencial que es disponer de generación firme, inercia síncrona y capacidad de regulación suficiente para tener una red de seguridad. Y en eso, para muchos, la nuclear es un salvavidas. Imagen | Jakub Żerdzicki En Xataka | España está construyendo gigantes que no producen electricidad. Su misión es evitar que la red vuelva a colapsar - La noticia Europa se ha asomado esta semana a un \"apagón\". La pregunta es si debemos culpar a las nucleares o a las renovables fue publicada originalmente en Xataka por Alexandra Ramírez .",
+      "eventType": "skip",
+      "dwellTimeSec": 1.47,
+      "timestamp": "2026-12-10T02:27:53.875287Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-d2340b6082c63f0f",
+      "title": "El jitomate sube 41% y empuja la inflación a 3.88% en noviembre",
+      "summary": "El kilo llega a 80 pesos en algunas tiendas de autoservicio. El jitomate aportó un tercio de la inflación mensual, que quedó ligeramente por debajo de lo previsto.",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-10T02:48:39.680044Z",
+      "tags": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-d2340b6082c63f0f",
+      "title": "El jitomate sube 41% y empuja la inflación a 3.88% en noviembre",
+      "summary": "El kilo llega a 80 pesos en algunas tiendas de autoservicio. El jitomate aportó un tercio de la inflación mensual, que quedó ligeramente por debajo de lo previsto.",
+      "eventType": "read",
+      "dwellTimeSec": 126.6,
+      "timestamp": "2026-12-10T02:49:30.366741Z",
+      "tags": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-4fa0fb7dc9dd5a11",
+      "title": "Por el momento, 'atorado' el acuerdo comercial con Estados Unidos: Sheinbaum",
+      "summary": "Por el momento, 'atorado' el acuerdo comercial con Estados Unidos: Sheinbaum MILENIO",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-10T02:49:51.492704Z",
+      "tags": [
+        "Estados Unidos",
+        "Tecnología e IA",
+        "Estados Unidos",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-e004c66ed961d235",
+      "title": "Precios de alimentos frescos pueden elevar inflación a más de 4% y complican panorama de Banxico",
+      "summary": "A pesar de que en noviembre pasado la inflación subyacente, que excluye bienes y servicios con alta volatilidad o cuyos precios no responden a condiciones de mercado, comenzó a mostrar señales de mode ...",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-10T02:49:58.445770Z",
+      "tags": [
+        "México",
+        "Macroeconomía e Inflación",
+        "Macroeconomía e Inflación"
+      ]
+    },
+    {
+      "articleId": "np-e004c66ed961d235",
+      "title": "Precios de alimentos frescos pueden elevar inflación a más de 4% y complican panorama de Banxico",
+      "summary": "A pesar de que en noviembre pasado la inflación subyacente, que excluye bienes y servicios con alta volatilidad o cuyos precios no responden a condiciones de mercado, comenzó a mostrar señales de mode ...",
+      "eventType": "open",
+      "dwellTimeSec": 4.75,
+      "timestamp": "2026-12-10T02:50:03.917112Z",
+      "tags": [
+        "Macroeconomía e Inflación",
+        "Macroeconomía"
+      ]
+    },
+    {
+      "articleId": "np-eb2d7db2eeecdb49",
+      "title": "La Reserva Federal de Estados Unidos aumentó la tasa de interés de referencia por la “elevada” inflación",
+      "summary": "La Reserva Federal de Estados Unidos aumentó la tasa de interés de referencia por la “elevada” inflación Infobae",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-10T02:50:22.589359Z",
+      "tags": [
+        "Estados Unidos",
+        "Reserva Federal (Fed)",
+        "Macroeconomía e Inflación",
+        "Tecnología e IA",
+        "Reserva Federal"
+      ]
+    },
+    {
+      "articleId": "np-9204d4a21e496ba4",
+      "title": "Musk Calls Chinese Carmakers “Super Good.” BYD Is the Proof in Tesla’s Own Market",
+      "summary": "Key TakeawaysElon Musk called Chinese carmakers “super good” on Nov. 6, days before Tesla’s October China retail sales came in down 66%.",
+      "eventType": "open",
+      "dwellTimeSec": 6.04,
+      "timestamp": "2026-12-10T02:50:49.050570Z",
+      "tags": [
+        "Bolsa y Mercados"
+      ]
+    },
+    {
+      "articleId": "np-1861179330103841",
+      "title": "Audi quiere despedir a 20.000 empleados en Alemania y bajar el salario un 20% a los que se queden",
+      "summary": "Hasta 2029, Audi despedirá a 7.500 empleados en Alemania. Esa cifra es segura y es la acordada el año pasado con los sindicatos . Pero ahora Audi quiere elevar esa cifra en otros 12.500 despidos. Es decir, despedir a 20.000 personas en los próximos años. Y que los que se queden reduzcan su salario en un 20%. Es el plan que Audi ha puesto sobre la mesa en un documento interno de IG Metall y del comité de empresa dirigido a los trabajadores y al que ha tenido acceso la agencia alemana DPA. Audi ha confirmado esta comunicación a El País . En ese documento se compromete a mantener abierta la planta de Neckarsulm, en Baden-Württemberg (suroeste de Alemania). El movimiento ya ha sido rechazado por los sindicatos pero la compañía parece tener claro que quiere redimensionar su oferta y redistribuir sus esfuerzos. Esta misma mañana, la compañía confirmaba que levantarán su propia fábrica en Estados Unidos . En Xataka Audi ha reducido la producción en su nueva fábrica china. Todo apunta a pérdidas de unos 500 millones de euros La firma de los cuatro aros ha sufrido graves problemas con los aranceles planteados por Estados Unidos con más de 1.000 millones de euros de impacto sobre sus cuentas. Con China en caída libre, este mercado es uno de los más importantes para la compañía. El lanzamiento del Audi Q9 es el mejor ejemplo de ello. La empresa está en el centro del huracán. Las ventas en China se han desplomado, en Estados Unidos (su segundo gran mercado) los castigan con aranceles y en Europa fabrican buena parte de sus coches en Alemania, \"el peor país del mundo donde fabricar un coche\" según los responsables de Ford que también cerrará su planta de Colonia por los altos costes laborales y energéticos. Foto | Audi En Xataka | “Cuanto más caro, más quieren la combustión”: en el camino al coche eléctrico, Audi ha descubierto una incómoda realidad - La noticia Audi quiere despedir a 20.000 empleados en Alemania y bajar el salario un 20% a los que se queden fue publicada originalmente en Xataka por Alberto de la Torre .",
+      "eventType": "skip",
+      "dwellTimeSec": 1.21,
+      "timestamp": "2026-12-10T02:51:01.314006Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-1861179330103841",
+      "title": "Audi quiere despedir a 20.000 empleados en Alemania y bajar el salario un 20% a los que se queden",
+      "summary": "Hasta 2029, Audi despedirá a 7.500 empleados en Alemania. Esa cifra es segura y es la acordada el año pasado con los sindicatos . Pero ahora Audi quiere elevar esa cifra en otros 12.500 despidos. Es decir, despedir a 20.000 personas en los próximos años. Y que los que se queden reduzcan su salario en un 20%. Es el plan que Audi ha puesto sobre la mesa en un documento interno de IG Metall y del comité de empresa dirigido a los trabajadores y al que ha tenido acceso la agencia alemana DPA. Audi ha confirmado esta comunicación a El País . En ese documento se compromete a mantener abierta la planta de Neckarsulm, en Baden-Württemberg (suroeste de Alemania). El movimiento ya ha sido rechazado por los sindicatos pero la compañía parece tener claro que quiere redimensionar su oferta y redistribuir sus esfuerzos. Esta misma mañana, la compañía confirmaba que levantarán su propia fábrica en Estados Unidos . En Xataka Audi ha reducido la producción en su nueva fábrica china. Todo apunta a pérdidas de unos 500 millones de euros La firma de los cuatro aros ha sufrido graves problemas con los aranceles planteados por Estados Unidos con más de 1.000 millones de euros de impacto sobre sus cuentas. Con China en caída libre, este mercado es uno de los más importantes para la compañía. El lanzamiento del Audi Q9 es el mejor ejemplo de ello. La empresa está en el centro del huracán. Las ventas en China se han desplomado, en Estados Unidos (su segundo gran mercado) los castigan con aranceles y en Europa fabrican buena parte de sus coches en Alemania, \"el peor país del mundo donde fabricar un coche\" según los responsables de Ford que también cerrará su planta de Colonia por los altos costes laborales y energéticos. Foto | Audi En Xataka | “Cuanto más caro, más quieren la combustión”: en el camino al coche eléctrico, Audi ha descubierto una incómoda realidad - La noticia Audi quiere despedir a 20.000 empleados en Alemania y bajar el salario un 20% a los que se queden fue publicada originalmente en Xataka por Alberto de la Torre .",
+      "eventType": "like",
+      "dwellTimeSec": 20.0,
+      "timestamp": "2026-12-10T02:51:01.987218Z",
+      "tags": [
+        "Estados Unidos",
+        "Alemania",
+        "China",
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-1861179330103841",
+      "title": "Audi quiere despedir a 20.000 empleados en Alemania y bajar el salario un 20% a los que se queden",
+      "summary": "Hasta 2029, Audi despedirá a 7.500 empleados en Alemania. Esa cifra es segura y es la acordada el año pasado con los sindicatos . Pero ahora Audi quiere elevar esa cifra en otros 12.500 despidos. Es decir, despedir a 20.000 personas en los próximos años. Y que los que se queden reduzcan su salario en un 20%. Es el plan que Audi ha puesto sobre la mesa en un documento interno de IG Metall y del comité de empresa dirigido a los trabajadores y al que ha tenido acceso la agencia alemana DPA. Audi ha confirmado esta comunicación a El País . En ese documento se compromete a mantener abierta la planta de Neckarsulm, en Baden-Württemberg (suroeste de Alemania). El movimiento ya ha sido rechazado por los sindicatos pero la compañía parece tener claro que quiere redimensionar su oferta y redistribuir sus esfuerzos. Esta misma mañana, la compañía confirmaba que levantarán su propia fábrica en Estados Unidos . En Xataka Audi ha reducido la producción en su nueva fábrica china. Todo apunta a pérdidas de unos 500 millones de euros La firma de los cuatro aros ha sufrido graves problemas con los aranceles planteados por Estados Unidos con más de 1.000 millones de euros de impacto sobre sus cuentas. Con China en caída libre, este mercado es uno de los más importantes para la compañía. El lanzamiento del Audi Q9 es el mejor ejemplo de ello. La empresa está en el centro del huracán. Las ventas en China se han desplomado, en Estados Unidos (su segundo gran mercado) los castigan con aranceles y en Europa fabrican buena parte de sus coches en Alemania, \"el peor país del mundo donde fabricar un coche\" según los responsables de Ford que también cerrará su planta de Colonia por los altos costes laborales y energéticos. Foto | Audi En Xataka | “Cuanto más caro, más quieren la combustión”: en el camino al coche eléctrico, Audi ha descubierto una incómoda realidad - La noticia Audi quiere despedir a 20.000 empleados en Alemania y bajar el salario un 20% a los que se queden fue publicada originalmente en Xataka por Alberto de la Torre .",
+      "eventType": "read",
+      "dwellTimeSec": 22.54,
+      "timestamp": "2026-12-10T02:51:24.758319Z",
+      "tags": [
+        "Tecnología e IA"
+      ]
+    },
+    {
+      "articleId": "np-28118da592131705",
+      "title": "Si aumenta el salario mínimo, ¿suben todos los sueldos en 2027 en México?",
+      "summary": "El aumento al salario mínimo para 2027 será de 10.5%, pero no todos los trabajadores verán reflejado este ajuste en su nómina. ¿Quiénes recibirán el incremento y por qué tu sueldo podría quedarse igual?",
+      "eventType": "skip",
+      "dwellTimeSec": 0.63,
+      "timestamp": "2026-12-11T00:25:21.051067Z",
+      "tags": [
+        "Macroeconomía"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-12T11:30:50.942Z"
+}
